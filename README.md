@@ -1,17 +1,17 @@
 # VENDORA
 
-VENDORA's retailer discovery website and pilot demo.
+VENDORA is building an in-store fashion discovery layer for retailers in India.
 
-## Source
-The complete checked source tree, tests, and Render configuration are in `vendora-source.zip`. Render extracts this archive during the build and publishes `site/`.
+## Website
+- `/` — VENDORA landing page, retailer pilot form and interactive shopper demo
+- `/privacy/` — privacy notice for pilot enquiries
 
-## Routes
-- `/` — product and retailer landing page
-- `/retailer-console/` — illustrative sample discovery console
-- `/early-access/` — retailer pilot request
-- `/investors/` — thesis and expansion path
-- `/privacy/` — retailer enquiry privacy notice
+The shopper demo includes sample catalogue items, a shortlist and a side-panel staff hand-off. All catalogue items, counts and availability shown in the demo are illustrative.
 
-The demo catalogue, availability, and rack map are illustrative. The initial commercial pilot remains one store and one agreed category. No POS replacement, live inventory, traction, or conversion uplift is represented as current fact.
+## Deployment
+This repository is configured as a Render Static Site. Publish the `site/` directory. No build step is required.
 
-Do not place secrets in static files.
+## Product scope
+The initial pilot is scoped store-by-store, starting with one store and one agreed category. The website does not claim live inventory sync, POS replacement, existing retailer adoption, conversion uplift or measured traction.
+
+Do not commit credentials, API secrets or customer data to this repository.
