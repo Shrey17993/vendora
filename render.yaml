@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: vendora-retailer-site
+    runtime: static
+    buildCommand: echo "VENDORA static site - no build required"
+    staticPublishPath: ./site
+    plan: free
