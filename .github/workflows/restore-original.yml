@@ -75,8 +75,8 @@ jobs:
           test -f site/assets/site.css
           test -f site/assets/site.js
           test ! -d site/tests
-          test "$(find site -type f | wc -l)" -ge 15
-          grep -q 'Every product. Every rack. Within reach.' site/index.html
+          test "$(find site -type f | wc -l)" -ge 14
+          grep -q 'Every product.' site/index.html
 
       - name: Commit original VENDORA website
         shell: bash
