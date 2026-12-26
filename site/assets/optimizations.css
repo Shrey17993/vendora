@@ -1,0 +1,80 @@
+/* VENDORA refinement layer: readable, accessible, responsive and deliberately restrained. */
+:root { color-scheme: light; }
+html { scroll-padding-top: 88px; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+a, button, input { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #ff5638; outline-offset: 4px; }
+.skip-link { position: fixed; z-index: 1000; top: 10px; left: 10px; transform: translateY(-160%); padding: 12px 16px; background: #151515; color: #fff; font-weight: 800; }
+.skip-link:focus { transform: translateY(0); }
+.menu-toggle { cursor: pointer; min-width: 44px; min-height: 44px; justify-content: center; align-items: center; }
+.menu-panel { top: 107px; z-index: 100; box-shadow: 0 18px 35px rgba(0,0,0,.13); }
+.menu-panel a { min-height: 42px; display: flex; align-items: center; }
+.hero-lead { font-size: clamp(15px, 1.25vw, 17px); line-height: 1.72; }
+.intro-text p, .scale-heading p, .data-grid > div:first-child > p, .score-heading p, .faq-grid > div > p, .pilot-copy > p { font-size: 14px; line-height: 1.8; }
+.journey-card p, .score-grid p, .data-item small, .rollout-note p { font-size: 13px; line-height: 1.72; }
+.form-privacy, .form-status { font-size: 11px; line-height: 1.65; }
+.form-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.field-hint { display: block; margin: -5px 0 13px; color: #77736b; font-size: 11px; line-height: 1.5; }
+.enquiry-form input[aria-invalid="true"] { border-color: #bb2e1a; box-shadow: 0 0 0 2px rgba(187,46,26,.12); }
+.hp-field { position: absolute !important; left: -10000px !important; top: auto !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+.vd-wa-fallback { color: #1d3d22; border: 1px solid #c5d8b6; border-radius: 3px; min-height: 42px; align-items: center; }
+.india-section { padding-top: 92px; padding-bottom: 98px; }
+.india-head { display: grid; grid-template-columns: 1.05fr .75fr; gap: 50px; align-items: end; margin-top: 18px; }
+.india-head h2, .investor-expansion h2 { margin: 0; font: 800 clamp(42px, 5.6vw, 70px)/.98 var(--display); letter-spacing: -.075em; }
+.india-head h2 em, .investor-expansion h2 em { font-family: var(--serif); font-weight: 400; }
+.india-head p, .investor-expansion > p { margin: 0; color: #68655e; font-size: 14px; line-height: 1.8; }
+.retail-spectrum { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 40px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.spectrum-card { min-height: 220px; padding: 25px 24px 22px 0; display: flex; flex-direction: column; }
+.spectrum-card + .spectrum-card { border-left: 1px solid var(--line); padding-left: 24px; }
+.spectrum-card > span, .spectrum-card > small { color: #827e75; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+.spectrum-card b { display: block; margin: 25px 0 10px; font: 800 clamp(20px,2vw,26px)/1.1 var(--display); letter-spacing: -.045em; }
+.spectrum-card p { max-width: 330px; color: #69665e; font-size: 13px; line-height: 1.75; margin: 0 0 22px; }
+.spectrum-card > small { margin-top: auto; color: #d34b34; }
+.vision-qualification { margin: 15px 0 0; color: #858177; font-size: 10px; line-height: 1.6; }
+.investor-expansion { border-top: 1px solid var(--line); padding-top: 55px; margin-top: 70px; }
+.investor-expansion h2 { margin: 15px 0 30px; }
+.investor-expansion-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+.investor-expansion-grid article { border-top: 2px solid #dedbd2; padding-top: 18px; }
+.investor-expansion-grid article > span { color: #d34b34; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.investor-expansion-grid h3 { margin: 18px 0 8px; font: 800 22px/1.1 var(--display); letter-spacing: -.045em; }
+.investor-expansion-grid p { color: #6d6961; font-size: 13px; line-height: 1.75; }
+.model-section { display: grid; grid-template-columns: .8fr 1fr; gap: 15px 50px; align-items: start; }
+.model-section .section-kicker { grid-column: 1/-1; }
+.model-section h2 { margin: 0; }
+.model-section > p { max-width: 580px; }
+.investor-risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 70px; padding-top: 50px; border-top: 1px solid var(--line); }
+.investor-risk-grid h2 { font: 800 clamp(30px,4vw,44px)/1 var(--display); letter-spacing: -.065em; margin: 15px 0; }
+.investor-risk-grid p, .investor-risk-grid li { color: #6d6961; font-size: 13px; line-height: 1.8; }
+.investor-risk-grid ul { padding-left: 18px; margin: 12px 0; }
+.console-search-help { display: block; grid-column: 1/-1; color: #c2bdb2; font-size: 11px; line-height: 1.5; }
+.console-results { margin: 0; color: #c2bdb2; font-size: 11px; line-height: 1.5; }
+.console-product { min-height: 74px; }
+.console-product:focus-visible { outline-color: #d6e76b; }
+.privacy-content { max-width: 900px; }
+.privacy-block { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.privacy-block h2 { margin: 12px 0; font: 800 clamp(27px,3vw,38px)/1.08 var(--display); letter-spacing: -.06em; }
+.privacy-block p { max-width: 720px; color: #6d6961; font-size: 14px; line-height: 1.8; }
+.privacy-block .button { margin-top: 8px; }
+@media (max-width: 760px) {
+  .india-section { padding-top: 62px; padding-bottom: 65px; }
+  .india-head { grid-template-columns: 1fr; gap: 17px; }
+  .retail-spectrum { grid-template-columns: 1fr; margin-top: 27px; }
+  .spectrum-card { min-height: 0; padding: 22px 0 !important; }
+  .spectrum-card + .spectrum-card { border-left: 0; border-top: 1px solid var(--line); }
+  .spectrum-card b { margin: 13px 0 8px; }
+  .investor-expansion { margin-top: 45px; padding-top: 34px; }
+  .investor-expansion-grid { grid-template-columns: 1fr; gap: 17px; }
+  .investor-expansion-grid article { padding-top: 14px; }
+  .investor-expansion-grid h3 { margin-top: 10px; }
+  .model-section, .investor-risk-grid { grid-template-columns: 1fr; gap: 15px; }
+  .model-section .section-kicker { grid-column: auto; }
+  .investor-risk-grid { margin-top: 45px; padding-top: 35px; }
+  .hero-lead { font-size: 16px; }
+  .intro-text p, .scale-heading p, .data-grid > div:first-child > p, .score-heading p, .faq-grid > div > p, .pilot-copy > p { font-size: 14px; }
+  .journey-card p, .score-grid p, .data-item small, .rollout-note p { font-size: 13px; }
+  .form-privacy { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
