@@ -32,21 +32,69 @@ if(budget)budget.dispatchEvent(new Event("input"));
 
 
 let photoUrl="";
+let extractedPhotoColors=[];
 const photo=byId("shopper-photo");
-if(photo)photo.addEventListener("change",()=>{
+const photoColorCenters=[
+ {name:"Blush",rgb:[201,143,145],hex:"#c98f91"},
+ {name:"Clay",rgb:[177,112,91],hex:"#b1705b"},
+ {name:"Cream",rgb:[232,220,194],hex:"#e8dcc2"},
+ {name:"Sand",rgb:[185,156,120],hex:"#b99c78"},
+ {name:"Olive",rgb:[120,129,91],hex:"#78815b"},
+ {name:"Ink",rgb:[48,59,69],hex:"#303b45"}
+];
+function extractPalette(src){
+ return new Promise(resolve=>{
+  const image=new Image();
+  image.onload=()=>{
+   try{
+    const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
+    canvas.width=72;canvas.height=72;ctx.drawImage(image,0,0,72,72);
+    const pixels=ctx.getImageData(0,0,72,72).data,counts=new Map();
+    for(let i=0;i<pixels.length;i+=16){
+     const r=pixels[i],g=pixels[i+1],b=pixels[i+2],a=pixels[i+3];
+     if(a<160)continue;
+     const nearest=photoColorCenters.map(c=>({name:c.name,d:(r-c.rgb[0])**2+(g-c.rgb[1])**2+(b-c.rgb[2])**2})).sort((x,y)=>x.d-y.d)[0];
+     counts.set(nearest.name,(counts.get(nearest.name)||0)+1);
+    }
+    resolve([...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]));
+   }catch(error){resolve([]);}
+  };
+  image.onerror=()=>resolve([]);
+  image.src=src;
+ });
+}
+function renderPhotoPalette(){
+ const panel=byId("photo-palette"),swatches=byId("photo-swatches");
+ if(!panel||!swatches)return;
+ swatches.replaceChildren();
+ extractedPhotoColors.forEach(name=>{
+  const color=photoColorCenters.find(x=>x.name===name);if(!color)return;
+  const chip=document.createElement("span");chip.className="photo-palette-chip";
+  const dot=document.createElement("i");dot.style.background=color.hex;
+  const label=document.createElement("b");label.textContent=name;
+  chip.append(dot,label);swatches.append(chip);
+ });
+ panel.hidden=!extractedPhotoColors.length;
+}
+if(photo)photo.addEventListener("change",async()=>{
  const file=photo.files&&photo.files[0];if(!file)return;
  if(!file.type.startsWith("image/")){photo.value="";return;}
+ if(file.size>12*1024*1024){photo.value="";if(byId("brief-status"))byId("brief-status").textContent="Choose an image under 12 MB.";return;}
  if(photoUrl)URL.revokeObjectURL(photoUrl);
  photoUrl=URL.createObjectURL(file);
  if(byId("photo-preview-image"))byId("photo-preview-image").src=photoUrl;
  if(byId("photo-file-name"))byId("photo-file-name").textContent=file.name;
  if(byId("photo-preview"))byId("photo-preview").hidden=false;
- if(byId("brief-status"))byId("brief-status").textContent="Reference image shown locally only. It has not been uploaded or analysed.";
+ if(byId("brief-status"))byId("brief-status").textContent="Analysing the image palette locally in this browser…";
+ extractedPhotoColors=await extractPalette(photoUrl);
+ renderPhotoPalette();
+ if(byId("brief-status"))byId("brief-status").textContent=extractedPhotoColors.length?"Reference palette extracted locally: "+extractedPhotoColors.join(", ")+". Add a description for garment details; the photo itself is not uploaded.":"The image preview is ready. Palette extraction was unavailable for this file.";
 });
 if(byId("remove-photo"))byId("remove-photo").addEventListener("click",()=>{
- if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl="";
+ if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl="";extractedPhotoColors=[];
  if(photo)photo.value="";
  if(byId("photo-preview"))byId("photo-preview").hidden=true;
+ renderPhotoPalette();
 });
 
 let recognition=null;
@@ -154,6 +202,7 @@ function rankSampleItems(queryText){
   if(p.styles.includes(style))score+=2;
   if(p.occasions.includes(occasion))score+=2;
   if(selectedColours.some(c=>(colourMap[c]||[]).includes(p.colour)))score+=3;
+  if(extractedPhotoColors.includes(p.colour))score+=5;
   const fitMatch=(fit==="Regular"&&p.fit==="Regular")||(fit==="Relaxed"&&p.fit==="Relaxed")||(fit==="Slim"&&p.fit==="Slim")||(fit==="Oversized"&&p.fit==="Oversized");
   if(fitMatch)score+=1;
   return {index,score};
@@ -178,7 +227,7 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
  if(window.VendoraData)window.VendoraData.trackEvent("discovery_search",{query,branch:branchText,occasion,category,budget:Number(budget?budget.value:5000),size,fit,style:chosenStyle,result_skus:ranked.slice(0,3).map(r=>items[r.index].sku)});
  if(!ranked.length&&window.VendoraData)window.VendoraData.trackEvent("no_match",{query,branch:branchText,size});
  if(byId("match-brief-summary"))byId("match-brief-summary").textContent=occasion+" · "+category+" · "+branchText+" · "+colourText+" · "+size+" / "+fit+" · "+chosenStyle+" · Up to "+budgetText;
- if(byId("brief-status"))byId("brief-status").textContent=ranked.length?(query?"Request captured. ":"")+(photo&&photo.files&&photo.files.length?"Reference photo preview attached locally. ":"")+"Results use visible rules against shared local retailer records; no AI model or external retailer feed is connected. Closest eligible match: "+items[ranked[0].index].name+".":"No in-stock variant matches the selected size and branch. Try another size or branch; no unavailable variant is being recommended.";
+ if(byId("brief-status"))byId("brief-status").textContent=ranked.length?(query?"Request captured. ":"")+(photo&&photo.files&&photo.files.length?"Photo palette extracted locally ("+extractedPhotoColors.join(", ")+"). ":"")+"Results use visible catalogue rules against the shared retailer records; no external AI vision model or live retailer feed is connected. Closest eligible match: "+items[ranked[0].index].name+".":"No in-stock variant matches the selected size and branch. Try another size or branch; no unavailable variant is being recommended.";
  goStep(1);
 });
 
