@@ -56,12 +56,13 @@ A shopper result is eligible only when the selected size has positive reported s
 ## Cloud workspace
 
 - Supabase project: `vendora` in Mumbai (`ap-south-1`).
-- Private schema: `vendora_private`; all nine tenant/catalogue/inventory/event tables have RLS enabled.
+- Private schema: `vendora_private`; all tenant/catalogue/inventory/event/rate-limit tables have RLS enabled.
 - Direct `anon` and `authenticated` schema/table access is denied. The Edge Function uses a server-side secret key; no secret key is shipped to the browser.
 - Edge Function: `vendora-api` (authenticated retailer actions plus tenant-opted-in public discovery).
 - Retailer UI: `/retailer-cloud/` supports email sign-up/sign-in, tenant creation, branch creation, CSV import, workspace snapshot and public-discovery opt-in.
 - Shopper UI can query a live retailer catalogue by workspace slug and branch code only after that tenant explicitly enables public discovery.
 - Public discovery returns only product, variant, stock and rack fields needed for the selected branch. It does not expose retailer users, emails, roles or event logs.
+- Anonymous public discovery is rate-limited per client/workspace/branch using a server-side hashed bucket; old rate-limit buckets are expired automatically.
 - The public prototype uses a publishable key only. Secret keys remain in Supabase Edge Function runtime secrets.
 
 ## Remaining external integrations
