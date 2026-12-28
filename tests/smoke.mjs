@@ -49,7 +49,7 @@ assert.match(workflowTest,/VENDORA cloud workflow regression test/i);
 assert.match(workflowTest,/ROLLBACK;/);
 assert.match(workflowTest,/shopper eligibility/i);
 assert.match(kiosk,/Touch-first shopper kiosk/);
-assert.match(kiosk,/vendora\.kiosk\.showcase\.v1/);
+assert.match(demoData,/vendora\.kiosk\.showcase\.v1/);
 assert.match(kioskScript,/240000/);
 assert.match(kioskScript,/data-kiosk-preset/);
 
