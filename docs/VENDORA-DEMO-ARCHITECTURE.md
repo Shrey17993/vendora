@@ -40,7 +40,7 @@ A shopper result is eligible only when the selected size has positive reported s
 
 ## Retailer journey
 
-- CSV import accepts up to 500 SKU rows per file and commits the batch atomically after validating required identity fields, duplicate SKUs, branch references, price, stock quantity and HTTPS image URLs. Invalid batches leave no partial catalogue or inventory writes.
+- CSV import accepts up to 500 SKU rows per file, is limited by a 1.5 MB API request ceiling, and commits the batch atomically after validating required identity fields, duplicate SKUs, branch references, price, stock quantity and HTTPS image URLs. The browser parser handles UTF-8 BOMs, normalizes common header aliases, and rejects duplicate headers, malformed quotes and inconsistent row widths before upload. Invalid batches leave no partial catalogue or inventory writes.
 - Rack locations require all five hierarchy fields before verification; changing any imported location field clears the previous verification stamp so shoppers never inherit approval for a different physical destination.
 - Catalogue editing covers identity, variant, merchandising, branch inventory and physical mapping fields.
 - Inventory can be filtered by branch; freshness uses a 24-hour sample threshold.
@@ -62,12 +62,12 @@ A shopper result is eligible only when the selected size has positive reported s
 - Private schema: `vendora_private`; all tenant/catalogue/inventory/event/rate-limit tables have RLS enabled.
 - Direct `anon` and `authenticated` schema/table access is denied. The Edge Function uses a server-side secret key; no secret key is shipped to the browser.
 - Edge Function: `vendora-api` (authenticated retailer actions plus tenant-opted-in public discovery).
-- Retailer UI: `/retailer-cloud/` supports email sign-up/sign-in, tenant creation, branch creation, CSV import, workspace snapshot and public-discovery opt-in.
-- Shopper UI can query a live retailer catalogue by workspace slug and branch code only after that tenant explicitly enables public discovery. Rack locations are returned to shoppers only after an owner/admin/manager marks them verified in the cloud workspace.
+- Retailer UI: `/retailer-cloud/` supports email sign-up/sign-in, password recovery, tenant creation with an optional first branch and explicit IANA timezone, branch creation, CSV import, workspace snapshot and public-discovery opt-in. Tenant, owner membership and optional first branch are created by one transactional database function; a failed step leaves no partial workspace.
+- Shopper UI can query a live retailer catalogue by workspace slug and branch code only after that tenant explicitly enables public discovery. Inventory and rack data are read in stable pages rather than relying on a single server response page. The API reports when a configured 50,000-record cap is exceeded; retailer and shopper UIs surface that warning rather than implying the results are complete. Rack locations are returned to shoppers only after an owner/admin/manager marks them verified in the cloud workspace.
 - Public discovery returns only product, variant, stock and rack fields needed for the selected branch. It does not expose retailer users, emails, roles or event logs.
 - Anonymous public discovery and shopper event ingestion are rate-limited per client/workspace/branch using server-side hashed buckets; old rate-limit buckets are expired automatically.
 - Opted-in public shopper events store event type, branch, random session UUID and limited product/variant/filter context. Raw search text, personal identifiers, voice recordings/transcripts and reference images are not sent in this event stream.
-- The public prototype uses a publishable key only. Secret keys remain in Supabase Edge Function runtime secrets.
+- The public prototype uses a publishable key only. Secret keys remain in Supabase Edge Function runtime secrets. The Edge Function enforces a request-body byte limit independently of the `Content-Length` header and returns sanitized client errors instead of raw database exception details.
 
 ## Remaining external integrations
 
@@ -77,3 +77,12 @@ A shopper result is eligible only when the selected size has positive reported s
 - Kiosk, fitting-room, smart-mirror and associate surfaces require their own hardware/software integrations.
 - Email confirmation and production email delivery depend on the Supabase Auth email provider configuration. The public website's retailer enquiry flow remains separate.
 - Before a live retailer deployment, validate CSV mapping, inventory freshness, branch permissions, rack accuracy, public discovery exposure and end-to-end user flows with retailer-owned data. Do not present sample metrics as customer outcomes.
+
+
+## Recent reliability hardening (28 December 2026)
+
+- Workspace bootstrap is transactional across tenant, owner membership and the optional first branch. Inputs are validated server-side, including the IANA timezone; the function is executable only by the Edge Function's service role.
+- The duplicate inventory freshness index was removed after Supabase's performance advisor identified identical definitions.
+- Retailer and public discovery reads are paginated, deterministically ordered and return an explicit truncation flag when the configured record ceiling is exceeded.
+- The deployed Edge Function source is tracked at `supabase/functions/vendora-api/index.ts`; the corresponding database change is tracked under `supabase/migrations/`.
+- The live retailer journey still requires a real retailer account, an actual retailer CSV, physical rack verification and a browser-based public shopper test before it can be described as end-to-end validated.
