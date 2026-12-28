@@ -121,7 +121,7 @@ if(byId("style-toggle"))byId("style-toggle").addEventListener("click",()=>{
  const intro=document.createElement("p");intro.textContent="Suggestions are drawn from other in-stock records in the selected branch. This is catalogue pairing, not AI styling.";
  panel.append(label,title,intro);
  const branch=byId("pref-branch")?byId("pref-branch").value:"";
- const candidates=items.map((p,index)=>({p,index})).filter(x=>x.index!==selected&&x.p.category!==items[selected].category&&(!branch||x.p.branch===branch)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0).slice(0,3);
+ const candidates=items.map((p,index)=>({p,index})).filter(x=>x.index!==selected&&x.p.category!==items[selected].category&&x.p.sizes.includes(size)&&(!branch||x.p.branch===branch)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0).slice(0,3);
  if(!candidates.length){const empty=document.createElement("p");empty.textContent="No other in-stock sample records are available in this branch yet.";panel.append(empty);return;}
  const list=document.createElement("div");list.className="compare-grid";
  candidates.forEach(({p,index})=>{const card=document.createElement("div");card.className="compare-col";const name=document.createElement("b");name.textContent=p.name;const detail=document.createElement("p");detail.textContent=p.category+" · "+p.colour+" · "+inr(p.price)+" · "+p.stock_qty+" reported";const choose=document.createElement("button");choose.type="button";choose.className="text-action";choose.textContent="View this piece ↗";choose.addEventListener("click",()=>{selected=index;renderSelected();goStep(1);});card.append(name,detail,choose);list.append(card);});
