@@ -37,7 +37,22 @@ function renderSnapshot(){
  if(!events.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.className="empty";td.textContent="No shopper events recorded yet. Enable public discovery and test the shopper journey.";tr.append(td);eventBody.append(tr)}
 }
 async function startApp(){showApp();await loadWorkspaces()}
-$("workspace-form").onsubmit=async e=>{e.preventDefault();try{const name=$("workspace-name").value.trim(),slug=$("workspace-slug").value.trim().toLowerCase(),branchName=$("first-branch").value.trim(),branchCode=$("first-branch-code").value.trim().toUpperCase();const payload={name,slug};if(branchName&&branchCode)payload.first_branch={name:branchName,code:branchCode};const r=await call("tenant.create",payload);status("app-status","Workspace created: "+r.tenant.name);await loadWorkspaces()}catch(err){status("app-status",err.message)}};
+$("workspace-form").onsubmit=async e=>{
+ e.preventDefault();
+ const submit=e.currentTarget.querySelector('button[type="submit"]');
+ const name=$("workspace-name").value.trim(),slug=$("workspace-slug").value.trim().toLowerCase();
+ const branchName=$("first-branch").value.trim(),branchCode=$("first-branch-code").value.trim().toUpperCase();
+ if(Boolean(branchName)!==Boolean(branchCode)){status("app-status","Enter both the first branch name and branch code, or leave both empty.");return}
+ submit.disabled=true;
+ try{
+  const payload={name,slug};
+  if(branchName&&branchCode)payload.first_branch={name:branchName,code:branchCode,timezone:$("branch-timezone").value.trim()||"Asia/Kolkata"};
+  const r=await call("tenant.create",payload);
+  status("app-status","Workspace created: "+r.tenant.name);
+  await loadWorkspaces();
+ }catch(err){status("app-status",err.message)}
+ finally{submit.disabled=false}
+};
 $("branch-form").onsubmit=async e=>{e.preventDefault();try{const r=await call("branch.upsert",{tenant_id:activeTenant,branch:{name:$("branch-name").value.trim(),code:$("branch-code").value.trim().toUpperCase(),timezone:$("branch-timezone").value.trim()||"Asia/Kolkata"}});status("app-status","Branch saved: "+r.branch.name);await loadWorkspaces()}catch(err){status("app-status",err.message)}};
 $("workspace-select").onchange=async()=>{activeTenant=$("workspace-select").value;await loadSnapshot()};
 $("refresh").onclick=()=>loadWorkspaces().catch(e=>status("app-status",e.message));
