@@ -103,6 +103,14 @@ if(byId("compare-toggle"))byId("compare-toggle").addEventListener("click",()=>{
  [...compared].forEach(i=>{const p=items[i],col=document.createElement("div");col.className="compare-col";const name=document.createElement("b");name.textContent=p.name;const detail=document.createElement("p");detail.textContent=p.colour+" · "+p.fit+" · "+inr(p.price)+" · "+p.department;col.append(name,detail);grid.append(col);});
  panel.append(grid);panel.hidden=false;
 });
+if(byId("shortlist-toggle"))byId("shortlist-toggle").addEventListener("click",()=>{
+ const p=items[selected];if(!p)return;
+ const saved=window.VendoraData.getShortlist();if(!saved.some(x=>x.sku===p.sku))saved.push({sku:p.sku,product_id:p.id,name:p.name,branch:p.branch,price:p.price,size:size,colour:p.colour,location:p.rack,saved_at:new Date().toISOString()});
+ window.VendoraData.saveShortlist(saved);window.VendoraData.trackEvent("shortlist_saved",{sku:p.sku});
+ const panel=byId("shortlist-panel");if(!panel)return;panel.replaceChildren();const title=document.createElement("strong");title.textContent="Your saved shortlist ("+saved.length+")";panel.append(title);
+ saved.forEach(item=>{const line=document.createElement("p");line.textContent=item.name+" · "+item.colour+" · "+item.size+" · "+inr(item.price)+" · "+item.branch+" · "+item.location;panel.append(line);});
+ panel.hidden=false;byId("shortlist-toggle").textContent="Saved to shortlist ✓";
+});
 if(byId("style-toggle"))byId("style-toggle").addEventListener("click",()=>{
  const panel=byId("style-together-panel");if(!panel)return;panel.hidden=!panel.hidden;if(panel.hidden)return;if(!items[selected]){panel.textContent="Select an eligible product first.";return;}if(window.VendoraData)window.VendoraData.trackEvent("style_together_opened",{sku:items[selected].sku});
  panel.replaceChildren();const label=document.createElement("span");label.className="studio-kicker";label.textContent="STYLE TOGETHER / RULE-BASED SAMPLE";
@@ -117,12 +125,13 @@ if(byId("style-toggle"))byId("style-toggle").addEventListener("click",()=>{
  panel.append(list);
  });
 
-function rankSampleItems(){
+function rankSampleItems(queryText){
  const occasion=byId("pref-occasion")?byId("pref-occasion").value:"Everyday";
  const category=byId("pref-category")?byId("pref-category").value:"Any category";
  const maxPrice=Number(budget?budget.value:5000);
  const branch=byId("pref-branch")?byId("pref-branch").value:"";
  const selectedColours=[...colours];
+ const queryWords=String(queryText||"").toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2);
  const colourMap={"Warm neutrals":["Blush","Clay","Cream","Sand"],"Earthy":["Olive","Sand"],"Pastels":["Blush"],"Bold":["Ink","Clay"]};
  const eligible=items.map((p,index)=>({p,index})).filter(x=>x.p.sizes.includes(size)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0&&(!branch||x.p.branch===branch));
  const ranked=eligible.map(({p,index})=>{
@@ -155,7 +164,7 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
  const colourText=[...colours].join(", ")||"Open to colour";
  const budgetText=inr(budget?budget.value:5000);
  const branchText=byId("pref-branch")&&byId("pref-branch").value||"Any branch";
- const ranked=rankSampleItems();
+ const ranked=rankSampleItems(query);
  if(window.VendoraData)window.VendoraData.trackEvent("discovery_search",{query,branch:branchText,occasion,category,budget:Number(budget?budget.value:5000),size,fit,style:chosenStyle,result_skus:ranked.slice(0,3).map(r=>items[r.index].sku)});
  if(byId("match-brief-summary"))byId("match-brief-summary").textContent=occasion+" · "+category+" · "+colourText+" · "+size+" / "+fit+" · "+chosenStyle+" · Up to "+budgetText;
  if(byId("brief-status"))byId("brief-status").textContent=ranked.length?(query?"Request captured. ":"")+(photo&&photo.files&&photo.files.length?"Reference photo preview attached locally. ":"")+"Results use visible rules against shared local retailer records; no AI model or external retailer feed is connected. Closest eligible match: "+items[ranked[0].index].name+".":"No in-stock variant matches the selected size and branch. Try another size or branch; no unavailable variant is being recommended.";
