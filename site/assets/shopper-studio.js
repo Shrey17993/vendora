@@ -208,7 +208,9 @@ function rankSampleItems(queryText){
   "गुलाबी":"blush","गुलाबीपन":"blush","मिट्टी":"clay","क्रीम":"cream","रेत":"sand","रेतीला":"sand","जैतून":"olive","जैतूनी":"olive","जैतूनीहरा":"olive","काला":"ink","गहरा":"ink",
   "शादी":"wedding","विवाह":"wedding","संगीत":"sangeet","त्योहार":"festive","त्यौहार":"festive","रोजाना":"everyday","रोज़ाना":"everyday","दैनिक":"everyday","ऑफिस":"work","दफ्तर":"work","काम":"work","यात्रा":"travel","सफर":"travel","पार्टी":"party",
   "ढीला":"relaxed","आरामदायक":"relaxed","फिटिंग":"fit","स्लिम":"slim","मिनिमल":"minimal","क्लासिक":"classic","फ्यूजन":"fusion","स्टेटमेंट":"statement",
-  "shaadi":"wedding","sangeet":"sangeet","tyohar":"festive","rozana":"everyday","daftar":"work","safar":"travel","kurti":"kurta","saree":"ethnic wear","lehenga":"ethnic wear"
+  "shaadi":"wedding","sangeet":"sangeet","tyohar":"festive","rozana":"everyday","daftar":"work","safar":"travel","kurti":"kurta","saree":"ethnic wear","lehenga":"ethnic wear",
+  "pink":"blush","rose":"blush","white":"cream","ivory":"cream","offwhite":"cream","brown":"clay","terracotta":"clay","beige":"sand","tan":"sand","green":"olive","khaki":"olive","black":"ink","navy":"ink","charcoal":"ink",
+  "haldi":"wedding","mehendi":"wedding","mehndi":"wedding","casual":"everyday","office":"work","minimalist":"minimal","traditional":"classic","modern":"minimal","loose":"relaxed"
  };
  const queryWords=String(queryText||"").toLowerCase().normalize("NFKC").split(/[^a-z0-9\u0900-\u097f]+/).filter(w=>w.length>1).flatMap(w=>(querySynonyms[w]||w).split(/\s+/)).filter(Boolean);
  const colourMap={"Warm neutrals":["Blush","Clay","Cream","Sand"],"Earthy":["Olive","Sand"],"Pastels":["Blush"],"Bold":["Ink","Clay"]};
