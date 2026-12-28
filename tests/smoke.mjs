@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const root=process.cwd();
+const exists=(p)=>fs.existsSync(path.join(root,p));
+const read=(p)=>fs.readFileSync(path.join(root,p),"utf8");
+
+for(const p of [
+  "site/index.html",
+  "site/retailer-cloud/index.html",
+  "site/retailer-console/index.html",
+  "site/assets/retailer-cloud.js",
+  "site/assets/shopper-studio.js",
+  "site/assets/vendora-data.js",
+  "supabase/functions/vendora-api/index.ts",
+  "supabase/migrations/20261228130500_atomic_workspace_bootstrap_and_drop_duplicate_inventory_index.sql",
+  "supabase/migrations/20261228131309_add_tenant_fk_supporting_indexes.sql",
+  "supabase/migrations/20261228131500_allow_branch_scoped_variant_rows_in_atomic_catalog_import.sql",
+  "supabase/tests/vendora_cloud_workflow.sql"
+]){
+  assert.ok(exists(p),`Required VENDORA file is missing: ${p}`);
+}
+
+const cloud=read("site/assets/retailer-cloud.js");
+const shopper=read("site/assets/shopper-studio.js");
+const api=read("supabase/functions/vendora-api/index.ts");
+const workflowTest=read("supabase/tests/vendora_cloud_workflow.sql");
+const multiBranchMigration=read("supabase/migrations/20261228131500_allow_branch_scoped_variant_rows_in_atomic_catalog_import.sql");
+
+assert.match(cloud,/Duplicate SKU and branch combination/);
+assert.match(cloud,/requestBytes>1_400_000/);
+assert.match(cloud,/The CSV contains an unclosed quoted value/);
+assert.match(cloud,/Enter both the first branch name and branch code/);
+assert.match(shopper,/cloudDataTruncated/);
+assert.match(api,/new TextEncoder\(\)\.encode\(rawBody\)\.byteLength/);
+assert.match(api,/db\.rpc\("vendora_create_tenant"/);
+assert.match(api,/async function fetchPaged/);
+assert.match(api,/VENDORA could not complete this request/);
+assert.match(multiBranchMigration,/Duplicate SKU and branch in import batch/);
+assert.match(multiBranchMigration,/conflicting product or variant details/);
+assert.match(workflowTest,/vendora_cloud_workflow regression test/i);
+assert.match(workflowTest,/ROLLBACK;/);
+assert.match(workflowTest,/Shopper eligibility/);
+
+console.log("VENDORA smoke checks passed.");
