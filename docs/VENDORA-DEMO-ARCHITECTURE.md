@@ -40,7 +40,7 @@ A shopper result is eligible only when the selected size has positive reported s
 
 ## Retailer journey
 
-- CSV import accepts up to 500 SKU rows per file, is limited by a 1.5 MB API request ceiling, and commits the batch atomically after validating required identity fields, duplicate SKUs, branch references, price, stock quantity and HTTPS image URLs. The browser parser handles UTF-8 BOMs, normalizes common header aliases, and rejects duplicate headers, malformed quotes and inconsistent row widths before upload. Invalid batches leave no partial catalogue or inventory writes.
+- CSV import accepts up to 500 SKU/branch rows per file, is limited by a 1.5 MB API request ceiling, permits a SKU to appear once per distinct branch with consistent product/variant details, and commits the batch atomically after validating required identity fields, duplicate SKUs, branch references, price, stock quantity and HTTPS image URLs. The browser parser handles UTF-8 BOMs, normalizes common header aliases, and rejects duplicate headers, malformed quotes and inconsistent row widths before upload. Invalid batches leave no partial catalogue or inventory writes.
 - Rack locations require all five hierarchy fields before verification; changing any imported location field clears the previous verification stamp so shoppers never inherit approval for a different physical destination.
 - Catalogue editing covers identity, variant, merchandising, branch inventory and physical mapping fields.
 - Inventory can be filtered by branch; freshness uses a 24-hour sample threshold.
@@ -86,3 +86,5 @@ A shopper result is eligible only when the selected size has positive reported s
 - Retailer and public discovery reads are paginated, deterministically ordered and return an explicit truncation flag when the configured record ceiling is exceeded.
 - The deployed Edge Function source is tracked at `supabase/functions/vendora-api/index.ts`; the corresponding database change is tracked under `supabase/migrations/`.
 - The live retailer journey still requires a real retailer account, an actual retailer CSV, physical rack verification and a browser-based public shopper test before it can be described as end-to-end validated.
+
+- A single consolidated retailer export can now include the same SKU in multiple branches. The importer creates one shared variant and branch-specific stock/rack records; repeated SKU/branch pairs or conflicting variant details are rejected before writes.
