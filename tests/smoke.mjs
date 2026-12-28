@@ -8,6 +8,9 @@ const read=(p)=>fs.readFileSync(path.join(root,p),"utf8");
 
 for(const p of [
   "site/index.html",
+  "site/showcase/index.html",
+  "site/kiosk/index.html",
+  "site/assets/kiosk-mode.js",
   "site/retailer-cloud/index.html",
   "site/retailer-console/index.html",
   "site/assets/retailer-cloud.js",
@@ -26,6 +29,8 @@ const cloud=read("site/assets/retailer-cloud.js");
 const shopper=read("site/assets/shopper-studio.js");
 const api=read("supabase/functions/vendora-api/index.ts");
 const workflowTest=read("supabase/tests/vendora_cloud_workflow.sql");
+const kiosk=read("site/kiosk/index.html");
+const kioskScript=read("site/assets/kiosk-mode.js");
 const multiBranchMigration=read("supabase/migrations/20261228131500_allow_branch_scoped_variant_rows_in_atomic_catalog_import.sql");
 
 assert.match(cloud,/Duplicate SKU and branch combination/);
@@ -42,5 +47,9 @@ assert.match(multiBranchMigration,/conflicting product or variant details/);
 assert.match(workflowTest,/VENDORA cloud workflow regression test/i);
 assert.match(workflowTest,/ROLLBACK;/);
 assert.match(workflowTest,/shopper eligibility/i);
+assert.match(kiosk,/Touch-first shopper kiosk/);
+assert.match(kiosk,/vendora\.kiosk\.showcase\.v1/);
+assert.match(kioskScript,/240000/);
+assert.match(kioskScript,/data-kiosk-preset/);
 
 console.log("VENDORA smoke checks passed.");
