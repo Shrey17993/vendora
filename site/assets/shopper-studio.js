@@ -202,7 +202,15 @@ function rankSampleItems(queryText){
  const maxPrice=Number(budget?budget.value:5000);
  const branch=byId("pref-branch")?byId("pref-branch").value:"";
  const selectedColours=[...colours];
- const queryWords=String(queryText||"").toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2);
+ const querySynonyms={
+  "कुर्ता":"kurta","कुर्ती":"kurta","कुर्ते":"kurta","साड़ी":"ethnic wear","साडी":"ethnic wear","लहंगा":"ethnic wear","सलवार":"ethnic wear",
+  "पोशाक":"dress","ड्रेस":"dress","शर्ट":"shirt","कमीज़":"shirt","कमीज":"shirt","टॉप":"top","जूते":"footwear","जूता":"footwear",
+  "गुलाबी":"blush","गुलाबीपन":"blush","मिट्टी":"clay","क्रीम":"cream","रेत":"sand","रेतीला":"sand","जैतून":"olive","जैतूनी":"olive","जैतूनीहरा":"olive","काला":"ink","गहरा":"ink",
+  "शादी":"wedding","विवाह":"wedding","संगीत":"sangeet","त्योहार":"festive","त्यौहार":"festive","रोजाना":"everyday","रोज़ाना":"everyday","दैनिक":"everyday","ऑफिस":"work","दफ्तर":"work","काम":"work","यात्रा":"travel","सफर":"travel","पार्टी":"party",
+  "ढीला":"relaxed","आरामदायक":"relaxed","फिटिंग":"fit","स्लिम":"slim","मिनिमल":"minimal","क्लासिक":"classic","फ्यूजन":"fusion","स्टेटमेंट":"statement",
+  "shaadi":"wedding","sangeet":"sangeet","tyohar":"festive","rozana":"everyday","daftar":"work","safar":"travel","kurti":"kurta","saree":"ethnic wear","lehenga":"ethnic wear"
+ };
+ const queryWords=String(queryText||"").toLowerCase().normalize("NFKC").split(/[^a-z0-9\u0900-\u097f]+/).filter(w=>w.length>1).flatMap(w=>(querySynonyms[w]||w).split(/\s+/)).filter(Boolean);
  const colourMap={"Warm neutrals":["Blush","Clay","Cream","Sand"],"Earthy":["Olive","Sand"],"Pastels":["Blush"],"Bold":["Ink","Clay"]};
  const eligible=items.map((p,index)=>({p,index})).filter(x=>x.p.sizes.includes(size)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0&&x.p.floor&&x.p.zone&&x.p.aisle&&x.p.bay&&x.p.rack&&(!branch||x.p.branch===branch));
  const ranked=eligible.map(({p,index})=>{
