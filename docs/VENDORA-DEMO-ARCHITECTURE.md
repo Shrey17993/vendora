@@ -39,6 +39,7 @@ A shopper result is eligible only when the selected size has positive reported s
 ## Retailer journey
 
 - CSV import validates required identity fields, duplicate SKUs, numeric price/stock and timestamps.
+- Rack locations require all five hierarchy fields before verification; changing any imported location field clears the previous verification stamp so shoppers never inherit approval for a different physical destination.
 - Catalogue editing covers identity, variant, merchandising, branch inventory and physical mapping fields.
 - Inventory can be filtered by branch; freshness uses a 24-hour sample threshold.
 - Mapping coverage and discovery event metrics are calculated from local sample records and interactions.
