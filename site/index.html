@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1412">
+<meta name="vendora-supabase-url" content="https://uzjexfjaalajcsidrdce.supabase.co">
+<meta name="vendora-publishable-key" content="sb_publishable_J3kDwmIHlZzGd_9g0yqTzg_2_XBtupX">
+<meta name="vendora-api-url" content="https://uzjexfjaalajcsidrdce.supabase.co/functions/v1/vendora-api">
 <meta name="description" content="VENDORA is the in-store discovery layer for physical retail: photo, voice and text-led discovery, personalised product matching and product-to-rack wayfinding, beginning with a focused fashion retail pilot.">
 <link rel="canonical" href="https://vendora-retailer-site.onrender.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="VENDORA"><meta property="og:title" content="VENDORA — Walk in with a vibe. Walk out with the find."><meta property="og:description" content="Photo. Voice. Text. Personalised discovery, connected to real store products, branch availability and rack locations."><meta property="og:url" content="https://vendora-retailer-site.onrender.com/"><meta property="og:image" content="https://vendora-retailer-site.onrender.com/assets/vendora-hero.webp">
@@ -126,13 +129,13 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
 .difference-compare .difference-highlight h3{color:#8b6940}
 .difference-note{font-size:8px;line-height:1.6;color:#7c8277;margin:14px 0 0}
 @media(max-width:760px){.difference{padding:72px 0}.difference-head{display:block}.difference-head .section-intro{margin-top:15px}.difference-flow{grid-template-columns:1fr 1fr;gap:15px}.difference-flow>i{display:none}.difference-compare{grid-template-columns:1fr}.difference-compare>div,.difference-compare>div:first-child{padding:17px 0;border-left:0;border-bottom:1px solid rgba(23,33,27,.13)}}
-</style>
+.cloud-store-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid rgba(255,255,255,.12)}.cloud-store-fields label{display:block;color:#d9c7a5;font-size:7px;letter-spacing:.13em;margin-bottom:6px}.cloud-store-fields label small{font-size:7px;color:#7f8d80;letter-spacing:0}.cloud-store-fields input{width:100%;height:36px;padding:0 10px;background:#0b1511;border:1px solid rgba(255,255,255,.16);color:#f4eee3;font-size:10px}.cloud-store-fields input:focus{outline:1px solid #d5b47f}@media(max-width:760px){.cloud-store-fields{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="header"><div class="wrap nav">
   <a class="brand" href="#top" aria-label="VENDORA home"><span class="brand-mark"><span>V</span></span><span class="brand-name">VENDORA</span></a>
-  <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#experience">The experience</a><a href="#difference">Why VENDORA</a><a href="#technology">The system</a><a href="#india-vision">India vision</a><a href="#retailers">For retailers</a><a href="/retailer-console/">Retailer workspace</a><a href="#pilot">Pilot</a></nav>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#experience">The experience</a><a href="#difference">Why VENDORA</a><a href="#technology">The system</a><a href="#india-vision">India vision</a><a href="#retailers">For retailers</a><a href="/retailer-console/">Retailer demo</a><a href="/retailer-cloud/">Cloud workspace</a><a href="#pilot">Pilot</a></nav>
   <div class="nav-actions"><a class="nav-cta" href="/early-access/">Talk about your store <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button></div>
 </div></header>
 <main id="main">
@@ -194,9 +197,11 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
             <div class="preference-field"><span>Your colour story</span><div class="colour-choices" id="colour-choices"><button type="button" class="colour-choice selected" data-colour-choice="Warm neutrals" aria-pressed="true"><i style="--swatch:#c5a98c"></i> Warm neutrals</button><button type="button" class="colour-choice" data-colour-choice="Earthy" aria-pressed="false"><i style="--swatch:#78816b"></i> Earthy</button><button type="button" class="colour-choice" data-colour-choice="Pastels" aria-pressed="false"><i style="--swatch:#d7a9aa"></i> Pastels</button><button type="button" class="colour-choice" data-colour-choice="Bold" aria-pressed="false"><i style="--swatch:#8a4b48"></i> Bold</button></div></div>
             <div class="preference-field"><span>Your style</span><div class="choice-chips style-chips" id="style-choices"><button type="button" data-style-choice="Minimal">Minimal</button><button type="button" data-style-choice="Classic">Classic</button><button type="button" data-style-choice="Fusion" class="selected" aria-pressed="true">Fusion</button><button type="button" data-style-choice="Statement">Statement</button></div></div>
           </div>
+          <div class="cloud-store-fields"><div><label for="cloud-store-slug">LIVE RETAILER WORKSPACE <small>Optional</small></label><input id="cloud-store-slug" type="text" autocomplete="off" placeholder="e.g. house-of-aster"></div><div><label for="cloud-branch-code">BRANCH CODE</label><input id="cloud-branch-code" type="text" autocomplete="off" placeholder="e.g. BOM01"></div></div>
+          <p class="studio-hint">Connect to a retailer's live cloud catalogue when that retailer has enabled public discovery. Leave these fields empty to explore the sample catalogue.</p>
         </div>
       </div>
-      <div class="studio-actions"><span class="studio-data-note">Your brief stays in this sample experience; nothing is sent to a retailer.</span><button type="button" class="studio-primary" id="discover-looks">Discover my look <span>→</span></button></div>
+      <div class="studio-actions"><span class="studio-data-note">Use the sample catalogue, or enter a retailer workspace and branch code to search an enabled live catalogue.</span><button type="button" class="studio-primary" id="discover-looks">Discover my look <span>→</span></button></div>
       <p class="studio-live-status" id="brief-status" role="status" aria-live="polite">Choose how to start, shape your brief and explore a sample result.</p>
     </section>
 
@@ -251,7 +256,7 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
 </div>
 </section><section class="section value" id="technology">
 <div class="wrap">
-  <div class="value-head reveal"><div><div class="kicker">The system behind the experience</div><h2 class="section-title">Physical shopping.<br><em>Finally searchable.</em></h2></div><p class="section-intro">A store becomes searchable when shopper intent connects to retailer-owned product data, branch-level stock and a physical map that gets all the way down to the rack.</p></div>
+  <div class="value-head reveal"><div><div class="kicker">The system behind the experience</div><h2 class="section-title">Physical shopping.<br><em>Finally searchable.</em></h2></div><p class="section-intro">A store becomes searchable when shopper intent connects to retailer-owned product data, branch-level stock and a physical map that gets all the way down to the rack. Retailers can now create a cloud workspace, import approved SKU data and explicitly enable public shopper discovery.</p></div>
   <div class="value-grid system-grid">
     <article class="value-card reveal"><span class="value-number">01 / SHOPPER INTELLIGENCE</span><div class="value-icon">⌕</div><h3>Understand the brief.</h3><p>Interpret photo, voice and text requests; personalise around occasion, budget, colour, fit, size and style; keep product context through the journey.</p></article>
     <article class="value-card reveal"><span class="value-number">02 / CATALOGUE INTELLIGENCE</span><div class="value-icon">◇</div><h3>Connect product to variant.</h3><p>Keep product IDs, SKUs, images, prices, size and colour variants aligned so the selected item remains specific and findable.</p></article>
@@ -283,7 +288,7 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
       <article class="retailer-point"><span>05</span><div><b>Demand intelligence</b><p>Measure searches with no match, unavailable variants, stock mismatches and time-to-rack — so missed demand becomes visible.</p></div></article>
     </div>
     <p class="value-note">Start with approved CSV exports and a rack list. Connect an API where the retailer's system supports it and the retailer approves it. No POS replacement or new kiosk hardware is required for the first pilot.</p>
-    <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="button button-quiet" href="/retailer-console/">Explore retailer workspace <span>↗</span></a><a class="button button-quiet" href="/early-access/">Scope a first-store pilot <span>↗</span></a></div>
+    <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="button button-quiet" href="/retailer-console/">Explore local retailer demo <span>↗</span></a><a class="button button-quiet" href="/retailer-cloud/">Open cloud workspace <span>↗</span></a><a class="button button-quiet" href="/early-access/">Scope a first-store pilot <span>↗</span></a></div>
   </div>
 </div></section>
 
