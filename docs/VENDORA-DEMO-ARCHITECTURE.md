@@ -14,6 +14,8 @@ VENDORA now has two connected surfaces: a local browser demo for rapid explorati
 
 The shopper and retailer pages share the same origin and therefore the same browser storage. Cross-tab `storage` events refresh the open page after a catalogue or event update. This does not sync across devices, browsers or retailer accounts.
 
+The built-in sample catalogue contains 22 apparel SKU records across two sample branches, with positive, stale, out-of-stock and unknown stock states. It covers XS–XXL and the four fit labels used by the shopper demo. Older six-record sample workspaces are expanded on read without overwriting custom catalogues.
+
 ## Canonical record
 
 Each row represents a sellable SKU variant and includes:
