@@ -55,10 +55,10 @@ label{display:block;color:#dce0d5;font-size:9px;margin:12px 0 6px}input,select{w
     <p class="footnote">Public discovery is off by default. Enabling it publishes the selected branch's catalogue, stock signals and rack labels to anyone with the workspace slug and branch code.</p>
    </section>
    <section class="panel">
-    <div class="eyebrow">03 / Catalogue & inventory</div><h2>Import your sellable variants.</h2><p class="panel-intro">CSV import accepts one row per SKU variant. Add a branch code to connect its inventory and physical location.</p>
+    <div class="eyebrow">03 / Catalogue & inventory</div><h2>Import your sellable variants.</h2><p class="panel-intro">CSV import accepts one row per SKU and branch combination. The same SKU may appear once per branch, with identical product and variant details across those rows. Add a branch code to connect inventory and physical location.</p>
     <label class="file-drop">Choose a retailer-approved CSV export<input id="catalog-file" type="file" accept=".csv,text/csv"></label>
     <div class="actions"><button class="btn" id="import-csv" type="button">Import catalogue ↗</button><button class="btn secondary" id="download-template" type="button">Download CSV template</button></div>
-    <p class="footnote">Required: SKU and product_name. Supported: product_code, category, price, size, colour, fit, style_tags, occasion_tags, image_url, branch / branch_code, stock_qty, updated_at, floor, zone, aisle, bay, rack. Price is in INR; image URLs must be HTTPS.</p>
+    <p class="footnote">Required: SKU and product_name. One row per SKU/branch pair; duplicate pairs are rejected. Supported: product_code, category, price, size, colour, fit, style_tags, occasion_tags, image_url, branch / branch_code, stock_qty, updated_at, floor, zone, aisle, bay, rack. Price is in INR; image URLs must be HTTPS.</p>
    </section>
    <section class="panel">
     <div class="eyebrow">04 / Evidence</div><h2>Workspace data health.</h2><p class="panel-intro">Counts below are records stored in your cloud workspace, not proof of real-world stock or rack accuracy.</p>
