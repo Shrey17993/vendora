@@ -31,6 +31,7 @@ const api=read("supabase/functions/vendora-api/index.ts");
 const workflowTest=read("supabase/tests/vendora_cloud_workflow.sql");
 const kiosk=read("site/kiosk/index.html");
 const kioskScript=read("site/assets/kiosk-mode.js");
+const demoData=read("site/assets/vendora-data.js");
 const multiBranchMigration=read("supabase/migrations/20261228131500_allow_branch_scoped_variant_rows_in_atomic_catalog_import.sql");
 
 assert.match(cloud,/Duplicate SKU and branch combination/);
