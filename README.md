@@ -1,10 +1,11 @@
 # VENDORA retailer pilot site
 
-Static, mobile-first five-route website for VENDORA. The public Neon function URL is configured in the HTML meta tag; no database credentials or server secrets are included.
+Static, mobile-first VENDORA public website with a separate authenticated retailer cloud workspace. The early-access enquiry form uses the configured Neon function; the retailer cloud workspace uses the Supabase Edge Function. No database service-role credentials or server secrets are included in the public site.
 
 ## Routes
 - `/` — product and retailer landing page
-- `/retailer-console/` — illustrative sample discovery console
+- `/retailer-console/` — local browser-only sample discovery and retailer console
+- `/retailer-cloud/` — authenticated multi-tenant retailer workspace backed by Supabase
 - `/early-access/` — retailer pilot request
 - `/investors/` — thesis, wedge, expansion path and current-stage framing
 - `/privacy/` — retailer enquiry privacy notice
@@ -29,7 +30,7 @@ The demo catalogue, availability and rack map are illustrative. The first commer
 - The enquiry UI includes a honeypot and a 12-second request timeout. The server-side Neon rate limits and origin allowlist remain authoritative.
 - `Content-Security-Policy` allows only local scripts, required Google Fonts assets, and the specific Neon API origin for network calls.
 - The sample console uses DOM text nodes rather than rendering product values as HTML.
-- Test suite: `node tests/smoke.mjs` and `node tests/static-audit.mjs` plus JavaScript syntax checks.
+- Web checks: `node tests/smoke.mjs`, `node tests/static-audit.mjs`, and `node --check` for every browser script. The rollback-safe database workflow regression lives at `supabase/tests/vendora_cloud_workflow.sql` and validates workspace creation, multi-branch import, rack verification invalidation, shopper eligibility, event persistence and atomic rejection.
 
 ## Before public retailer outreach
 1. Publish the `site/` directory on Render.
