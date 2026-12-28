@@ -29,14 +29,14 @@ A shopper result is eligible only when the selected size has positive reported s
 
 ## Shopper journey
 
-- Text and photo-description keywords contribute to rule-based ranking.
+- Text and photo-description keywords contribute to rule-based ranking; common Hindi and Hinglish product, colour and occasion terms map to the sample catalogue vocabulary.
 - Photo/camera input is previewed locally; image understanding is not connected.
 - Voice uses browser speech recognition when supported.
 - Occasion, category, budget, size, fit, colour palette, style and branch influence ranking.
 - Results are ranked from eligible SKU variants.
 - Compare, shortlist and Style Together operate on the same catalogue records.
 - Smart Trial is a clearly labelled concept, not virtual try-on.
-- Locate displays the selected SKU, branch, floor, zone, aisle, bay and rack.
+- Locate displays the selected SKU, branch, floor, zone, aisle, bay and rack; cloud results also show the retailer's rack-verification date.
 
 ## Retailer journey
 
