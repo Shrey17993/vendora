@@ -1,0 +1,43 @@
+name: VENDORA CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'supabase/**'
+      - 'tests/**'
+      - '.github/workflows/vendora-ci.yml'
+      - 'README.md'
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'supabase/**'
+      - 'tests/**'
+      - '.github/workflows/vendora-ci.yml'
+      - 'README.md'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in site/assets/*.js tests/*.mjs; do
+            node --check "$file"
+          done
+      - name: Run workflow smoke checks
+        run: node tests/smoke.mjs
+      - name: Run static integrity audit
+        run: node tests/static-audit.mjs
