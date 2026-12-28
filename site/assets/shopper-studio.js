@@ -64,9 +64,9 @@ if(voiceButton)voiceButton.addEventListener("click",()=>{
 });
 
 const items=[
- {name:"Pastel embroidered kurta",colour:"Blush",fit:"Relaxed fit",price:2999,department:"ETHNIC WEAR",floor:"LEVEL 01",row:"ROW 02",aisle:"AISLE 04",rack:"BAY B / RACK 03",zone:"B03"},
- {name:"Earth-tone co-ord set",colour:"Olive",fit:"Regular fit",price:4499,department:"CONTEMPORARY",floor:"LEVEL 01",row:"ROW 01",aisle:"AISLE 02",rack:"BAY A / RACK 02",zone:"A02"},
- {name:"Soft-drape festive dress",colour:"Clay",fit:"Flowing fit",price:5499,department:"OCCASION WEAR",floor:"LEVEL 01",row:"ROW 03",aisle:"AISLE 01",rack:"BAY C / RACK 01",zone:"C01"}
+ {name:"Pastel embroidered kurta",colour:"Blush",fit:"Relaxed fit",price:2999,category:"Ethnic wear",sizes:["S","M","L","XL"],styles:["Classic","Fusion"],occasions:["Wedding","Sangeet","Festive"],department:"ETHNIC WEAR",floor:"LEVEL 01",row:"ROW 02",aisle:"AISLE 04",rack:"BAY B / RACK 03",zone:"B03"},
+ {name:"Earth-tone co-ord set",colour:"Olive",fit:"Regular fit",price:4499,category:"Co-ord sets",sizes:["XS","S","M","L"],styles:["Minimal","Fusion"],occasions:["Everyday","Travel","Party"],department:"CONTEMPORARY",floor:"LEVEL 01",row:"ROW 01",aisle:"AISLE 02",rack:"BAY A / RACK 02",zone:"A02"},
+ {name:"Soft-drape festive dress",colour:"Clay",fit:"Flowing fit",price:5499,category:"Dresses",sizes:["S","M","L"],styles:["Classic","Statement"],occasions:["Wedding","Sangeet","Party"],department:"OCCASION WEAR",floor:"LEVEL 01",row:"ROW 03",aisle:"AISLE 01",rack:"BAY C / RACK 01",zone:"C01"}
 ];
 let selected=0;
 const compared=new Set();
@@ -96,6 +96,32 @@ if(byId("compare-toggle"))byId("compare-toggle").addEventListener("click",()=>{
 });
 if(byId("style-toggle"))byId("style-toggle").addEventListener("click",()=>{const p=byId("style-together-panel");if(p)p.hidden=!p.hidden;});
 
+function rankSampleItems(){
+ const occasion=byId("pref-occasion")?byId("pref-occasion").value:"Everyday";
+ const category=byId("pref-category")?byId("pref-category").value:"Any category";
+ const maxPrice=Number(budget?budget.value:5000);
+ const selectedColours=[...colours];
+ const colourMap={"Warm neutrals":["Blush","Clay","Cream","Sand"],"Earthy":["Olive","Sand"],"Pastels":["Blush"],"Bold":["Ink","Clay"]};
+ const ranked=items.map((p,index)=>{
+  let score=0;
+  if(category==="Any category"||category===p.category)score+=5;else score-=2;
+  if(p.price<=maxPrice)score+=4;else score-=Math.min(6,Math.ceil((p.price-maxPrice)/1500));
+  if(p.sizes.includes(size))score+=3;else score-=5;
+  if(p.styles.includes(style))score+=2;
+  if(p.occasions.includes(occasion))score+=2;
+  if(selectedColours.some(c=>(colourMap[c]||[]).includes(p.colour)))score+=3;
+  const fitMatch=(fit==="Regular"&&p.fit==="Regular fit")||(fit==="Relaxed"&&p.fit==="Relaxed fit");
+  if(fitMatch)score+=1;
+  return {index,score};
+ }).sort((a,b)=>b.score-a.score);
+ ranked.forEach((r,rank)=>{
+  const card=document.querySelector('[data-sample-product="'+r.index+'"]');
+  if(card){card.style.order=String(rank);const tag=card.querySelector(".sample-product-art span");if(tag)tag.textContent=rank===0?"01 / CLOSEST SAMPLE MATCH":(rank===1?"02 / ALTERNATIVE":"03 / ANOTHER OPTION");}
+ });
+ selected=ranked[0].index;
+ renderSelected();
+ return ranked;
+}
 if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
  const query=(byId("shopper-query")&&byId("shopper-query").value.trim())||(byId("voice-transcript")&&byId("voice-transcript").value.trim())||"";
  const occasion=byId("pref-occasion")?byId("pref-occasion").value:"Everyday";
@@ -103,8 +129,9 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
  const chosenStyle=style;
  const colourText=[...colours].join(", ")||"Open to colour";
  const budgetText=inr(budget?budget.value:5000);
+ const ranked=rankSampleItems();
  if(byId("match-brief-summary"))byId("match-brief-summary").textContent=occasion+" · "+category+" · "+colourText+" · "+size+" / "+fit+" · "+chosenStyle+" · Up to "+budgetText;
- if(byId("brief-status"))byId("brief-status").textContent=query||photo&&photo.files&&photo.files.length?"Your sample brief is ready. Explore illustrative matches; no retailer catalogue is connected.":"Your preferences are ready. Explore illustrative matches.";
+ if(byId("brief-status"))byId("brief-status").textContent=(query?"Request captured. ":"")+(photo&&photo.files&&photo.files.length?"Reference photo preview attached locally. ":"")+"Sample results are ranked using visible preference rules, not an AI model or live retailer catalogue. Closest sample match: "+items[ranked[0].index].name+".";
  goStep(1);
 });
 
