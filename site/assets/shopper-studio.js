@@ -63,11 +63,12 @@ if(voiceButton)voiceButton.addEventListener("click",()=>{
  try{recognition.start();}catch(e){if(voiceStatus)voiceStatus.textContent="Microphone could not start. Check browser permissions or use text.";}
 });
 
-const items=[
- {name:"Pastel embroidered kurta",colour:"Blush",fit:"Relaxed fit",price:2999,category:"Ethnic wear",sizes:["S","M","L","XL"],styles:["Classic","Fusion"],occasions:["Wedding","Sangeet","Festive"],department:"ETHNIC WEAR",floor:"LEVEL 01",row:"ROW 02",aisle:"AISLE 04",rack:"BAY B / RACK 03",zone:"B03"},
- {name:"Earth-tone co-ord set",colour:"Olive",fit:"Regular fit",price:4499,category:"Co-ord sets",sizes:["XS","S","M","L"],styles:["Minimal","Fusion"],occasions:["Everyday","Travel","Party"],department:"CONTEMPORARY",floor:"LEVEL 01",row:"ROW 01",aisle:"AISLE 02",rack:"BAY A / RACK 02",zone:"A02"},
- {name:"Soft-drape festive dress",colour:"Clay",fit:"Flowing fit",price:5499,category:"Dresses",sizes:["S","M","L"],styles:["Classic","Statement"],occasions:["Wedding","Sangeet","Party"],department:"OCCASION WEAR",floor:"LEVEL 01",row:"ROW 03",aisle:"AISLE 01",rack:"BAY C / RACK 01",zone:"C01"}
-];
+const records=window.VendoraData?window.VendoraData.getRecords():[];
+function toShopperItem(r){const loc=[r.bay,r.rack].filter(Boolean).join(" / ");const styles=r.category==="Co-ord sets"?["Minimal","Fusion"]:r.category==="Ethnic wear"?["Classic","Fusion"]:["Classic","Statement"];const occasions=r.category==="Ethnic wear"?["Wedding","Sangeet","Festive"]:["Everyday","Travel","Party"];return {id:r.product_id,sku:r.sku,name:r.product_name,colour:r.colour,fit:"Regular fit",price:Number(r.price)||0,category:r.category,sizes:r.size?[r.size]:[],styles,occasions,department:r.category,floor:r.floor||"Location not supplied",row:r.zone||"Zone not supplied",aisle:r.aisle||"Aisle not supplied",rack:loc||"Rack not mapped",zone:r.zone||"",stock_qty:r.stock_qty,updated_at:r.updated_at,branch:r.branch||"Branch not supplied"};}
+let items=records.map(toShopperItem);
+if(!items.length)items=[{name:"No catalogue records",colour:"—",fit:"—",price:0,category:"—",sizes:[],styles:[],occasions:[],department:"—",floor:"—",row:"—",aisle:"—",rack:"No rack mapping",zone:""}];
+let visibleIndices=[0,1,2].filter(i=>i<items.length);
+function renderProducts(){const cards=[...document.querySelectorAll("[data-sample-product]")];cards.forEach((card,slot)=>{const idx=visibleIndices[slot],p=items[idx];if(!p){card.hidden=true;return;}card.hidden=false;card.dataset.sampleProduct=String(idx);const select=card.querySelector("[data-select-product]"),compare=card.querySelector("[data-compare-product]");if(select)select.dataset.selectProduct=String(idx);if(compare)compare.dataset.compareProduct=String(idx);const title=card.querySelector("h4"),meta=card.querySelector(".sample-product-copy p"),tag=card.querySelector(".sample-product-art span"),small=card.querySelector(".sample-product-copy small"),status=card.querySelector(".sample-product-copy b");if(title)title.textContent=p.name;if(meta)meta.textContent=p.colour+" · "+(p.sizes[0]||"Size not supplied")+" · "+p.fit;if(tag)tag.textContent=(slot===0?"01 / CLOSEST MATCH":slot===1?"02 / ALTERNATIVE":"03 / ANOTHER OPTION");if(small)small.textContent=(p.category||"PRODUCT")+" / "+(p.sku||"NO SKU");if(status)status.textContent=Number(p.stock_qty)>0?"Sample stock: "+p.stock_qty:Number(p.stock_qty)===0?"Reported out of stock":"Stock unknown";});}
 let selected=0;
 const compared=new Set();
 function renderSelected(){
@@ -78,14 +79,15 @@ function renderSelected(){
  if(byId("trial-selected-meta"))byId("trial-selected-meta").textContent=p.colour+" · Size "+size+" · "+fit+" fit";
  if(byId("location-product-name"))byId("location-product-name").textContent=p.name;
  if(byId("location-rack"))byId("location-rack").textContent=p.rack;
+ if(byId("location-stock"))byId("location-stock").textContent=Number(p.stock_qty)>0?"Reported stock: "+p.stock_qty:Number(p.stock_qty)===0?"Reported out of stock":"Stock unknown";
  if(byId("location-floor"))byId("location-floor").textContent=p.floor;
  if(byId("location-department"))byId("location-department").textContent=p.department;
  if(byId("location-row"))byId("location-row").textContent=p.row;
  if(byId("location-aisle"))byId("location-aisle").textContent=p.aisle;
  document.querySelectorAll(".store-map-zone").forEach(z=>z.classList.toggle("highlight",z.dataset.zone===p.zone));
 }
-document.querySelectorAll("[data-select-product]").forEach(b=>b.addEventListener("click",()=>{selected=Number(b.dataset.selectProduct);renderSelected();}));
-document.querySelectorAll("[data-compare-product]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.compareProduct);if(compared.has(i))compared.delete(i);else if(compared.size<2)compared.add(i);b.setAttribute("aria-pressed",String(compared.has(i)));b.textContent=compared.has(i)?"✓ Added to compare":"＋ Compare";if(byId("compare-count"))byId("compare-count").textContent=String(compared.size);}));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-select-product]");if(b){selected=Number(b.dataset.selectProduct);renderSelected();}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-compare-product]");if(!b)return;const i=Number(b.dataset.compareProduct);if(compared.has(i))compared.delete(i);else if(compared.size<2)compared.add(i);b.setAttribute("aria-pressed",String(compared.has(i)));b.textContent=compared.has(i)?"✓ Added to compare":"＋ Compare";if(byId("compare-count"))byId("compare-count").textContent=String(compared.size);});
 if(byId("compare-toggle"))byId("compare-toggle").addEventListener("click",()=>{
  const panel=byId("compare-panel");if(!panel)return;
  if(compared.size<2){panel.hidden=false;panel.textContent="Select two sample pieces to compare colour, fit, price and department.";return;}
@@ -114,10 +116,8 @@ function rankSampleItems(){
   if(fitMatch)score+=1;
   return {index,score};
  }).sort((a,b)=>b.score-a.score);
- ranked.forEach((r,rank)=>{
-  const card=document.querySelector('[data-sample-product="'+r.index+'"]');
-  if(card){card.style.order=String(rank);const tag=card.querySelector(".sample-product-art span");if(tag)tag.textContent=rank===0?"01 / CLOSEST SAMPLE MATCH":(rank===1?"02 / ALTERNATIVE":"03 / ANOTHER OPTION");}
- });
+ visibleIndices=ranked.slice(0,3).map(r=>r.index);
+ renderProducts();
  selected=ranked[0].index;
  renderSelected();
  return ranked;
@@ -146,7 +146,9 @@ if(byId("copy-location"))byId("copy-location").addEventListener("click",async()=
  try{await navigator.clipboard.writeText(message);if(status)status.textContent="Sample location copied to your clipboard.";}catch(error){if(status)status.textContent=message;}
 });
 
+renderProducts();
 renderSelected();
+window.addEventListener("storage",event=>{if(event.key===window.VendoraData.key){const previous=selected;items=window.VendoraData.getRecords().map(toShopperItem);visibleIndices=[0,1,2].filter(i=>i<items.length);selected=Math.min(previous,Math.max(0,items.length-1));renderProducts();renderSelected();}});
 const reveals=document.querySelectorAll(".reveal");
 if("IntersectionObserver"in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{threshold:.12});
