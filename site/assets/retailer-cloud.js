@@ -43,8 +43,54 @@ $("workspace-select").onchange=async()=>{activeTenant=$("workspace-select").valu
 $("refresh").onclick=()=>loadWorkspaces().catch(e=>status("app-status",e.message));
 $("rack-body").addEventListener("click",async e=>{const btn=e.target.closest("[data-verify-rack]");if(!btn)return;btn.disabled=true;try{await call("rack.verify",{tenant_id:activeTenant,branch_id:btn.dataset.branchId,variant_id:btn.dataset.variantId});status("app-status","Rack location verified. It can now appear in public shopper discovery.");await loadSnapshot()}catch(err){btn.disabled=false;status("app-status",err.message)}});
 $("public-toggle").onclick=async()=>{try{const current=$("public-toggle").getAttribute("aria-pressed")==="true";const r=await call("tenant.public_discovery",{tenant_id:activeTenant,enabled:!current});const w=workspaces.find(x=>x.id===activeTenant);if(w)w.public_discovery_enabled=r.public_discovery_enabled;$("public-toggle").setAttribute("aria-pressed",String(r.public_discovery_enabled));status("app-status",r.public_discovery_enabled?"Public discovery enabled. Use the workspace slug and branch code in the shopper demo.":"Public discovery disabled.")}catch(e){status("app-status",e.message)}};
-function parseCSV(text){const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c}else if(c==='"')quoted=true;else if(c===","){row.push(cell);cell=""}else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell=""}else if(c!=="\r")cell+=c}if(cell.length||row.length){row.push(cell);rows.push(row)}const headers=(rows.shift()||[]).map(x=>x.trim());return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]||"").trim()])))}
-$("import-csv").onclick=async()=>{const file=$("catalog-file").files?.[0];if(!file){status("app-status","Choose a CSV file first.");return}if(file.size>10*1024*1024){status("app-status","CSV must be 10 MB or smaller.");return}try{const rows=parseCSV(await file.text());if(!rows.length)throw new Error("The CSV has no data rows.");if(rows.length>500)throw new Error("This import supports up to 500 SKU rows per CSV so the entire file can be validated and committed atomically.");const result=await call("catalog.upsert",{tenant_id:activeTenant,rows});status("app-status","Imported "+(result.imported||0)+" SKU variants into the cloud workspace.");await loadSnapshot()}catch(e){status("app-status","Import stopped: "+e.message)}};
+function parseCSV(text){
+ const rows=[];let row=[],cell="",quoted=false;
+ text=String(text).replace(/^\\uFEFF/,"");
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c}
+  else if(c==='"'){if(cell.length)throw new Error("Unexpected quote inside an unquoted CSV value.");quoted=true}
+  else if(c===","){row.push(cell);cell=""}
+  else if(c==="\\n"){row.push(cell);rows.push(row);row=[];cell=""}
+  else if(c!=="\\r")cell+=c;
+ }
+ if(quoted)throw new Error("The CSV contains an unclosed quoted value.");
+ if(cell.length||row.length){row.push(cell);rows.push(row)}
+ const rawHeaders=rows.shift()||[];
+ const aliases={"name":"product_name","product":"product_name","product_id":"product_code","color":"colour","branch":"branch_code"};
+ const headers=rawHeaders.map(x=>{const h=x.replace(/^\\uFEFF/,"").trim().toLowerCase().replace(/[\\s-]+/g,"_");return aliases[h]||h});
+ if(!headers.length||headers.some(h=>!h))throw new Error("Every CSV column needs a header.");
+ const duplicates=headers.filter((h,i)=>headers.indexOf(h)!==i);
+ if(duplicates.length)throw new Error("Duplicate CSV column: "+duplicates[0]);
+ for(const required of ["sku","product_name"])if(!headers.includes(required))throw new Error("Missing required CSV column: "+required);
+ return rows.filter(r=>r.some(x=>String(x||"").trim())).map((r,i)=>{
+  if(r.length!==headers.length)throw new Error("CSV row "+(i+2)+" has "+r.length+" values; expected "+headers.length+". Check for missing commas or unmatched quotes.");
+  return Object.fromEntries(headers.map((h,j)=>[h,String(r[j]||"").trim()]));
+ });
+}
+$("import-csv").onclick=async()=>{
+ const file=$("catalog-file").files?.[0],button=$("import-csv");
+ if(!file){status("app-status","Choose a CSV file first.");return}
+ if(file.size>10*1024*1024){status("app-status","CSV must be 10 MB or smaller.");return}
+ const previous=button.textContent;button.disabled=true;button.textContent="Validating & importing…";
+ try{
+  const rows=parseCSV(await file.text());
+  if(!rows.length)throw new Error("The CSV has no data rows.");
+  if(rows.length>500)throw new Error("This import supports up to 500 SKU rows per CSV so the entire file can be validated and committed atomically.");
+  const seen=new Set();
+  rows.forEach((row,index)=>{
+   if(!row.sku||!row.product_name)throw new Error("CSV row "+(index+2)+" needs both SKU and product_name.");
+   if(seen.has(row.sku))throw new Error("Duplicate SKU in this CSV: "+row.sku);
+   seen.add(row.sku);
+  });
+  const requestBytes=new TextEncoder().encode(JSON.stringify({action:"catalog.upsert",tenant_id:activeTenant,rows})).byteLength;
+  if(requestBytes>1_400_000)throw new Error("This CSV expands beyond the 1.5 MB cloud request limit. Split it into smaller files or shorten long descriptions.");
+  const result=await call("catalog.upsert",{tenant_id:activeTenant,rows});
+  status("app-status","Imported "+(result.imported||0)+" SKU variants atomically into the cloud workspace.");
+  await loadSnapshot();
+ }catch(e){status("app-status","Import stopped: "+e.message)}
+ finally{button.disabled=false;button.textContent=previous}
+};
 $("download-template").onclick=()=>{const fields=["product_code","product_name","category","description","image_url","sku","size","colour","fit","price","currency","style_tags","occasion_tags","branch_code","stock_qty","updated_at","source","floor","zone","aisle","bay","rack"];const blob=new Blob([fields.join(",")+"\r\n"],{type:"text/csv"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="vendora-cloud-catalogue-template.csv";a.click();URL.revokeObjectURL(url)};
 $("export-json").onclick=()=>{if(!snapshot)return;const blob=new Blob([JSON.stringify(snapshot,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="vendora-cloud-workspace.json";a.click();URL.revokeObjectURL(url)};
 $("signout").onclick=async()=>{try{if(session?.access_token)await fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:authHeaders(session.access_token)})}catch(e){}saveSession(null);session=null;showAuth();status("auth-status","Signed out.")};
