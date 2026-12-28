@@ -11,6 +11,9 @@ const seed=[
 function clone(v){return JSON.parse(JSON.stringify(v))}
 function read(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v)&&v.every(x=>x&&x.sku))return v;}catch(e){}return clone(seed)}
 function write(rows){if(!Array.isArray(rows))throw new TypeError("Records must be an array");localStorage.setItem(KEY,JSON.stringify(rows));window.dispatchEvent(new CustomEvent("vendora:data-change",{detail:{count:rows.length}}));return rows}
-function reset(){return write(clone(seed))}
-window.VendoraData={key:KEY,seed:clone(seed),getRecords:()=>clone(read()),saveRecords:rows=>write(clone(rows)),reset};
+const EVENT_KEY=KEY+".events";
+function getEvents(){try{const v=JSON.parse(localStorage.getItem(EVENT_KEY));return Array.isArray(v)?v:[]}catch(e){return []}}
+function trackEvent(type,detail){const events=getEvents();events.push({id:(Date.now().toString(36)+Math.random().toString(36).slice(2,8)),type,at:new Date().toISOString(),detail:detail||{}});localStorage.setItem(EVENT_KEY,JSON.stringify(events.slice(-1000)));return events.length}
+function reset(){localStorage.removeItem(EVENT_KEY);return write(clone(seed))}
+window.VendoraData={key:KEY,eventKey:EVENT_KEY,seed:clone(seed),getRecords:()=>clone(read()),saveRecords:rows=>write(clone(rows)),getEvents,trackEvent,reset};
 })();
