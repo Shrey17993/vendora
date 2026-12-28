@@ -1,8 +1,8 @@
-# VENDORA demo architecture
+# VENDORA product architecture
 
 ## Purpose
 
-This is an integrated, browser-only product demonstration. It is not a production retailer integration or a multi-user cloud application.
+VENDORA now has two connected surfaces: a local browser demo for rapid exploration and an authenticated cloud retailer workspace backed by Supabase. Cloud workspaces store retailer-owned tenant, branch, product, variant, inventory, rack and discovery-event records. The local demo remains available for offline/sample exploration. Production POS/ERP connectors and dedicated AI vision/virtual try-on models are separate integrations and are not implied by the prototype.
 
 ## Shared source of truth
 
@@ -53,6 +53,22 @@ A shopper result is eligible only when the selected size has positive reported s
 - Inventory readiness: field coverage and freshness, not verified stock accuracy.
 - Rack mapping coverage: records with all physical-location fields populated, not proof of physical correctness.
 
-## Production gaps
+## Cloud workspace
 
-Before a retailer pilot, replace local storage with an approved authenticated backend and tenant/branch access controls; validate CSV mapping with a retailer; connect an approved POS/ERP or inventory export; reconcile stock against the source of truth; physically verify every rack; and separately integrate and test visual recognition, AI ranking and virtual try-on. Do not present sample metrics as customer outcomes.
+- Supabase project: `vendora` in Mumbai (`ap-south-1`).
+- Private schema: `vendora_private`; all nine tenant/catalogue/inventory/event tables have RLS enabled.
+- Direct `anon` and `authenticated` schema/table access is denied. The Edge Function uses a server-side secret key; no secret key is shipped to the browser.
+- Edge Function: `vendora-api` (authenticated retailer actions plus tenant-opted-in public discovery).
+- Retailer UI: `/retailer-cloud/` supports email sign-up/sign-in, tenant creation, branch creation, CSV import, workspace snapshot and public-discovery opt-in.
+- Shopper UI can query a live retailer catalogue by workspace slug and branch code only after that tenant explicitly enables public discovery.
+- Public discovery returns only product, variant, stock and rack fields needed for the selected branch. It does not expose retailer users, emails, roles or event logs.
+- The public prototype uses a publishable key only. Secret keys remain in Supabase Edge Function runtime secrets.
+
+## Remaining external integrations
+
+- Photo input currently performs local dominant-colour extraction and uses the shopper's written description for semantic details. It does not yet identify garment type, cut, pattern, fabric or objects with a trained vision model.
+- Smart Trial currently keeps the selected SKU, size, colour and fit context together. Realistic on-body virtual try-on requires a dedicated garment/pose rendering model and an explicit image-consent workflow.
+- POS/ERP integrations require retailer-approved API credentials, field mapping, rate limits, reconciliation rules and operational ownership. CSV ingestion is available now.
+- Kiosk, fitting-room, smart-mirror and associate surfaces require their own hardware/software integrations.
+- Email confirmation and production email delivery depend on the Supabase Auth email provider configuration. The public website's retailer enquiry flow remains separate.
+- Before a live retailer deployment, validate CSV mapping, inventory freshness, branch permissions, rack accuracy, public discovery exposure and end-to-end user flows with retailer-owned data. Do not present sample metrics as customer outcomes.
