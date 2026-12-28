@@ -60,7 +60,7 @@ A shopper result is eligible only when the selected size has positive reported s
 - Direct `anon` and `authenticated` schema/table access is denied. The Edge Function uses a server-side secret key; no secret key is shipped to the browser.
 - Edge Function: `vendora-api` (authenticated retailer actions plus tenant-opted-in public discovery).
 - Retailer UI: `/retailer-cloud/` supports email sign-up/sign-in, tenant creation, branch creation, CSV import, workspace snapshot and public-discovery opt-in.
-- Shopper UI can query a live retailer catalogue by workspace slug and branch code only after that tenant explicitly enables public discovery.
+- Shopper UI can query a live retailer catalogue by workspace slug and branch code only after that tenant explicitly enables public discovery. Rack locations are returned to shoppers only after an owner/admin/manager marks them verified in the cloud workspace.
 - Public discovery returns only product, variant, stock and rack fields needed for the selected branch. It does not expose retailer users, emails, roles or event logs.
 - Anonymous public discovery and shopper event ingestion are rate-limited per client/workspace/branch using server-side hashed buckets; old rate-limit buckets are expired automatically.
 - Opted-in public shopper events store event type, branch, random session UUID and limited product/variant/filter context. Raw search text, personal identifiers, voice recordings/transcripts and reference images are not sent in this event stream.
