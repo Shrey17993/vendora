@@ -29,11 +29,7 @@ const budget=byId("pref-budget"),budgetLabel=byId("budget-value");
 function inr(v){return "₹"+Number(v).toLocaleString("en-IN");}
 if(budget)budget.addEventListener("input",()=>{if(budgetLabel)budgetLabel.textContent="Up to "+inr(budget.value);});
 if(budget)budget.dispatchEvent(new Event("input"));
-const branchField=document.createElement("label");branchField.className="preference-field";branchField.innerHTML="<span>Store branch</span>";
-const branchSelect=document.createElement("select");branchSelect.id="pref-branch";branchField.append(branchSelect);
-const categoryField=byId("pref-category")?.closest("label");if(categoryField&&categoryField.parentElement)categoryField.parentElement.append(branchField);
-function refreshBranches(){const current=branchSelect.value;const branches=[...new Set(items.map(p=>p.branch).filter(Boolean))];branchSelect.replaceChildren();const all=document.createElement("option");all.value="";all.textContent="Any available branch";branchSelect.append(all);branches.forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;branchSelect.append(o);});branchSelect.value=branches.includes(current)?current:"";}
-refreshBranches();
+
 
 let photoUrl="";
 const photo=byId("shopper-photo");
@@ -74,6 +70,11 @@ let items=records.map(toShopperItem);
 if(!items.length)items=[{name:"No catalogue records",colour:"—",fit:"—",price:0,category:"—",sizes:[],styles:[],occasions:[],department:"—",floor:"—",row:"—",aisle:"—",rack:"No rack mapping",zone:""}];
 let visibleIndices=[0,1,2].filter(i=>i<items.length);
 function renderProducts(){const cards=[...document.querySelectorAll("[data-sample-product]")];cards.forEach((card,slot)=>{const idx=visibleIndices[slot],p=items[idx];if(!p){card.hidden=true;return;}card.hidden=false;card.dataset.sampleProduct=String(idx);const select=card.querySelector("[data-select-product]"),compare=card.querySelector("[data-compare-product]");if(select)select.dataset.selectProduct=String(idx);if(compare)compare.dataset.compareProduct=String(idx);const title=card.querySelector("h4"),meta=card.querySelector(".sample-product-copy p"),tag=card.querySelector(".sample-product-art span"),small=card.querySelector(".sample-product-copy small"),status=card.querySelector(".sample-product-copy b");if(title)title.textContent=p.name;if(meta)meta.textContent=p.colour+" · "+(p.sizes[0]||"Size not supplied")+" · "+p.fit;if(tag)tag.textContent=(slot===0?"01 / CLOSEST MATCH":slot===1?"02 / ALTERNATIVE":"03 / ANOTHER OPTION");if(small)small.textContent=(p.category||"PRODUCT")+" / "+(p.sku||"NO SKU");if(status)status.textContent=Number(p.stock_qty)>0?"Sample stock: "+p.stock_qty:Number(p.stock_qty)===0?"Reported out of stock":"Stock unknown";});}
+const branchField=document.createElement("label");branchField.className="preference-field";branchField.innerHTML="<span>Store branch</span>";
+const branchSelect=document.createElement("select");branchSelect.id="pref-branch";branchField.append(branchSelect);
+const categoryField=byId("pref-category")?.closest("label");if(categoryField&&categoryField.parentElement)categoryField.parentElement.append(branchField);
+function refreshBranches(){const current=branchSelect.value;const branches=[...new Set(items.map(p=>p.branch).filter(Boolean))];branchSelect.replaceChildren();const all=document.createElement("option");all.value="";all.textContent="Any available branch";branchSelect.append(all);branches.forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;branchSelect.append(o);});branchSelect.value=branches.includes(current)?current:"";}
+refreshBranches();
 let selected=0;
 const compared=new Set();
 function renderSelected(){
