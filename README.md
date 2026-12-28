@@ -6,6 +6,8 @@ Static, mobile-first VENDORA public website with a separate authenticated retail
 - `/` — product and retailer landing page
 - `/retailer-console/` — local browser-only sample discovery and retailer console
 - `/retailer-cloud/` — authenticated multi-tenant retailer workspace backed by Supabase
+- `/showcase/` — guided investor and fashion-retailer walkthrough hub
+- `/kiosk/` — touch-first shopper kiosk with isolated fictional sample data and reset controls
 - `/early-access/` — retailer pilot request
 - `/investors/` — thesis, wedge, expansion path and current-stage framing
 - `/privacy/` — retailer enquiry privacy notice
