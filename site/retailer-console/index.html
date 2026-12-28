@@ -30,7 +30,7 @@ main{padding:34px clamp(20px,4vw,56px) 70px;min-width:0}.headrow{display:flex;al
 (function(){
 'use strict';
 var seed=window.VendoraData.seed,rows=window.VendoraData.getRecords(),editing=-1;
-var fields=['product_id','sku','product_name','category','price','size','colour','fit','branch','stock_qty','updated_at','floor','zone','aisle','bay','rack'];
+var fields=['product_id','sku','product_name','category','price','size','colour','fit','style_tags','occasion_tags','image_url','branch','stock_qty','updated_at','floor','zone','aisle','bay','rack'];
 var $=function(id){return document.getElementById(id)};
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2400)}
@@ -88,7 +88,7 @@ $('events-body').innerHTML=recent.length?recent.map(function(e){var detail=e.det
 }
 function render(){window.VendoraData.saveRecords(rows);renderOverview();renderCatalogue();renderInventory();renderMapping();renderDemand()}
 function bindEdit(){document.querySelectorAll('[data-edit]').forEach(function(b){b.addEventListener('click',function(){openEdit(Number(b.dataset.edit))})})}
-var editFields=['product_id','sku','product_name','category','price','size','colour','fit','branch','floor','zone','aisle','bay','rack','stock_qty','updated_at'];
+var editFields=['product_id','sku','product_name','category','price','size','colour','fit','style_tags','occasion_tags','image_url','branch','floor','zone','aisle','bay','rack','stock_qty','updated_at'];
 function openEdit(i){editing=i;var r=rows[i];$('edit-fields').innerHTML=editFields.map(function(k){return '<div class="field"><label for="edit-'+k+'">'+k.replace('_',' ').toUpperCase()+'</label><input id="edit-'+k+'" value="'+esc(r[k])+'"></div>'}).join('');$('edit-modal').classList.add('open')}
 function closeEdit(){$('edit-modal').classList.remove('open')}
 $('modal-close').onclick=closeEdit;$('modal-cancel').onclick=closeEdit;
