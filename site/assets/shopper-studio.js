@@ -113,6 +113,20 @@ if(voiceButton)voiceButton.addEventListener("click",()=>{
 });
 
 const records=window.VendoraData?window.VendoraData.getRecords():[];
+let cloudEventContext=null;
+let cloudSessionId="";
+try{cloudSessionId=sessionStorage.getItem("vendora.public.session")||"";if(!cloudSessionId){cloudSessionId=crypto.randomUUID();sessionStorage.setItem("vendora.public.session",cloudSessionId)}}catch(e){cloudSessionId="";}
+if(window.VendoraData&&typeof window.VendoraData.trackEvent==="function"){
+ const localTrackEvent=window.VendoraData.trackEvent.bind(window.VendoraData);
+ window.VendoraData.trackEvent=(type,detail)=>{
+  const result=localTrackEvent(type,detail);
+  if(cloudEventContext){
+   const base=document.querySelector('meta[name="vendora-api-url"]')?.content,key=document.querySelector('meta[name="vendora-publishable-key"]')?.content;
+   if(base&&key)fetch(base,{method:"POST",headers:{"apikey":key,"Content-Type":"application/json"},body:JSON.stringify({action:"public.events.ingest",tenant_slug:cloudEventContext.tenant_slug,branch_code:cloudEventContext.branch_code,session_id:cloudSessionId,events:[{type,detail:detail||{}}]})}).catch(()=>{});
+  }
+  return result;
+ };
+}
 function toShopperItem(r){const loc=[r.bay,r.rack].filter(Boolean).join(" / ");const styles=r.style_tags?r.style_tags.split("|").map(x=>x.trim()).filter(Boolean):(r.category==="Co-ord sets"?["Minimal","Fusion"]:r.category==="Ethnic wear"?["Classic","Fusion"]:["Classic","Statement"]);const occasions=r.occasion_tags?r.occasion_tags.split("|").map(x=>x.trim()).filter(Boolean):(r.category==="Ethnic wear"?["Wedding","Sangeet","Festive"]:["Everyday","Travel","Party"]);return {id:r.product_id,sku:r.sku,name:r.product_name,image_url:r.image_url||"",colour:r.colour,fit:r.fit||"Fit not supplied",price:Number(r.price)||0,category:r.category,sizes:r.size?[r.size]:[],styles,occasions,department:r.category,floor:r.floor||"Location not supplied",row:r.zone||"Zone not supplied",aisle:r.aisle||"Aisle not supplied",rack:loc||"Rack not mapped",zone:r.zone||"",stock_qty:r.stock_qty,updated_at:r.updated_at,branch:r.branch||"Branch not supplied"};}
 let items=records.map(toShopperItem);
 if(!items.length)items=[{name:"No catalogue records",colour:"—",fit:"—",price:0,category:"—",sizes:[],styles:[],occasions:[],department:"—",floor:"—",row:"—",aisle:"—",rack:"No rack mapping",zone:""}];
@@ -231,11 +245,11 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",async(
    if(!response.ok)throw new Error(payload.error||"Retailer catalogue could not be loaded.");
    const cloudRecords=(payload.products||[]).map(p=>({product_id:p.products?.id||p.product_id||p.id,sku:p.sku,product_name:p.name,category:p.category,price:Number(p.price_minor||0)/100,size:p.size,colour:p.colour,fit:p.fit,style_tags:Array.isArray(p.style_tags)?p.style_tags.join("|"):"",occasion_tags:Array.isArray(p.occasion_tags)?p.occasion_tags.join("|"):"",image_url:p.image_url,branch:payload.branch?.name||p.branch,stock_qty:String(p.quantity),updated_at:p.observed_at,floor:p.rack?.floor||"",zone:p.rack?.zone||"",aisle:p.rack?.aisle||"",bay:p.rack?.bay||"",rack:p.rack?.rack||""}));
    if(!cloudRecords.length)throw new Error("This branch has no currently available catalogue variants.");
-   items=cloudRecords.map(toShopperItem);visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
+   items=cloudRecords.map(toShopperItem);cloudEventContext={tenant_slug:cloudSlug,branch_code:cloudBranch};visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
    if(byId("brief-status"))byId("brief-status").textContent="Connected to "+payload.tenant.name+" · "+payload.branch.name+". Live retailer catalogue loaded.";
   }catch(error){if(byId("brief-status"))byId("brief-status").textContent="Live catalogue unavailable: "+error.message;return;}
  }else{
-  items=records.map(toShopperItem);
+  items=records.map(toShopperItem);cloudEventContext=null;
   visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
  }
  const query=(byId("shopper-query")&&byId("shopper-query").value.trim())||(byId("voice-transcript")&&byId("voice-transcript").value.trim())||(byId("photo-description")&&byId("photo-description").value.trim())||"";
