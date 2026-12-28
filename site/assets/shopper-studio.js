@@ -65,7 +65,7 @@ if(voiceButton)voiceButton.addEventListener("click",()=>{
 });
 
 const records=window.VendoraData?window.VendoraData.getRecords():[];
-function toShopperItem(r){const loc=[r.bay,r.rack].filter(Boolean).join(" / ");const styles=r.category==="Co-ord sets"?["Minimal","Fusion"]:r.category==="Ethnic wear"?["Classic","Fusion"]:["Classic","Statement"];const occasions=r.category==="Ethnic wear"?["Wedding","Sangeet","Festive"]:["Everyday","Travel","Party"];return {id:r.product_id,sku:r.sku,name:r.product_name,colour:r.colour,fit:"Regular fit",price:Number(r.price)||0,category:r.category,sizes:r.size?[r.size]:[],styles,occasions,department:r.category,floor:r.floor||"Location not supplied",row:r.zone||"Zone not supplied",aisle:r.aisle||"Aisle not supplied",rack:loc||"Rack not mapped",zone:r.zone||"",stock_qty:r.stock_qty,updated_at:r.updated_at,branch:r.branch||"Branch not supplied"};}
+function toShopperItem(r){const loc=[r.bay,r.rack].filter(Boolean).join(" / ");const styles=r.category==="Co-ord sets"?["Minimal","Fusion"]:r.category==="Ethnic wear"?["Classic","Fusion"]:["Classic","Statement"];const occasions=r.category==="Ethnic wear"?["Wedding","Sangeet","Festive"]:["Everyday","Travel","Party"];return {id:r.product_id,sku:r.sku,name:r.product_name,colour:r.colour,fit:r.fit||"Fit not supplied",price:Number(r.price)||0,category:r.category,sizes:r.size?[r.size]:[],styles,occasions,department:r.category,floor:r.floor||"Location not supplied",row:r.zone||"Zone not supplied",aisle:r.aisle||"Aisle not supplied",rack:loc||"Rack not mapped",zone:r.zone||"",stock_qty:r.stock_qty,updated_at:r.updated_at,branch:r.branch||"Branch not supplied"};}
 let items=records.map(toShopperItem);
 if(!items.length)items=[{name:"No catalogue records",colour:"—",fit:"—",price:0,category:"—",sizes:[],styles:[],occasions:[],department:"—",floor:"—",row:"—",aisle:"—",rack:"No rack mapping",zone:""}];
 let visibleIndices=[0,1,2].filter(i=>i<items.length);
@@ -81,6 +81,7 @@ function renderSelected(){
  const p=items[selected];
  document.querySelectorAll("[data-sample-product]").forEach(c=>c.classList.toggle("selected-product",Number(c.dataset.sampleProduct)===selected));
  document.querySelectorAll("[data-select-product]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.selectProduct)===selected)));
+ if(!p){if(byId("trial-selected-name"))byId("trial-selected-name").textContent="No matching variant";if(byId("trial-selected-meta"))byId("trial-selected-meta").textContent="Try another size or branch.";if(byId("location-product-name"))byId("location-product-name").textContent="No matching variant";if(byId("location-rack"))byId("location-rack").textContent="Not available";if(byId("location-stock"))byId("location-stock").textContent="No eligible stock record";document.querySelectorAll(".store-map-zone").forEach(z=>z.classList.remove("highlight"));return;}
  if(byId("trial-selected-name"))byId("trial-selected-name").textContent=p.name;
  if(byId("trial-selected-meta"))byId("trial-selected-meta").textContent=p.colour+" · Size "+size+" · "+fit+" fit";
  if(byId("location-product-name"))byId("location-product-name").textContent=p.name;
@@ -103,7 +104,7 @@ if(byId("compare-toggle"))byId("compare-toggle").addEventListener("click",()=>{
  panel.append(grid);panel.hidden=false;
 });
 if(byId("style-toggle"))byId("style-toggle").addEventListener("click",()=>{
- const panel=byId("style-together-panel");if(!panel)return;panel.hidden=!panel.hidden;if(panel.hidden)return;if(window.VendoraData)window.VendoraData.trackEvent("style_together_opened",{sku:items[selected].sku});
+ const panel=byId("style-together-panel");if(!panel)return;panel.hidden=!panel.hidden;if(panel.hidden)return;if(!items[selected]){panel.textContent="Select an eligible product first.";return;}if(window.VendoraData)window.VendoraData.trackEvent("style_together_opened",{sku:items[selected].sku});
  panel.replaceChildren();const label=document.createElement("span");label.className="studio-kicker";label.textContent="STYLE TOGETHER / RULE-BASED SAMPLE";
  const title=document.createElement("b");title.textContent="Build around "+items[selected].name;
  const intro=document.createElement("p");intro.textContent="Suggestions are drawn from other in-stock records in the selected branch. This is catalogue pairing, not AI styling.";
@@ -123,7 +124,8 @@ function rankSampleItems(){
  const branch=byId("pref-branch")?byId("pref-branch").value:"";
  const selectedColours=[...colours];
  const colourMap={"Warm neutrals":["Blush","Clay","Cream","Sand"],"Earthy":["Olive","Sand"],"Pastels":["Blush"],"Bold":["Ink","Clay"]};
- const ranked=items.map((p,index)=>{
+ const eligible=items.map((p,index)=>({p,index})).filter(x=>x.p.sizes.includes(size)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0&&(!branch||x.p.branch===branch));
+ const ranked=eligible.map(({p,index})=>{
   let score=0;
   if(branch&&p.branch!==branch)score-=100;
   if(category==="Any category"||category===p.category)score+=5;else score-=2;
@@ -133,7 +135,7 @@ function rankSampleItems(){
   if(p.styles.includes(style))score+=2;
   if(p.occasions.includes(occasion))score+=2;
   if(selectedColours.some(c=>(colourMap[c]||[]).includes(p.colour)))score+=3;
-  const fitMatch=(fit==="Regular"&&p.fit==="Regular fit")||(fit==="Relaxed"&&p.fit==="Relaxed fit");
+  const fitMatch=(fit==="Regular"&&p.fit==="Regular")||(fit==="Relaxed"&&p.fit==="Relaxed")||(fit==="Slim"&&p.fit==="Slim")||(fit==="Oversized"&&p.fit==="Oversized");
   if(fitMatch)score+=1;
   return {index,score};
  }).sort((a,b)=>b.score-a.score);
@@ -158,13 +160,13 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
 });
 
 if(byId("share-location"))byId("share-location").addEventListener("click",async()=>{
- const p=items[selected],message="VENDORA sample location: "+p.name+" · "+p.floor+" · "+p.department+" · "+p.row+" · "+p.aisle+" · "+p.rack;
+ const p=items[selected];if(!p)return;const message="VENDORA sample location: "+p.name+" · "+p.floor+" · "+p.department+" · "+p.row+" · "+p.aisle+" · "+p.rack;
  const status=byId("share-status");
  try{if(navigator.share)await navigator.share({title:"My VENDORA store find",text:message});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);if(status)status.textContent="Location copied. You can share it from your phone."; }else if(status)status.textContent=message;}
  catch(error){if(error.name!=="AbortError"&&status)status.textContent="Share was unavailable. Use Copy location instead.";}
 });
 if(byId("copy-location"))byId("copy-location").addEventListener("click",async()=>{
- const p=items[selected],message=[p.name,p.floor,p.department,p.row,p.aisle,p.rack].join(" · "),status=byId("share-status");\n if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack});
+ const p=items[selected];if(!p)return;const message=[p.name,p.floor,p.department,p.row,p.aisle,p.rack].join(" · "),status=byId("share-status");\n if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack});
  try{await navigator.clipboard.writeText(message);if(status)status.textContent="Sample location copied to your clipboard.";}catch(error){if(status)status.textContent=message;}
 });
 
