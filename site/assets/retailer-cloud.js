@@ -80,13 +80,14 @@ $("import-csv").onclick=async()=>{
   const seen=new Set();
   rows.forEach((row,index)=>{
    if(!row.sku||!row.product_name)throw new Error("CSV row "+(index+2)+" needs both SKU and product_name.");
-   if(seen.has(row.sku))throw new Error("Duplicate SKU in this CSV: "+row.sku);
-   seen.add(row.sku);
+   const rowKey=row.sku+"::"+String(row.branch_code||"").trim().toUpperCase();
+   if(seen.has(rowKey))throw new Error("Duplicate SKU and branch combination in this CSV: "+row.sku+" / "+(row.branch_code||"no branch"));
+   seen.add(rowKey);
   });
   const requestBytes=new TextEncoder().encode(JSON.stringify({action:"catalog.upsert",tenant_id:activeTenant,rows})).byteLength;
   if(requestBytes>1_400_000)throw new Error("This CSV expands beyond the 1.5 MB cloud request limit. Split it into smaller files or shorten long descriptions.");
   const result=await call("catalog.upsert",{tenant_id:activeTenant,rows});
-  status("app-status","Imported "+(result.imported||0)+" SKU variants atomically into the cloud workspace.");
+  status("app-status","Imported "+(result.imported||0)+" catalogue rows across SKU/branch combinations atomically.");
   await loadSnapshot();
  }catch(e){status("app-status","Import stopped: "+e.message)}
  finally{button.disabled=false;button.textContent=previous}
