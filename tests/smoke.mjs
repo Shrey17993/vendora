@@ -11,6 +11,8 @@ for(const p of [
   "site/showcase/index.html",
   "site/kiosk/index.html",
   "site/assets/kiosk-mode.js",
+  "site/assets/signature-motion.css",
+  "site/assets/signature-motion.js",
   "site/retailer-cloud/index.html",
   "site/retailer-console/index.html",
   "site/assets/retailer-cloud.js",
@@ -32,6 +34,10 @@ const workflowTest=read("supabase/tests/vendora_cloud_workflow.sql");
 const kiosk=read("site/kiosk/index.html");
 const kioskScript=read("site/assets/kiosk-mode.js");
 const demoData=read("site/assets/vendora-data.js");
+const homepage=read("site/index.html");
+const showcase=read("site/showcase/index.html");
+const motion=read("site/assets/signature-motion.js");
+const motionCss=read("site/assets/signature-motion.css");
 const multiBranchMigration=read("supabase/migrations/20261228131500_allow_branch_scoped_variant_rows_in_atomic_catalog_import.sql");
 
 assert.match(cloud,/Duplicate SKU and branch combination/);
@@ -52,5 +58,12 @@ assert.match(kiosk,/Touch-first shopper kiosk/);
 assert.match(demoData,/vendora\.kiosk\.showcase\.v1/);
 assert.match(kioskScript,/240000/);
 assert.match(kioskScript,/data-kiosk-preset/);
+assert.match(homepage,/signature-motion\\.css/);
+assert.match(homepage,/signature-motion\\.js/);
+assert.match(showcase,/signature-motion\\.css/);
+assert.match(showcase,/signature-motion\\.js/);
+assert.match(motion,/IntersectionObserver/);
+assert.match(motion,/hero-signal-card/);
+assert.match(motionCss,/prefers-reduced-motion/);
 
 console.log("VENDORA smoke checks passed.");
