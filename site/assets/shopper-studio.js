@@ -136,7 +136,7 @@ function rankSampleItems(queryText){
  const selectedColours=[...colours];
  const queryWords=String(queryText||"").toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2);
  const colourMap={"Warm neutrals":["Blush","Clay","Cream","Sand"],"Earthy":["Olive","Sand"],"Pastels":["Blush"],"Bold":["Ink","Clay"]};
- const eligible=items.map((p,index)=>({p,index})).filter(x=>x.p.sizes.includes(size)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0&&(!branch||x.p.branch===branch));
+ const eligible=items.map((p,index)=>({p,index})).filter(x=>x.p.sizes.includes(size)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0&&x.p.floor&&x.p.zone&&x.p.aisle&&x.p.bay&&x.p.rack&&(!branch||x.p.branch===branch));
  const ranked=eligible.map(({p,index})=>{
   let score=0;
   const searchable=[p.name,p.category,p.colour,p.sku,p.branch].join(" ").toLowerCase();
