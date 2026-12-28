@@ -127,7 +127,7 @@ if(window.VendoraData&&typeof window.VendoraData.trackEvent==="function"){
   return result;
  };
 }
-function toShopperItem(r){const loc=[r.bay,r.rack].filter(Boolean).join(" / ");const styles=r.style_tags?r.style_tags.split("|").map(x=>x.trim()).filter(Boolean):(r.category==="Co-ord sets"?["Minimal","Fusion"]:r.category==="Ethnic wear"?["Classic","Fusion"]:["Classic","Statement"]);const occasions=r.occasion_tags?r.occasion_tags.split("|").map(x=>x.trim()).filter(Boolean):(r.category==="Ethnic wear"?["Wedding","Sangeet","Festive"]:["Everyday","Travel","Party"]);return {id:r.product_id,sku:r.sku,name:r.product_name,image_url:r.image_url||"",colour:r.colour,fit:r.fit||"Fit not supplied",price:Number(r.price)||0,category:r.category,sizes:r.size?[r.size]:[],styles,occasions,department:r.category,floor:r.floor||"Location not supplied",row:r.zone||"Zone not supplied",aisle:r.aisle||"Aisle not supplied",rack:loc||"Rack not mapped",zone:r.zone||"",stock_qty:r.stock_qty,updated_at:r.updated_at,branch:r.branch||"Branch not supplied"};}
+function toShopperItem(r){const loc=[r.bay,r.rack].filter(Boolean).join(" / ");const styles=r.style_tags?r.style_tags.split("|").map(x=>x.trim()).filter(Boolean):(r.category==="Co-ord sets"?["Minimal","Fusion"]:r.category==="Ethnic wear"?["Classic","Fusion"]:["Classic","Statement"]);const occasions=r.occasion_tags?r.occasion_tags.split("|").map(x=>x.trim()).filter(Boolean):(r.category==="Ethnic wear"?["Wedding","Sangeet","Festive"]:["Everyday","Travel","Party"]);return {id:r.product_id,sku:r.sku,name:r.product_name,description:r.description||"",image_url:r.image_url||"",colour:r.colour,fit:r.fit||"Fit not supplied",price:Number(r.price)||0,category:r.category,sizes:r.size?[r.size]:[],styles,occasions,department:r.category,floor:r.floor||"Location not supplied",row:r.zone||"Zone not supplied",aisle:r.aisle||"Aisle not supplied",rack:loc||"Rack not mapped",zone:r.zone||"",stock_qty:r.stock_qty,updated_at:r.updated_at,branch:r.branch||"Branch not supplied"};}
 let items=records.map(toShopperItem);
 if(!items.length)items=[{name:"No catalogue records",colour:"—",fit:"—",price:0,category:"—",sizes:[],styles:[],occasions:[],department:"—",floor:"—",row:"—",aisle:"—",rack:"No rack mapping",zone:""}];
 let visibleIndices=[0,1,2].filter(i=>i<items.length);
@@ -207,7 +207,7 @@ function rankSampleItems(queryText){
  const eligible=items.map((p,index)=>({p,index})).filter(x=>x.p.sizes.includes(size)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0&&x.p.floor&&x.p.zone&&x.p.aisle&&x.p.bay&&x.p.rack&&(!branch||x.p.branch===branch));
  const ranked=eligible.map(({p,index})=>{
   let score=0;
-  const searchable=[p.name,p.category,p.colour,p.sku,p.branch].join(" ").toLowerCase();
+  const searchable=[p.name,p.description,p.category,p.colour,p.sku,p.branch,p.fit,...p.styles,...p.occasions].join(" ").toLowerCase();
   queryWords.forEach(word=>{if(searchable.includes(word))score+=2;});
   if(branch&&p.branch!==branch)score-=100;
   if(category==="Any category"||category===p.category)score+=5;else score-=2;
@@ -243,12 +243,12 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",async(
    const response=await fetch(base,{method:"POST",headers:{"apikey":key,"Content-Type":"application/json"},body:JSON.stringify({action:"public.discover",tenant_slug:cloudSlug,branch_code:cloudBranch})});
    const payload=await response.json();
    if(!response.ok)throw new Error(payload.error||"Retailer catalogue could not be loaded.");
-   const cloudRecords=(payload.products||[]).map(p=>({product_id:p.products?.id||p.product_id||p.id,sku:p.sku,product_name:p.name,category:p.category,price:Number(p.price_minor||0)/100,size:p.size,colour:p.colour,fit:p.fit,style_tags:Array.isArray(p.style_tags)?p.style_tags.join("|"):"",occasion_tags:Array.isArray(p.occasion_tags)?p.occasion_tags.join("|"):"",image_url:p.image_url,branch:payload.branch?.name||p.branch,stock_qty:String(p.quantity),updated_at:p.observed_at,floor:p.rack?.floor||"",zone:p.rack?.zone||"",aisle:p.rack?.aisle||"",bay:p.rack?.bay||"",rack:p.rack?.rack||""}));
+   const cloudRecords=(payload.products||[]).map(p=>({product_id:p.products?.id||p.product_id||p.id,sku:p.sku,product_name:p.name,description:p.description||"",category:p.category,price:Number(p.price_minor||0)/100,size:p.size,colour:p.colour,fit:p.fit,style_tags:Array.isArray(p.style_tags)?p.style_tags.join("|"):"",occasion_tags:Array.isArray(p.occasion_tags)?p.occasion_tags.join("|"):"",image_url:p.image_url,branch:payload.branch?.name||p.branch,stock_qty:String(p.quantity),updated_at:p.observed_at,floor:p.rack?.floor||"",zone:p.rack?.zone||"",aisle:p.rack?.aisle||"",bay:p.rack?.bay||"",rack:p.rack?.rack||""}));
    items=cloudRecords.map(toShopperItem);cloudEventContext={tenant_slug:cloudSlug,branch_code:cloudBranch};visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
    if(byId("brief-status"))byId("brief-status").textContent="Connected to "+payload.tenant.name+" · "+payload.branch.name+". Live retailer catalogue loaded.";
   }catch(error){if(byId("brief-status"))byId("brief-status").textContent="Live catalogue unavailable: "+error.message;return;}
  }else{
-  items=records.map(toShopperItem);cloudEventContext=null;
+  items=(window.VendoraData?window.VendoraData.getRecords():records).map(toShopperItem);cloudEventContext=null;
   visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
  }
  const query=(byId("shopper-query")&&byId("shopper-query").value.trim())||(byId("voice-transcript")&&byId("voice-transcript").value.trim())||(byId("photo-description")&&byId("photo-description").value.trim())||"";
@@ -268,16 +268,15 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",async(
 });
 
 if(byId("share-location"))byId("share-location").addEventListener("click",async()=>{
- const p=items[selected];if(!p)return;if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack,search_at:activeSearchAt});const message="VENDORA sample location: "+p.name+" · "+p.floor+" · "+p.department+" · "+p.row+" · "+p.aisle+" · "+p.rack;
+ const p=items[selected];if(!p)return;if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack,search_at:activeSearchAt});const message="VENDORA store location: "+p.name+" · "+p.floor+" · "+p.department+" · "+p.row+" · "+p.aisle+" · "+p.rack;
  const status=byId("share-status");
- if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack});
  try{if(navigator.share)await navigator.share({title:"My VENDORA store find",text:message});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);if(status)status.textContent="Location copied. You can share it from your phone."; }else if(status)status.textContent=message;}
  catch(error){if(error.name!=="AbortError"&&status)status.textContent="Share was unavailable. Use Copy location instead.";}
 });
 if(byId("copy-location"))byId("copy-location").addEventListener("click",async()=>{
  const p=items[selected];if(!p)return;const message=[p.name,p.floor,p.department,p.row,p.aisle,p.rack].join(" · "),status=byId("share-status");
  if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack});
- try{await navigator.clipboard.writeText(message);if(status)status.textContent="Sample location copied to your clipboard.";}catch(error){if(status)status.textContent=message;}
+ try{await navigator.clipboard.writeText(message);if(status)status.textContent=cloudEventContext?"Store location copied to your clipboard.":"Sample location copied to your clipboard.";}catch(error){if(status)status.textContent=message;}
 });
 
 renderProducts();
