@@ -29,6 +29,11 @@ const budget=byId("pref-budget"),budgetLabel=byId("budget-value");
 function inr(v){return "₹"+Number(v).toLocaleString("en-IN");}
 if(budget)budget.addEventListener("input",()=>{if(budgetLabel)budgetLabel.textContent="Up to "+inr(budget.value);});
 if(budget)budget.dispatchEvent(new Event("input"));
+const branchField=document.createElement("label");branchField.className="preference-field";branchField.innerHTML="<span>Store branch</span>";
+const branchSelect=document.createElement("select");branchSelect.id="pref-branch";branchField.append(branchSelect);
+const categoryField=byId("pref-category")?.closest("label");if(categoryField&&categoryField.parentElement)categoryField.parentElement.append(branchField);
+function refreshBranches(){const current=branchSelect.value;const branches=[...new Set(items.map(p=>p.branch).filter(Boolean))];branchSelect.replaceChildren();const all=document.createElement("option");all.value="";all.textContent="Any available branch";branchSelect.append(all);branches.forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;branchSelect.append(o);});branchSelect.value=branches.includes(current)?current:"";}
+refreshBranches();
 
 let photoUrl="";
 const photo=byId("shopper-photo");
@@ -96,16 +101,30 @@ if(byId("compare-toggle"))byId("compare-toggle").addEventListener("click",()=>{
  [...compared].forEach(i=>{const p=items[i],col=document.createElement("div");col.className="compare-col";const name=document.createElement("b");name.textContent=p.name;const detail=document.createElement("p");detail.textContent=p.colour+" · "+p.fit+" · "+inr(p.price)+" · "+p.department;col.append(name,detail);grid.append(col);});
  panel.append(grid);panel.hidden=false;
 });
-if(byId("style-toggle"))byId("style-toggle").addEventListener("click",()=>{const p=byId("style-together-panel");if(p)p.hidden=!p.hidden;});
+if(byId("style-toggle"))byId("style-toggle").addEventListener("click",()=>{
+ const panel=byId("style-together-panel");if(!panel)return;panel.hidden=!panel.hidden;if(panel.hidden)return;
+ panel.replaceChildren();const label=document.createElement("span");label.className="studio-kicker";label.textContent="STYLE TOGETHER / RULE-BASED SAMPLE";
+ const title=document.createElement("b");title.textContent="Build around "+items[selected].name;
+ const intro=document.createElement("p");intro.textContent="Suggestions are drawn from other in-stock records in the selected branch. This is catalogue pairing, not AI styling.";
+ panel.append(label,title,intro);
+ const branch=byId("pref-branch")?byId("pref-branch").value:"";
+ const candidates=items.map((p,index)=>({p,index})).filter(x=>x.index!==selected&&(!branch||x.p.branch===branch)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0).slice(0,3);
+ if(!candidates.length){const empty=document.createElement("p");empty.textContent="No other in-stock sample records are available in this branch yet.";panel.append(empty);return;}
+ const list=document.createElement("div");list.className="compare-grid";
+ candidates.forEach(({p,index})=>{const card=document.createElement("div");card.className="compare-col";const name=document.createElement("b");name.textContent=p.name;const detail=document.createElement("p");detail.textContent=p.category+" · "+p.colour+" · "+inr(p.price)+" · "+p.stock_qty+" reported";const choose=document.createElement("button");choose.type="button";choose.className="text-action";choose.textContent="View this piece ↗";choose.addEventListener("click",()=>{selected=index;renderSelected();goStep(1);});card.append(name,detail,choose);list.append(card);});
+ panel.append(list);
+ });
 
 function rankSampleItems(){
  const occasion=byId("pref-occasion")?byId("pref-occasion").value:"Everyday";
  const category=byId("pref-category")?byId("pref-category").value:"Any category";
  const maxPrice=Number(budget?budget.value:5000);
+ const branch=byId("pref-branch")?byId("pref-branch").value:"";
  const selectedColours=[...colours];
  const colourMap={"Warm neutrals":["Blush","Clay","Cream","Sand"],"Earthy":["Olive","Sand"],"Pastels":["Blush"],"Bold":["Ink","Clay"]};
  const ranked=items.map((p,index)=>{
   let score=0;
+  if(branch&&p.branch!==branch)score-=100;
   if(category==="Any category"||category===p.category)score+=5;else score-=2;
   if(p.price<=maxPrice)score+=4;else score-=Math.min(6,Math.ceil((p.price-maxPrice)/1500));
   if(p.sizes.includes(size))score+=3;else score-=5;
@@ -148,7 +167,7 @@ if(byId("copy-location"))byId("copy-location").addEventListener("click",async()=
 
 renderProducts();
 renderSelected();
-window.addEventListener("storage",event=>{if(event.key===window.VendoraData.key){const previous=selected;items=window.VendoraData.getRecords().map(toShopperItem);visibleIndices=[0,1,2].filter(i=>i<items.length);selected=Math.min(previous,Math.max(0,items.length-1));renderProducts();renderSelected();}});
+window.addEventListener("storage",event=>{if(event.key===window.VendoraData.key){const previous=selected;items=window.VendoraData.getRecords().map(toShopperItem);visibleIndices=[0,1,2].filter(i=>i<items.length);refreshBranches();selected=Math.min(previous,Math.max(0,items.length-1));renderProducts();renderSelected();}});
 const reveals=document.querySelectorAll(".reveal");
 if("IntersectionObserver"in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{threshold:.12});
