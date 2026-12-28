@@ -93,7 +93,7 @@ A shopper result is eligible only when the selected size has positive reported s
 ## Investor and retailer showcase
 
 - `/showcase/` is the guided presentation entry point for investor and fashion-retailer walkthroughs.
-- `/kiosk/` is a touch-first, full-screen shopper demo using a separate browser-local sample catalogue key. It has guided sample briefs for occasionwear, workwear and travel, a reset control, and a four-minute inactivity reset.
+- `/kiosk/` is a touch-first, full-screen shopper demo using a separate browser-local sample catalogue key. It has guided sample briefs for occasionwear, workwear and travel, a reset control, and a four-minute inactivity reset. The kiosk contains no cloud API credentials and does not send sample activity to a retailer cloud workspace.
 - Kiosk sessions do not connect to a retailer workspace or transmit shopper events to the cloud. Product, stock, branch and rack information are fictional sample records. The sample map is illustrative and must not be used for real-world navigation.
 - `/retailer-console/` remains a separate local-only retailer operations demonstration. It uses its own local demo key and sample dataset; its imports, edits and event measurements are not cloud retailer data.
 - `/retailer-cloud/` remains the separate authenticated workspace for a real retailer's own records. Do not use the showcase sample data as a claim of customer adoption, store integration, live inventory or measured commercial outcomes.
