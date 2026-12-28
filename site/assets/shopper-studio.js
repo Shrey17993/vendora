@@ -103,7 +103,7 @@ if(byId("compare-toggle"))byId("compare-toggle").addEventListener("click",()=>{
  if(compared.size<2){panel.hidden=false;panel.textContent="Select two sample pieces to compare colour, fit, price and department.";return;}
  panel.replaceChildren();const heading=document.createElement("strong");heading.textContent="Compare your selected alternatives.";panel.append(heading);
  const grid=document.createElement("div");grid.className="compare-grid";
- [...compared].forEach(i=>{const p=items[i],col=document.createElement("div");col.className="compare-col";const name=document.createElement("b");name.textContent=p.name;const detail=document.createElement("p");detail.textContent=p.colour+" · "+p.fit+" · "+inr(p.price)+" · "+p.department;col.append(name,detail);grid.append(col);});
+ [...compared].forEach(i=>{const p=items[i],col=document.createElement("div");col.className="compare-col";const name=document.createElement("b");name.textContent=p.name;const detail=document.createElement("p");detail.textContent=p.sku+" · "+p.colour+" / "+(p.sizes[0]||"Size unknown")+" / "+p.fit+" · "+inr(p.price)+" · "+p.branch+" · "+p.rack+" · Stock "+(p.stock_qty===""?"unknown":p.stock_qty);col.append(name,detail);grid.append(col);});
  panel.append(grid);panel.hidden=false;
 });
 function renderShortlist(){
