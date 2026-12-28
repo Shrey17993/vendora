@@ -88,7 +88,7 @@ function renderSelected(){
  if(byId("location-rack"))byId("location-rack").textContent=p.rack;
  if(byId("location-stock"))byId("location-stock").textContent=Number(p.stock_qty)>0?"Reported stock: "+p.stock_qty:Number(p.stock_qty)===0?"Reported out of stock":"Stock unknown";
  if(byId("location-floor"))byId("location-floor").textContent=p.floor;
- if(byId("location-department"))byId("location-department").textContent=p.department;
+ if(byId("location-department"))byId("location-department").textContent=p.department+" · "+p.branch;
  if(byId("location-row"))byId("location-row").textContent=p.row;
  if(byId("location-aisle"))byId("location-aisle").textContent=p.aisle;
  document.querySelectorAll(".store-map-zone").forEach(z=>z.classList.toggle("highlight",z.dataset.zone===p.zone));
@@ -136,6 +136,8 @@ function rankSampleItems(queryText){
  const eligible=items.map((p,index)=>({p,index})).filter(x=>x.p.sizes.includes(size)&&x.p.stock_qty!==""&&Number(x.p.stock_qty)>0&&(!branch||x.p.branch===branch));
  const ranked=eligible.map(({p,index})=>{
   let score=0;
+  const searchable=[p.name,p.category,p.colour,p.sku,p.branch].join(" ").toLowerCase();
+  queryWords.forEach(word=>{if(searchable.includes(word))score+=2;});
   if(branch&&p.branch!==branch)score-=100;
   if(category==="Any category"||category===p.category)score+=5;else score-=2;
   if(p.price<=maxPrice)score+=4;else score-=Math.min(6,Math.ceil((p.price-maxPrice)/1500));
@@ -166,7 +168,7 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
  const branchText=byId("pref-branch")&&byId("pref-branch").value||"Any branch";
  const ranked=rankSampleItems(query);
  if(window.VendoraData)window.VendoraData.trackEvent("discovery_search",{query,branch:branchText,occasion,category,budget:Number(budget?budget.value:5000),size,fit,style:chosenStyle,result_skus:ranked.slice(0,3).map(r=>items[r.index].sku)});
- if(byId("match-brief-summary"))byId("match-brief-summary").textContent=occasion+" · "+category+" · "+colourText+" · "+size+" / "+fit+" · "+chosenStyle+" · Up to "+budgetText;
+ if(byId("match-brief-summary"))byId("match-brief-summary").textContent=occasion+" · "+category+" · "+branchText+" · "+colourText+" · "+size+" / "+fit+" · "+chosenStyle+" · Up to "+budgetText;
  if(byId("brief-status"))byId("brief-status").textContent=ranked.length?(query?"Request captured. ":"")+(photo&&photo.files&&photo.files.length?"Reference photo preview attached locally. ":"")+"Results use visible rules against shared local retailer records; no AI model or external retailer feed is connected. Closest eligible match: "+items[ranked[0].index].name+".":"No in-stock variant matches the selected size and branch. Try another size or branch; no unavailable variant is being recommended.";
  goStep(1);
 });
@@ -174,6 +176,7 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
 if(byId("share-location"))byId("share-location").addEventListener("click",async()=>{
  const p=items[selected];if(!p)return;if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack});const message="VENDORA sample location: "+p.name+" · "+p.floor+" · "+p.department+" · "+p.row+" · "+p.aisle+" · "+p.rack;
  const status=byId("share-status");
+ if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack});
  try{if(navigator.share)await navigator.share({title:"My VENDORA store find",text:message});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);if(status)status.textContent="Location copied. You can share it from your phone."; }else if(status)status.textContent=message;}
  catch(error){if(error.name!=="AbortError"&&status)status.textContent="Share was unavailable. Use Copy location instead.";}
 });
