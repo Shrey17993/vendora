@@ -30,7 +30,7 @@ main{padding:34px clamp(20px,4vw,56px) 70px;min-width:0}.headrow{display:flex;al
 (function(){
 'use strict';
 var seed=window.VendoraData.seed,rows=window.VendoraData.getRecords(),editing=-1;
-var fields=['product_id','sku','product_name','category','price','size','colour','branch','stock_qty','updated_at','floor','zone','aisle','bay','rack'];
+var fields=['product_id','sku','product_name','category','price','size','colour','fit','branch','stock_qty','updated_at','floor','zone','aisle','bay','rack'];
 var $=function(id){return document.getElementById(id)};
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2400)}
@@ -52,7 +52,7 @@ function renderCatalogue(){
 var q=($('catalogue-search').value||'').toLowerCase(),cat=$('category-filter').value,st=$('stock-filter').value;
 var cats=Array.from(new Set(rows.map(function(r){return r.category}).filter(Boolean))).sort(),select=$('category-filter'),old=select.value;select.innerHTML='<option value="">All categories</option>'+cats.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');select.value=cats.indexOf(old)>=0?old:'';
 var list=rows.filter(function(r){var hay=[r.product_id,r.sku,r.product_name,r.category,r.colour,r.rack,r.zone].join(' ').toLowerCase();return (!q||hay.indexOf(q)>=0)&&(!cat||r.category===cat)&&(!st||stock(r)===st)});
-$('catalogue-body').innerHTML=list.map(function(r){var i=rows.indexOf(r);return '<tr><td><b>'+esc(r.product_name)+'</b><small>'+esc(r.sku)+' · '+esc(r.product_id)+'</small></td><td>'+esc(r.category)+'</td><td>'+esc(r.colour)+' / '+esc(r.size)+'</td><td>₹'+Number(r.price||0).toLocaleString('en-IN')+'</td><td>'+badge(stock(r))+' '+esc(r.stock_qty===''?'—':r.stock_qty)+'</td><td>'+esc(location(r))+'</td><td>'+badge(age(r))+'</td><td><button class="rowbtn" data-edit="'+i+'">Edit mapping</button></td></tr>'}).join('');
+$('catalogue-body').innerHTML=list.map(function(r){var i=rows.indexOf(r);return '<tr><td><b>'+esc(r.product_name)+'</b><small>'+esc(r.sku)+' · '+esc(r.product_id)+'</small></td><td>'+esc(r.category)+'</td><td>'+esc(r.colour)+' / '+esc(r.size)+' / '+esc(r.fit||'Fit not supplied')+'</td><td>₹'+Number(r.price||0).toLocaleString('en-IN')+'</td><td>'+badge(stock(r))+' '+esc(r.stock_qty===''?'—':r.stock_qty)+'</td><td>'+esc(location(r))+'</td><td>'+badge(age(r))+'</td><td><button class="rowbtn" data-edit="'+i+'">Edit mapping</button></td></tr>'}).join('');
 $('catalogue-empty').hidden=!!list.length;bindEdit();
 }
 function renderInventory(){
