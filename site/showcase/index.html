@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1412">
+<meta name="description" content="A guided VENDORA showcase for investors and fashion retailers: shopper discovery, kiosk experience and retailer operations using clearly labelled sample data.">
+<link rel="canonical" href="https://vendora-retailer-site.onrender.com/showcase/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<title>VENDORA — Investor & Retailer Showcase</title>
+<style>
+:root{--night:#0b1412;--night2:#111d17;--gold:#e8bd7b;--cream:#f4eee3;--muted:#aeb6aa;--line:rgba(232,189,123,.22);--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+header{height:76px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font:500 20px var(--serif);letter-spacing:.24em}.mark{width:28px;height:28px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-style:italic;transform:rotate(45deg)}.mark span{transform:rotate(-45deg)}.navlinks{display:flex;gap:24px;color:#c2c7bc;font-size:10px}.navlinks a:hover{color:var(--gold)}
+.hero{position:relative;min-height:540px;display:flex;align-items:center;overflow:hidden;background:#0c1512 url("/assets/vendora-hero.webp") center 46%/cover no-repeat}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,12,.97),rgba(5,13,12,.86) 43%,rgba(5,13,12,.18)),linear-gradient(0deg,rgba(5,13,12,.7),transparent 55%)}.hero-copy{position:relative;max-width:760px;padding:78px 0}.eyebrow,.kicker{font-size:9px;letter-spacing:.27em;text-transform:uppercase;color:var(--gold);font-weight:700}.hero h1{font:500 clamp(46px,6vw,78px)/1.02 var(--serif);letter-spacing:-.04em;margin:23px 0}.hero h1 em{color:var(--gold);font-weight:500}.hero p{max-width:630px;color:#d0d3c8;font-size:14px;line-height:1.9}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;background:linear-gradient(120deg,#f2d09b,#dfae68);color:#17201c;font-size:10px;font-weight:700;letter-spacing:.05em}.button.quiet{border:1px solid rgba(242,218,181,.55);background:transparent;color:var(--cream)}
+.notice{padding:17px 0;background:#1a251e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.notice .wrap{display:flex;align-items:flex-start;gap:13px;color:#d2d3c8;font-size:10px;line-height:1.7}.notice b{color:var(--gold);white-space:nowrap}
+.section{padding:82px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:34px}.section h2{font:500 clamp(36px,4vw,54px)/1.05 var(--serif);margin:12px 0 0}.section h2 em{color:var(--gold);font-weight:500}.section-head p{max-width:430px;color:var(--muted);font-size:11px;line-height:1.8;margin:0}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.route{min-height:330px;padding:26px;border:1px solid var(--line);background:linear-gradient(150deg,#17251d,#0f1914);display:flex;flex-direction:column;position:relative;overflow:hidden}.route:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(232,189,123,.12);border-radius:50%;right:-110px;top:-105px;box-shadow:0 0 0 28px rgba(232,189,123,.025),0 0 0 58px rgba(232,189,123,.02)}.route-number{font:italic 18px var(--serif);color:var(--gold)}.route h3{font:500 29px var(--serif);margin:28px 0 11px}.route p{font-size:11px;line-height:1.8;color:#adb6aa;margin:0 0 23px}.route ul{padding-left:17px;margin:0 0 28px;color:#c9cfc4;font-size:10px;line-height:2}.route .button{margin-top:auto;align-self:flex-start}
+.flow{background:#eae4d9;color:#17211b}.flow .kicker{color:#9b7448}.flow h2 em{color:#9b7448}.flow .section-head p{color:#626b60}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.step{border-top:1px solid rgba(23,33,27,.3);padding:17px 8px 0 0}.step span{font:italic 20px var(--serif);color:#9b7448}.step b{display:block;font:500 20px var(--serif);margin:13px 0 8px}.step p{font-size:10px;line-height:1.8;color:#626b60;margin:0}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:15px}.evidence article{padding:24px;border:1px solid var(--line);background:#111d17}.evidence h3{font:500 22px var(--serif);margin:0 0 10px}.evidence p{font-size:10px;line-height:1.85;color:#adb6aa;margin:0}.evidence .good{color:#d9c39d}
+footer{padding:25px 0;border-top:1px solid rgba(255,255,255,.1);color:#899287;font-size:9px;letter-spacing:.1em}.foot{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:850px){.routes{grid-template-columns:1fr}.route{min-height:280px}.section-head{display:block}.section-head p{margin-top:16px}.steps{grid-template-columns:1fr 1fr}.navlinks{gap:12px}}
+@media(max-width:520px){.wrap{width:calc(100% - 30px)}header{height:64px}.navlinks a:not(:last-child){display:none}.brand{font-size:17px}.hero{min-height:560px;background-position:62% center}.hero-copy{padding:62px 0}.hero h1{font-size:48px}.notice .wrap{display:block}.notice b{display:block;margin-bottom:4px}.section{padding:60px 0}.steps,.evidence{grid-template-columns:1fr}.foot{display:block;line-height:1.8}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="/"><span class="mark"><span>V</span></span> VENDORA</a>
+<nav class="navlinks" aria-label="Showcase navigation"><a href="#journey">Presentation flow</a><a href="/kiosk/">Shopper kiosk</a><a href="/retailer-console/">Retailer demo</a><a href="/">Company website</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<div class="eyebrow">A guided product walkthrough</div>
+<h1>Make every store<br><em>findable.</em></h1>
+<p>VENDORA connects the way a shopper describes what they want to the product variant, branch availability and physical destination inside a fashion store. This showcase lets you experience both sides of that journey.</p>
+<div class="actions"><a class="button" href="/kiosk/">Launch shopper kiosk ↗</a><a class="button quiet" href="/retailer-console/">Explore retailer operations ↗</a></div>
+</div></div></section>
+<div class="notice"><div class="wrap"><b>SHOWCASE DATA NOTICE</b><span>There is no participating retailer yet. All products, branches, stock quantities, store zones and sample activity in these demos are fictional demonstration records. They are isolated from retailer cloud accounts and are not evidence of live store integration, customers, sales or measured results.</span></div></div>
+<section class="section"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Choose the journey</div><h2>One platform.<br><em>Two sides of discovery.</em></h2></div><p>Use the kiosk to demonstrate the shopper experience, then switch to the local retailer workspace to show how catalogue, inventory, rack mapping and discovery signals connect.</p></div>
+<div class="routes">
+<article class="route"><span class="route-number">01 / SHOPPER</span><h3>The kiosk experience.</h3><p>A touch-first, full-screen shopper journey designed for a store display or tablet browser.</p><ul><li>Start with text, photo palette or voice</li><li>Shape the brief by occasion, budget, size and fit</li><li>Explore ranked sample products and compare</li><li>Carry a selected variant to its sample rack</li></ul><a class="button" href="/kiosk/">Open kiosk demo ↗</a></article>
+<article class="route"><span class="route-number">02 / RETAILER</span><h3>The store command view.</h3><p>A local sample workspace that exposes the operational data needed to make discovery dependable.</p><ul><li>Catalogue and SKU variants</li><li>Branch stock and freshness states</li><li>Rack hierarchy and mapping coverage</li><li>Sample discovery events and no-match signals</li></ul><a class="button" href="/retailer-console/">Open retailer demo ↗</a></article>
+<article class="route"><span class="route-number">03 / PLATFORM</span><h3>The real workspace path.</h3><p>The cloud workspace is separate from the fictional showcase. It is ready for a retailer to create an account and load its own approved data.</p><ul><li>Authenticated retailer workspaces</li><li>Tenant-separated catalogue and branches</li><li>Atomic CSV import and rack verification</li><li>Opt-in public discovery for retailer data</li></ul><a class="button quiet" href="/retailer-cloud/">Open cloud workspace ↗</a></article>
+</div>
+</div></section>
+<section class="section flow" id="journey"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Suggested walkthrough</div><h2>A simple 5-minute<br><em>product story.</em></h2></div><p>Run this sequence in front of an investor or shop owner. Each step demonstrates an actual interface and a specific product hypothesis—without presenting sample data as a customer result.</p></div>
+<div class="steps">
+<div class="step"><span>01</span><b>Start with intent</b><p>Open the kiosk and choose a sample scenario. Explain how text, photo-derived colour and supported voice input reduce the need to browse a whole catalogue.</p></div>
+<div class="step"><span>02</span><b>Show the match</b><p>Review the ranked product variants. Change the size, compare options and explain that matching is deterministic and grounded in the visible sample catalogue.</p></div>
+<div class="step"><span>03</span><b>Complete the handoff</b><p>Open Smart Trial for variant context, then Find it to show the branch, floor, zone, aisle, bay and rack fields carried with the selected SKU.</p></div>
+<div class="step"><span>04</span><b>Switch to operations</b><p>Open the retailer demo. Show how catalogue quality, stock freshness and rack coverage govern whether a shopper result can safely be shown.</p></div>
+</div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head"><div><div class="kicker">What is real today</div><h2>Clear about the<br><em>prototype boundary.</em></h2></div><p>The strongest presentation is specific about what works now, what is simulated and what needs a retailer integration.</p></div>
+<div class="evidence">
+<article><h3 class="good">Interactive now</h3><p>Local text matching, structured shopper preferences, supported browser voice capture, local photo colour extraction, comparison, shortlist, sample stock/freshness states, retailer-side catalogue editing and CSV workflows.</p></article>
+<article><h3>Sample data only</h3><p>Product catalogue, stock quantities, branch names, rack map, sample events and all operational metrics shown in the local demos. They are illustrative records, not retailer data.</p></article>
+<article><h3>Requires a retailer</h3><p>Real catalogue and POS/ERP feeds, inventory accuracy, store-specific rack validation, retailer identity, production deployment and evidence of shopper adoption or commercial uplift.</p></article>
+<article><h3>Roadmap integrations</h3><p>Automated semantic image understanding, realistic on-body virtual try-on, dedicated kiosk hardware, fitting-room and smart-mirror integrations are not represented as live capabilities.</p></article>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 VENDORA · IN-STORE DISCOVERY</span><span>DEMONSTRATION ENVIRONMENT · SYNTHETIC SAMPLE DATA</span></div></footer>
+</body></html>
