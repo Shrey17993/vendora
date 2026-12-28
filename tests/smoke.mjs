@@ -15,7 +15,7 @@ for(const p of [
   "site/assets/vendora-data.js",
   "supabase/functions/vendora-api/index.ts",
   "supabase/migrations/20261228130500_atomic_workspace_bootstrap_and_drop_duplicate_inventory_index.sql",
-  "supabase/migrations/20261228131309_add_tenant_fk_supporting_indexes.sql",
+  "supabase/migrations/20261228131800_add_tenant_fk_supporting_indexes.sql",
   "supabase/migrations/20261228131500_allow_branch_scoped_variant_rows_in_atomic_catalog_import.sql",
   "supabase/tests/vendora_cloud_workflow.sql"
 ]){
@@ -39,8 +39,8 @@ assert.match(api,/async function fetchPaged/);
 assert.match(api,/VENDORA could not complete this request/);
 assert.match(multiBranchMigration,/Duplicate SKU and branch in import batch/);
 assert.match(multiBranchMigration,/conflicting product or variant details/);
-assert.match(workflowTest,/vendora_cloud_workflow regression test/i);
+assert.match(workflowTest,/VENDORA cloud workflow regression test/i);
 assert.match(workflowTest,/ROLLBACK;/);
-assert.match(workflowTest,/Shopper eligibility/);
+assert.match(workflowTest,/shopper eligibility/i);
 
 console.log("VENDORA smoke checks passed.");
