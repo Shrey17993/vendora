@@ -87,6 +87,7 @@ function renderSelected(){
  if(byId("trial-selected-meta"))byId("trial-selected-meta").textContent=p.sku+" · "+p.colour+" · Size "+size+" · "+p.fit;
  if(byId("location-product-name"))byId("location-product-name").textContent=p.name;
  if(byId("location-variant"))byId("location-variant").textContent=p.sku+" · "+p.colour+" · Size "+size+" · "+p.branch;
+ if(byId("location-variant"))byId("location-variant").textContent=p.sku+" · "+p.colour+" · Size "+size+" · "+p.branch;
  if(byId("location-rack"))byId("location-rack").textContent=p.rack;
  if(byId("location-stock")){const fresh=p.updated_at&&Date.now()-Date.parse(p.updated_at)<=86400000;byId("location-stock").textContent=Number(p.stock_qty)>0?"Reported "+p.stock_qty+" · "+(fresh?"Fresh feed":"Stale — verify"):Number(p.stock_qty)===0?"Reported out of stock":"Stock unknown";}
  if(byId("location-floor"))byId("location-floor").textContent=p.floor;
