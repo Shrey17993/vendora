@@ -1,0 +1,128 @@
+(() => {
+"use strict";
+const byId=id=>document.getElementById(id);
+const menu=byId("menuToggle"),nav=byId("navLinks"),header=byId("header");
+function closeMenu(open){if(nav)nav.classList.toggle("open",open);document.body.classList.toggle("menu-open",open);if(menu){menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");}}
+if(menu)menu.addEventListener("click",()=>closeMenu(menu.getAttribute("aria-expanded")!=="true"));
+if(nav)nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>closeMenu(false)));
+window.addEventListener("scroll",()=>{if(header)header.classList.toggle("scrolled",window.scrollY>24);},{passive:true});
+
+const panes=[byId("studio-brief"),byId("studio-matches"),byId("studio-trial"),byId("studio-locate")];
+const tabs=[...document.querySelectorAll("[data-studio-step]")];
+function goStep(n){n=Math.max(0,Math.min(3,n));panes.forEach((p,i)=>{if(p)p.hidden=i!==n;});tabs.forEach((b,i)=>{b.classList.toggle("active",i===n);b.setAttribute("aria-selected",String(i===n));});}
+tabs.forEach(b=>b.addEventListener("click",()=>goStep(Number(b.dataset.studioStep))));
+document.querySelectorAll("[data-go-step]").forEach(b=>b.addEventListener("click",()=>goStep(Number(b.dataset.goStep))));
+
+const modeButtons=[...document.querySelectorAll("[data-input-mode]")];
+const modePanels={text:byId("mode-text"),photo:byId("mode-photo"),voice:byId("mode-voice")};
+function setMode(mode){modeButtons.forEach(b=>{const active=b.dataset.inputMode===mode;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});Object.keys(modePanels).forEach(k=>{if(modePanels[k])modePanels[k].hidden=k!==mode;});}
+modeButtons.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.inputMode)));
+
+let size="M",fit="Regular",style="Fusion";
+const colours=new Set(["Warm neutrals"]);
+function singleChoice(selector,key,callback){document.querySelectorAll(selector).forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(selector).forEach(b=>{const on=b===button;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});callback(button.dataset[key]);}));}
+singleChoice("[data-size-choice]","sizeChoice",v=>size=v);
+singleChoice("[data-fit-choice]","fitChoice",v=>fit=v);
+singleChoice("[data-style-choice]","styleChoice",v=>style=v);
+document.querySelectorAll("[data-colour-choice]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.colourChoice;if(colours.has(v))colours.delete(v);else colours.add(v);b.classList.toggle("selected",colours.has(v));b.setAttribute("aria-pressed",String(colours.has(v)));}));
+const budget=byId("pref-budget"),budgetLabel=byId("budget-value");
+function inr(v){return "₹"+Number(v).toLocaleString("en-IN");}
+if(budget)budget.addEventListener("input",()=>{if(budgetLabel)budgetLabel.textContent="Up to "+inr(budget.value);});
+if(budget)budget.dispatchEvent(new Event("input"));
+
+let photoUrl="";
+const photo=byId("shopper-photo");
+if(photo)photo.addEventListener("change",()=>{
+ const file=photo.files&&photo.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){photo.value="";return;}
+ if(photoUrl)URL.revokeObjectURL(photoUrl);
+ photoUrl=URL.createObjectURL(file);
+ if(byId("photo-preview-image"))byId("photo-preview-image").src=photoUrl;
+ if(byId("photo-file-name"))byId("photo-file-name").textContent=file.name;
+ if(byId("photo-preview"))byId("photo-preview").hidden=false;
+ if(byId("brief-status"))byId("brief-status").textContent="Reference image shown locally only. It has not been uploaded or analysed.";
+});
+if(byId("remove-photo"))byId("remove-photo").addEventListener("click",()=>{
+ if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl="";
+ if(photo)photo.value="";
+ if(byId("photo-preview"))byId("photo-preview").hidden=true;
+});
+
+let recognition=null;
+const voiceButton=byId("start-voice"),voiceStatus=byId("voice-status");
+if(voiceButton)voiceButton.addEventListener("click",()=>{
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){if(voiceStatus)voiceStatus.textContent="Voice capture is not supported here. Use Text instead.";return;}
+ if(recognition){try{recognition.stop();}catch(e){}recognition=null;}
+ recognition=new Speech();recognition.lang=(byId("voice-language")&&byId("voice-language").value)||"en-IN";recognition.interimResults=false;recognition.continuous=false;
+ voiceButton.classList.add("is-listening");voiceButton.textContent="Listening…";
+ if(voiceStatus)voiceStatus.textContent="Listening. Describe what you have in mind.";
+ recognition.onresult=event=>{const words=event.results[0][0].transcript;if(byId("voice-transcript"))byId("voice-transcript").value=words;if(byId("shopper-query"))byId("shopper-query").value=words;if(voiceStatus)voiceStatus.textContent="Voice captured. Edit the words before continuing if needed.";};
+ recognition.onerror=event=>{if(voiceStatus)voiceStatus.textContent="Voice capture stopped ("+event.error+"). You can use text instead.";};
+ recognition.onend=()=>{voiceButton.classList.remove("is-listening");voiceButton.innerHTML="<span>◉</span> Start speaking";};
+ try{recognition.start();}catch(e){if(voiceStatus)voiceStatus.textContent="Microphone could not start. Check browser permissions or use text.";}
+});
+
+const items=[
+ {name:"Pastel embroidered kurta",colour:"Blush",fit:"Relaxed fit",price:2999,department:"ETHNIC WEAR",floor:"LEVEL 01",row:"ROW 02",aisle:"AISLE 04",rack:"BAY B / RACK 03",zone:"B03"},
+ {name:"Earth-tone co-ord set",colour:"Olive",fit:"Regular fit",price:4499,department:"CONTEMPORARY",floor:"LEVEL 01",row:"ROW 01",aisle:"AISLE 02",rack:"BAY A / RACK 02",zone:"A02"},
+ {name:"Soft-drape festive dress",colour:"Clay",fit:"Flowing fit",price:5499,department:"OCCASION WEAR",floor:"LEVEL 01",row:"ROW 03",aisle:"AISLE 01",rack:"BAY C / RACK 01",zone:"C01"}
+];
+let selected=0;
+const compared=new Set();
+function renderSelected(){
+ const p=items[selected];
+ document.querySelectorAll("[data-sample-product]").forEach(c=>c.classList.toggle("selected-product",Number(c.dataset.sampleProduct)===selected));
+ document.querySelectorAll("[data-select-product]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.selectProduct)===selected)));
+ if(byId("trial-selected-name"))byId("trial-selected-name").textContent=p.name;
+ if(byId("trial-selected-meta"))byId("trial-selected-meta").textContent=p.colour+" · Size "+size+" · "+fit+" fit";
+ if(byId("location-product-name"))byId("location-product-name").textContent=p.name;
+ if(byId("location-rack"))byId("location-rack").textContent=p.rack;
+ if(byId("location-floor"))byId("location-floor").textContent=p.floor;
+ if(byId("location-department"))byId("location-department").textContent=p.department;
+ if(byId("location-row"))byId("location-row").textContent=p.row;
+ if(byId("location-aisle"))byId("location-aisle").textContent=p.aisle;
+ document.querySelectorAll(".store-map-zone").forEach(z=>z.classList.toggle("highlight",z.dataset.zone===p.zone));
+}
+document.querySelectorAll("[data-select-product]").forEach(b=>b.addEventListener("click",()=>{selected=Number(b.dataset.selectProduct);renderSelected();}));
+document.querySelectorAll("[data-compare-product]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.compareProduct);if(compared.has(i))compared.delete(i);else if(compared.size<2)compared.add(i);b.setAttribute("aria-pressed",String(compared.has(i)));b.textContent=compared.has(i)?"✓ Added to compare":"＋ Compare";if(byId("compare-count"))byId("compare-count").textContent=String(compared.size);}));
+if(byId("compare-toggle"))byId("compare-toggle").addEventListener("click",()=>{
+ const panel=byId("compare-panel");if(!panel)return;
+ if(compared.size<2){panel.hidden=false;panel.textContent="Select two sample pieces to compare colour, fit, price and department.";return;}
+ panel.replaceChildren();const heading=document.createElement("strong");heading.textContent="Compare your selected alternatives.";panel.append(heading);
+ const grid=document.createElement("div");grid.className="compare-grid";
+ [...compared].forEach(i=>{const p=items[i],col=document.createElement("div");col.className="compare-col";const name=document.createElement("b");name.textContent=p.name;const detail=document.createElement("p");detail.textContent=p.colour+" · "+p.fit+" · "+inr(p.price)+" · "+p.department;col.append(name,detail);grid.append(col);});
+ panel.append(grid);panel.hidden=false;
+});
+if(byId("style-toggle"))byId("style-toggle").addEventListener("click",()=>{const p=byId("style-together-panel");if(p)p.hidden=!p.hidden;});
+
+if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
+ const query=(byId("shopper-query")&&byId("shopper-query").value.trim())||(byId("voice-transcript")&&byId("voice-transcript").value.trim())||"";
+ const occasion=byId("pref-occasion")?byId("pref-occasion").value:"Everyday";
+ const category=byId("pref-category")?byId("pref-category").value:"Any category";
+ const chosenStyle=style;
+ const colourText=[...colours].join(", ")||"Open to colour";
+ const budgetText=inr(budget?budget.value:5000);
+ if(byId("match-brief-summary"))byId("match-brief-summary").textContent=occasion+" · "+category+" · "+colourText+" · "+size+" / "+fit+" · "+chosenStyle+" · Up to "+budgetText;
+ if(byId("brief-status"))byId("brief-status").textContent=query||photo&&photo.files&&photo.files.length?"Your sample brief is ready. Explore illustrative matches; no retailer catalogue is connected.":"Your preferences are ready. Explore illustrative matches.";
+ goStep(1);
+});
+
+if(byId("share-location"))byId("share-location").addEventListener("click",async()=>{
+ const p=items[selected],message="VENDORA sample location: "+p.name+" · "+p.floor+" · "+p.department+" · "+p.row+" · "+p.aisle+" · "+p.rack;
+ const status=byId("share-status");
+ try{if(navigator.share)await navigator.share({title:"My VENDORA store find",text:message});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);if(status)status.textContent="Location copied. You can share it from your phone."; }else if(status)status.textContent=message;}
+ catch(error){if(error.name!=="AbortError"&&status)status.textContent="Share was unavailable. Use Copy location instead.";}
+});
+if(byId("copy-location"))byId("copy-location").addEventListener("click",async()=>{
+ const p=items[selected],message=[p.name,p.floor,p.department,p.row,p.aisle,p.rack].join(" · "),status=byId("share-status");
+ try{await navigator.clipboard.writeText(message);if(status)status.textContent="Sample location copied to your clipboard.";}catch(error){if(status)status.textContent=message;}
+});
+
+renderSelected();
+const reveals=document.querySelectorAll(".reveal");
+if("IntersectionObserver"in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{threshold:.12});
+ reveals.forEach(node=>observer.observe(node));
+}else reveals.forEach(node=>node.classList.add("is-visible"));
+})();
