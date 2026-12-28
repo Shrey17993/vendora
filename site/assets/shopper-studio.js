@@ -214,7 +214,28 @@ function rankSampleItems(queryText){
  renderSelected();
  return ranked;
 }
-if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
+if(byId("discover-looks"))byId("discover-looks").addEventListener("click",async()=>{
+ const cloudSlug=byId("cloud-store-slug")?byId("cloud-store-slug").value.trim().toLowerCase():"";
+ const cloudBranch=byId("cloud-branch-code")?byId("cloud-branch-code").value.trim().toUpperCase():"";
+ if(cloudSlug||cloudBranch){
+  if(!cloudSlug||!cloudBranch){if(byId("brief-status"))byId("brief-status").textContent="Enter both the retailer workspace slug and branch code, or leave both empty to use the sample catalogue.";return;}
+  try{
+   const base=document.querySelector('meta[name="vendora-api-url"]')?.content;
+   const key=document.querySelector('meta[name="vendora-publishable-key"]')?.content;
+   if(!base||!key)throw new Error("Cloud discovery is not configured on this page.");
+   if(byId("brief-status"))byId("brief-status").textContent="Connecting to the retailer's enabled catalogue…";
+   const response=await fetch(base,{method:"POST",headers:{"apikey":key,"Content-Type":"application/json"},body:JSON.stringify({action:"public.discover",tenant_slug:cloudSlug,branch_code:cloudBranch})});
+   const payload=await response.json();
+   if(!response.ok)throw new Error(payload.error||"Retailer catalogue could not be loaded.");
+   const cloudRecords=(payload.products||[]).map(p=>({product_id:p.products?.id||p.product_id||p.id,sku:p.sku,product_name:p.name,category:p.category,price:Number(p.price_minor||0)/100,size:p.size,colour:p.colour,fit:p.fit,style_tags:Array.isArray(p.style_tags)?p.style_tags.join("|"):"",occasion_tags:Array.isArray(p.occasion_tags)?p.occasion_tags.join("|"):"",image_url:p.image_url,branch:payload.branch?.name||p.branch,stock_qty:String(p.quantity),updated_at:p.observed_at,floor:p.rack?.floor||"",zone:p.rack?.zone||"",aisle:p.rack?.aisle||"",bay:p.rack?.bay||"",rack:p.rack?.rack||""}));
+   if(!cloudRecords.length)throw new Error("This branch has no currently available catalogue variants.");
+   items=cloudRecords.map(toShopperItem);visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
+   if(byId("brief-status"))byId("brief-status").textContent="Connected to "+payload.tenant.name+" · "+payload.branch.name+". Live retailer catalogue loaded.";
+  }catch(error){if(byId("brief-status"))byId("brief-status").textContent="Live catalogue unavailable: "+error.message;return;}
+ }else{
+  items=records.map(toShopperItem);
+  visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
+ }
  const query=(byId("shopper-query")&&byId("shopper-query").value.trim())||(byId("voice-transcript")&&byId("voice-transcript").value.trim())||(byId("photo-description")&&byId("photo-description").value.trim())||"";
  const occasion=byId("pref-occasion")?byId("pref-occasion").value:"Everyday";
  const category=byId("pref-category")?byId("pref-category").value:"Any category";
