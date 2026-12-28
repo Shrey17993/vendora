@@ -113,7 +113,7 @@ if(voiceButton)voiceButton.addEventListener("click",()=>{
 });
 
 const records=window.VendoraData?window.VendoraData.getRecords():[];
-let cloudEventContext=null;
+let cloudEventContext=null;\nlet cloudDataTruncated=false;
 let cloudSessionId="";
 try{cloudSessionId=sessionStorage.getItem("vendora.public.session")||"";if(!cloudSessionId){cloudSessionId=crypto.randomUUID();sessionStorage.setItem("vendora.public.session",cloudSessionId)}}catch(e){cloudSessionId="";}
 if(window.VendoraData&&typeof window.VendoraData.trackEvent==="function"){
@@ -253,11 +253,11 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",async(
    const payload=await response.json();
    if(!response.ok)throw new Error(payload.error||"Retailer catalogue could not be loaded.");
    const cloudRecords=(payload.products||[]).map(p=>({product_id:p.products?.id||p.product_id||p.id,sku:p.sku,product_name:p.name,description:p.description||"",category:p.category,price:Number(p.price_minor||0)/100,size:p.size,colour:p.colour,fit:p.fit,style_tags:Array.isArray(p.style_tags)?p.style_tags.join("|"):"",occasion_tags:Array.isArray(p.occasion_tags)?p.occasion_tags.join("|"):"",image_url:p.image_url,branch:payload.branch?.name||p.branch,stock_qty:String(p.quantity),updated_at:p.observed_at,floor:p.rack?.floor||"",zone:p.rack?.zone||"",aisle:p.rack?.aisle||"",bay:p.rack?.bay||"",rack:p.rack?.rack||"",rack_verified_at:p.rack?.verified_at||""}));
-   items=cloudRecords.map(toShopperItem);cloudEventContext={tenant_slug:cloudSlug,branch_code:cloudBranch};visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
+   items=cloudRecords.map(toShopperItem);cloudEventContext={tenant_slug:cloudSlug,branch_code:cloudBranch};cloudDataTruncated=payload.truncated===true;visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
    if(byId("brief-status"))byId("brief-status").textContent="Connected to "+payload.tenant.name+" · "+payload.branch.name+". Live retailer catalogue loaded.";
   }catch(error){if(byId("brief-status"))byId("brief-status").textContent="Live catalogue unavailable: "+error.message;return;}
  }else{
-  items=(window.VendoraData?window.VendoraData.getRecords():records).map(toShopperItem);cloudEventContext=null;
+  items=(window.VendoraData?window.VendoraData.getRecords():records).map(toShopperItem);cloudEventContext=null;cloudDataTruncated=false;
   visibleIndices=[0,1,2].filter(i=>i<items.length);selected=0;refreshBranches();renderProducts();renderSelected();
  }
  const query=(byId("shopper-query")&&byId("shopper-query").value.trim())||(byId("voice-transcript")&&byId("voice-transcript").value.trim())||(byId("photo-description")&&byId("photo-description").value.trim())||"";
@@ -272,7 +272,7 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",async(
  if(window.VendoraData)window.VendoraData.trackEvent("discovery_search",{query,branch:branchText,occasion,category,budget:Number(budget?budget.value:5000),size,fit,style:chosenStyle,result_skus:ranked.slice(0,3).map(r=>items[r.index].sku)});
  if(!ranked.length&&window.VendoraData)window.VendoraData.trackEvent("no_match",{query,branch:branchText,size});
  if(byId("match-brief-summary"))byId("match-brief-summary").textContent=occasion+" · "+category+" · "+branchText+" · "+colourText+" · "+size+" / "+fit+" · "+chosenStyle+" · Up to "+budgetText;
- if(byId("brief-status"))byId("brief-status").textContent=ranked.length?(query?"Request captured. ":"")+(photo&&photo.files&&photo.files.length?"Photo palette extracted locally ("+extractedPhotoColors.join(", ")+"). ":"")+"Results use visible catalogue rules against the shared retailer records; no external AI vision model or live retailer feed is connected. Closest eligible match: "+items[ranked[0].index].name+".":"No in-stock variant matches the selected size and branch. Try another size or branch; no unavailable variant is being recommended.";
+ if(byId("brief-status"))byId("brief-status").textContent=(cloudDataTruncated?"The retailer catalogue exceeds the current 50,000-record retrieval cap; results may be incomplete. ":"")+(ranked.length?(query?"Request captured. ":"")+(photo&&photo.files&&photo.files.length?"Photo palette extracted locally ("+extractedPhotoColors.join(", ")+"). ":"")+"Results use visible catalogue rules against the shared retailer records; no external AI vision model or live retailer feed is connected. Closest eligible match: "+items[ranked[0].index].name+".":"No in-stock variant matches the selected size and branch. Try another size or branch; no unavailable variant is being recommended.");
  goStep(1);
 });
 
