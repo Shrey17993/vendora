@@ -162,7 +162,7 @@ function rankSampleItems(queryText){
  return ranked;
 }
 if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
- const query=(byId("shopper-query")&&byId("shopper-query").value.trim())||(byId("voice-transcript")&&byId("voice-transcript").value.trim())||"";
+ const query=(byId("shopper-query")&&byId("shopper-query").value.trim())||(byId("voice-transcript")&&byId("voice-transcript").value.trim())||(byId("photo-description")&&byId("photo-description").value.trim())||"";
  const occasion=byId("pref-occasion")?byId("pref-occasion").value:"Everyday";
  const category=byId("pref-category")?byId("pref-category").value:"Any category";
  const chosenStyle=style;
