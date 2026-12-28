@@ -132,6 +132,7 @@ function rankSampleItems(){
   if(p.price<=maxPrice)score+=4;else score-=Math.min(6,Math.ceil((p.price-maxPrice)/1500));
   if(p.sizes.includes(size))score+=3;else score-=5;
   if(p.stock_qty===""||p.stock_qty==null)score-=3;else if(Number(p.stock_qty)<=0)score-=8;else if(Number(p.stock_qty)<=2)score-=1;
+  if(!p.updated_at||Date.now()-Date.parse(p.updated_at)>86400000)score-=2;
   if(p.styles.includes(style))score+=2;
   if(p.occasions.includes(occasion))score+=2;
   if(selectedColours.some(c=>(colourMap[c]||[]).includes(p.colour)))score+=3;
@@ -139,6 +140,7 @@ function rankSampleItems(){
   if(fitMatch)score+=1;
   return {index,score};
  }).sort((a,b)=>b.score-a.score);
+ if(!ranked.length){visibleIndices=[];renderProducts();selected=-1;renderSelected();return [];}
  visibleIndices=ranked.slice(0,3).map(r=>r.index);
  renderProducts();
  selected=ranked[0].index;
@@ -152,21 +154,23 @@ if(byId("discover-looks"))byId("discover-looks").addEventListener("click",()=>{
  const chosenStyle=style;
  const colourText=[...colours].join(", ")||"Open to colour";
  const budgetText=inr(budget?budget.value:5000);
+ const branchText=byId("pref-branch")&&byId("pref-branch").value||"Any branch";
  const ranked=rankSampleItems();
  if(window.VendoraData)window.VendoraData.trackEvent("discovery_search",{query,branch:branchText,occasion,category,budget:Number(budget?budget.value:5000),size,fit,style:chosenStyle,result_skus:ranked.slice(0,3).map(r=>items[r.index].sku)});
  if(byId("match-brief-summary"))byId("match-brief-summary").textContent=occasion+" · "+category+" · "+colourText+" · "+size+" / "+fit+" · "+chosenStyle+" · Up to "+budgetText;
- if(byId("brief-status"))byId("brief-status").textContent=(query?"Request captured. ":"")+(photo&&photo.files&&photo.files.length?"Reference photo preview attached locally. ":"")+"Sample results are ranked using visible preference rules, not an AI model or live retailer catalogue. Closest sample match: "+items[ranked[0].index].name+".";
+ if(byId("brief-status"))byId("brief-status").textContent=ranked.length?(query?"Request captured. ":"")+(photo&&photo.files&&photo.files.length?"Reference photo preview attached locally. ":"")+"Results use visible rules against shared local retailer records; no AI model or external retailer feed is connected. Closest eligible match: "+items[ranked[0].index].name+".":"No in-stock variant matches the selected size and branch. Try another size or branch; no unavailable variant is being recommended.";
  goStep(1);
 });
 
 if(byId("share-location"))byId("share-location").addEventListener("click",async()=>{
- const p=items[selected];if(!p)return;const message="VENDORA sample location: "+p.name+" · "+p.floor+" · "+p.department+" · "+p.row+" · "+p.aisle+" · "+p.rack;
+ const p=items[selected];if(!p)return;if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack});const message="VENDORA sample location: "+p.name+" · "+p.floor+" · "+p.department+" · "+p.row+" · "+p.aisle+" · "+p.rack;
  const status=byId("share-status");
  try{if(navigator.share)await navigator.share({title:"My VENDORA store find",text:message});else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);if(status)status.textContent="Location copied. You can share it from your phone."; }else if(status)status.textContent=message;}
  catch(error){if(error.name!=="AbortError"&&status)status.textContent="Share was unavailable. Use Copy location instead.";}
 });
 if(byId("copy-location"))byId("copy-location").addEventListener("click",async()=>{
- const p=items[selected];if(!p)return;const message=[p.name,p.floor,p.department,p.row,p.aisle,p.rack].join(" · "),status=byId("share-status");\n if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack});
+ const p=items[selected];if(!p)return;const message=[p.name,p.floor,p.department,p.row,p.aisle,p.rack].join(" · "),status=byId("share-status");
+ if(window.VendoraData)window.VendoraData.trackEvent("locate_handoff",{sku:p.sku,product_id:p.id,branch:p.branch,location:p.rack});
  try{await navigator.clipboard.writeText(message);if(status)status.textContent="Sample location copied to your clipboard.";}catch(error){if(status)status.textContent=message;}
 });
 
