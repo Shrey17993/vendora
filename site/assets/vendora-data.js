@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const KEY="vendora.demo.store.v1";
+const KEY=location.pathname.startsWith("/kiosk/")?"vendora.kiosk.showcase.v1":"vendora.demo.store.v1";
 const seed=[
 {product_id:"VD-1001",sku:"VD-1001-BLS-M",product_name:"Pastel embroidered kurta",category:"Ethnic wear",price:2999,size:"M",colour:"Blush",fit:"Relaxed",style_tags:"Classic|Fusion",occasion_tags:"Wedding|Sangeet|Festive",image_url:"",branch:"Sample flagship",stock_qty:"8",updated_at:new Date(Date.now()-2*3600000).toISOString(),floor:"Level 01",zone:"B03",aisle:"Aisle 04",bay:"Bay B",rack:"Rack 03"},
 {product_id:"VD-1002",sku:"VD-1002-OLV-M",product_name:"Earth-tone co-ord set",category:"Co-ord sets",price:4499,size:"M",colour:"Olive",fit:"Regular",style_tags:"Minimal|Fusion",occasion_tags:"Everyday|Travel|Party",image_url:"",branch:"Sample flagship",stock_qty:"2",updated_at:new Date(Date.now()-5*3600000).toISOString(),floor:"Level 01",zone:"A02",aisle:"Aisle 02",bay:"Bay A",rack:"Rack 02"},
