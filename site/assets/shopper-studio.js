@@ -113,7 +113,8 @@ if(voiceButton)voiceButton.addEventListener("click",()=>{
 });
 
 const records=window.VendoraData?window.VendoraData.getRecords():[];
-let cloudEventContext=null;\nlet cloudDataTruncated=false;
+let cloudEventContext=null;
+let cloudDataTruncated=false;
 let cloudSessionId="";
 try{cloudSessionId=sessionStorage.getItem("vendora.public.session")||"";if(!cloudSessionId){cloudSessionId=crypto.randomUUID();sessionStorage.setItem("vendora.public.session",cloudSessionId)}}catch(e){cloudSessionId="";}
 if(window.VendoraData&&typeof window.VendoraData.trackEvent==="function"){
