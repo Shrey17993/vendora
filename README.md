@@ -8,7 +8,7 @@ Static, mobile-first VENDORA public website with a separate authenticated retail
 - `/associate/` — local associate retrieval and exception-reporting demonstration
 - `/retailer-cloud/` — authenticated multi-tenant retailer workspace backed by Supabase
 - `/showcase/` — guided investor and fashion-retailer walkthrough hub
-- `/kiosk/` — touch-first shopper kiosk with mood-led entry points, browser-local sample discovery, visitor reset controls and an inactivity warning
+- `/kiosk/` — touch-first shopper kiosk with mood-led entry points, browser-local sample discovery by default, optional branch-configured cloud discovery, visitor reset controls and an inactivity warning
 - `/early-access/` — retailer pilot request
 - `/investors/` — thesis, wedge, expansion path and current-stage framing
 - `/privacy/` — retailer enquiry privacy notice
@@ -50,5 +50,5 @@ The India-wide statement is an ambition and product direction, not a claim of cu
 
 
 ## Physical kiosk deployment boundary
-The kiosk is a browser-based prototype, not a packaged kiosk operating system or offline-ready appliance. The seasonal style journal was removed from the public kiosk and local retailer console until a properly connected campaign system is deliberately reintroduced. The browser session returns to the attract screen after inactivity, warns before clearing the session, and clears local demo activity when a visitor session resets or the page returns after being backgrounded. Before installation in a public store, deploy on managed kiosk hardware with browser/app pinning, OS-level restart and network controls, physical-device security, a tested offline content strategy, retailer-specific catalogue and map validation, and an on-site accessibility/touchscreen test. Do not expose the company website or reset controls on a public production terminal without a store-operator decision.
+The kiosk is a browser-based prototype, not a packaged kiosk operating system or offline-ready appliance. It uses the sample catalogue by default; a branch-specific launch link from the authenticated cloud workspace can configure it for a retailer slug and branch code. That cloud mode requires public discovery to be explicitly enabled and an internet connection. Visitor resets preserve the branch configuration so the next shopper stays in the correct store context. The seasonal style journal was removed from the public kiosk and local retailer console until a properly connected campaign system is deliberately reintroduced. The browser session returns to the attract screen after inactivity, warns before clearing the session, and clears local demo activity when a visitor session resets or the page returns after being backgrounded. Before installation in a public store, deploy on managed kiosk hardware with browser/app pinning, OS-level restart and network controls, physical-device security, a tested offline content strategy, retailer-specific catalogue and map validation, and an on-site accessibility/touchscreen test. Do not expose the company website or reset controls on a public production terminal without a store-operator decision.
 

@@ -179,8 +179,8 @@ function renderShortlist(){
 }
 if(byId("shortlist-toggle"))byId("shortlist-toggle").addEventListener("click",()=>{
  const p=items[selected];if(!p)return;
- const saved=window.VendoraData.getShortlist();if(!saved.some(x=>x.sku===p.sku))saved.push({sku:p.sku,product_id:p.id,name:p.name,branch:p.branch,price:p.price,size:size,colour:p.colour,location:p.rack,saved_at:new Date().toISOString()});
- window.VendoraData.saveShortlist(saved);window.VendoraData.trackEvent("shortlist_saved",{sku:p.sku});renderShortlist();byId("shortlist-toggle").textContent="Saved to shortlist ✓";
+ const saved=window.VendoraData.getShortlist();if(!saved.some(x=>x.sku===p.sku&&x.branch===p.branch))saved.push({sku:p.sku,product_id:p.id,name:p.name,branch:p.branch,price:p.price,size:size,colour:p.colour,location:p.rack,saved_at:new Date().toISOString()});
+ window.VendoraData.saveShortlist(saved);window.VendoraData.trackEvent("shortlist_saved",{sku:p.sku,branch:p.branch});renderShortlist();byId("shortlist-toggle").textContent="Saved to shortlist ✓";
 });
 if(byId("style-toggle"))byId("style-toggle").addEventListener("click",()=>{
  const panel=byId("style-together-panel");if(!panel)return;panel.hidden=!panel.hidden;if(panel.hidden)return;if(!items[selected]){panel.textContent="Select an eligible product first.";return;}if(window.VendoraData)window.VendoraData.trackEvent("style_together_opened",{sku:items[selected].sku});

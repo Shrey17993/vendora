@@ -52,6 +52,7 @@ assert.match(cloud,/requestBytes>1_400_000/);
 assert.match(cloud,/The CSV contains an unclosed quoted value/);
 assert.match(cloud,/Enter both the first branch name and branch code/);
 assert.match(shopper,/cloudDataTruncated/);
+assert.match(shopper,/x.sku===p.sku&&x.branch===p.branch/);
 assert.match(api,/new TextEncoder\(\)\.encode\(rawBody\)\.byteLength/);
 assert.match(api,/db\.rpc\("vendora_create_tenant"/);
 assert.match(api,/async function fetchPaged/);
