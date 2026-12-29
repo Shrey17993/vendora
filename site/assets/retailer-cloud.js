@@ -27,14 +27,20 @@ function renderLaunchReadiness(){
  const complete=racks.filter(r=>[r.floor,r.zone,r.aisle,r.bay,r.rack].every(v=>typeof v==="string"&&v.trim())).length;
  const verified=racks.filter(r=>!!r.verified_at).length;
  const observed=inventory.filter(r=>r.observed_at).length;
- const positive=inventory.filter(r=>Number(r.quantity)>0).length;
+ const knownQuantity=inventory.filter(r=>r.quantity!==null&&r.quantity!==undefined&&r.quantity!=="").length;
+ const positiveRows=inventory.filter(r=>Number(r.quantity)>0);
+ const verifiedKeys=new Set(racks.filter(r=>r.verified_at).map(r=>r.variant_id+"|"+r.branch_id));
+ const positiveWithVerifiedPath=positiveRows.filter(r=>verifiedKeys.has(r.variant_id+"|"+r.branch_id)).length;
+ const stockObservationsReady=inventory.length>0&&knownQuantity===inventory.length&&observed===inventory.length;
+ const allPathsComplete=racks.length>0&&complete===racks.length;
+ const allSellableStockMapped=positiveRows.length>0&&positiveWithVerifiedPath===positiveRows.length;
  const checks=[
   ["Retailer workspace",!!workspace,workspace?"Active workspace: "+workspace.name:"Create a retailer workspace first."],
   ["Active branch",branches.some(b=>b.active!==false),branches.length+" branch record(s); "+branches.filter(b=>b.active!==false).length+" active."],
   ["Sellable catalogue",variants.length>0,variants.length+" sellable variant(s) imported."],
-  ["Stock observations",inventory.length>0,inventory.length+" branch inventory record(s); "+observed+" have an observation timestamp; "+positive+" report positive quantity."],
-  ["Complete physical paths",complete>0,complete+" of "+racks.length+" rack record(s) have all five location fields."],
-  ["Verified destinations",verified>0,verified+" rack record(s) have a verification timestamp. Verification applies to the mapping at the time checked."],
+  ["Stock observations",stockObservationsReady,inventory.length+" branch inventory record(s); "+knownQuantity+" have a known quantity; "+observed+" have an observation timestamp."],
+  ["Complete physical paths",allPathsComplete,complete+" of "+racks.length+" rack record(s) have all five location fields."],
+  ["Verified destinations",allSellableStockMapped,positiveWithVerifiedPath+" of "+positiveRows.length+" positive-stock branch variants have verified rack destinations; verification records the mapping at the time checked."],
   ["Public shopper discovery",workspace?.public_discovery_enabled===true,workspace?.public_discovery_enabled?"Enabled for this workspace.":"Off by default; an owner/admin must enable it after review."]
  ];
  checks.forEach(([title,done,detail])=>{
@@ -158,7 +164,7 @@ $("branch-form").onsubmit=async e=>{e.preventDefault();try{const r=await call("b
 $("workspace-select").onchange=async()=>{activeTenant=$("workspace-select").value;await loadSnapshot()};
 $("refresh").onclick=()=>loadWorkspaces().catch(e=>status("app-status",e.message));
 $("rack-body").addEventListener("click",async e=>{const btn=e.target.closest("[data-verify-rack]");if(!btn)return;btn.disabled=true;try{await call("rack.verify",{tenant_id:activeTenant,branch_id:btn.dataset.branchId,variant_id:btn.dataset.variantId});status("app-status","Rack location verified. It can now appear in public shopper discovery.");await loadSnapshot()}catch(err){btn.disabled=false;status("app-status",err.message)}});
-$("public-toggle").onclick=async()=>{try{const current=$("public-toggle").getAttribute("aria-pressed")==="true";const r=await call("tenant.public_discovery",{tenant_id:activeTenant,enabled:!current});const w=workspaces.find(x=>x.id===activeTenant);if(w)w.public_discovery_enabled=r.public_discovery_enabled;$("public-toggle").setAttribute("aria-pressed",String(r.public_discovery_enabled));status("app-status",r.public_discovery_enabled?"Public discovery enabled. Branch-specific kiosk links are now available below the branch settings.":"Public discovery disabled.");renderBranchKioskLinks()}catch(e){status("app-status",e.message)}};
+$("public-toggle").onclick=async()=>{try{const current=$("public-toggle").getAttribute("aria-pressed")==="true";const r=await call("tenant.public_discovery",{tenant_id:activeTenant,enabled:!current});const w=workspaces.find(x=>x.id===activeTenant);if(w)w.public_discovery_enabled=r.public_discovery_enabled;$("public-toggle").setAttribute("aria-pressed",String(r.public_discovery_enabled));status("app-status",r.public_discovery_enabled?"Public discovery enabled. Branch-specific kiosk links are now available below the branch settings.":"Public discovery disabled.");renderBranchKioskLinks();renderLaunchReadiness()}catch(e){status("app-status",e.message)}};
 function parseCSV(text){
  const rows=[];let row=[],cell="",quoted=false;
  text=String(text).replace(/^\\uFEFF/,"");

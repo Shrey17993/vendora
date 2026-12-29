@@ -74,6 +74,8 @@ assert.match(cloud,/branch-kiosk-links/);
 assert.match(cloud,/renderBranchKioskLinks/);
 assert.match(cloud,/renderLaunchReadiness/);
 assert.match(cloud,/renderInventoryTable/);
+assert.match(cloud,/positiveWithVerifiedPath/);
+assert.match(cloud,/renderLaunchReadiness\(\)/);
 assert.match(homepage,/signature-motion\.css/);
 assert.match(homepage,/signature-motion\.js/);
 assert.match(homepage,/landing-editorial\.css/);
