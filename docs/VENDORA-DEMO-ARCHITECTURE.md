@@ -110,3 +110,6 @@ The product workflow is discovery → exact SKU/variant → branch availability 
 - The current /associate/ page is a local-only demonstration using the shared browser sample catalogue and event log. It is not an authenticated staff workflow, does not write to the cloud tenant, and does not validate real physical inventory.
 
 The proposed operational north star is Verified Product Retrieval Rate = successful verified retrievals / retrieval attempts. Establish a real-store baseline before making improvement claims. Also track failed retrieval rate, time to retrieval, stale inventory share, unverified-location share and exception resolution time.
+
+
+The local retailer console also aggregates associate demo events into a reported found rate (associate-reported found outcomes divided by started retrieval attempts) and an exception count. These are local interaction measurements only. They must not be labelled a Verified Product Retrieval Rate until a real pilot defines the verification method, confirms outcomes and establishes a baseline.
