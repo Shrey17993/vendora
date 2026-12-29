@@ -7,7 +7,7 @@
 <meta name="vendora-api-url" content="https://uzjexfjaalajcsidrdce.supabase.co/functions/v1/vendora-api">
 <meta name="description" content="VENDORA is the in-store discovery layer for physical retail: photo, voice and text-led discovery, personalised product matching and product-to-rack wayfinding, beginning with a focused fashion retail pilot.">
 <link rel="canonical" href="https://vendora-retailer-site.onrender.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="VENDORA"><meta property="og:title" content="VENDORA — Walk in with a vibe. Walk out with the find."><meta property="og:description" content="Photo. Voice. Text. Personalised discovery, connected to real store products, branch availability and rack locations."><meta property="og:url" content="https://vendora-retailer-site.onrender.com/"><meta property="og:image" content="https://vendora-retailer-site.onrender.com/assets/vendora-hero.webp">
+<meta property="og:type" content="website"><meta property="og:site_name" content="VENDORA"><meta property="og:title" content="VENDORA — Walk in with a vibe. Walk out with the find."><meta property="og:description" content="Photo. Voice. Text. Personalised discovery, connected to real store products, branch availability and rack locations."><meta property="og:url" content="https://vendora-retailer-site.onrender.com/"><meta property="og:image" content="https://vendora-retailer-site.onrender.com/assets/vendora-editorial-boutique.webp">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="VENDORA — The store has more to offer"><meta name="twitter:description" content="Photo, voice and text-led discovery. Personalised shopping briefs. Connected retail intelligence.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -251,11 +251,47 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
   <article><span>03</span><b>Availability</b><small>Branch · quantity · freshness · source</small></article><i>→</i>
   <article><span>04</span><b>Destination</b><small>Floor · zone · aisle · bay · rack</small></article>
  </div>
- <div class="difference-compare reveal">
-  <div><span>PRODUCT SEARCH</span><h3>Finds an item.</h3><p>Usually ends with a product result or a product page.</p></div>
-  <div><span>STORE INVENTORY</span><h3>Knows the stock.</h3><p>Usually serves the retailer's operational view.</p></div>
-  <div class="difference-highlight"><span>VENDORA'S AIM</span><h3>Connects the whole journey.</h3><p>One continuous context from shopper brief to the exact physical variant location.</p></div>
- </div>
+ <div class="journey-transform reveal" data-journey-transform data-state="before">
+  <div class="transform-top">
+    <div><span class="transform-kicker">ONE STORE VISIT / ILLUSTRATIVE SCENARIO</span><h3>From “somewhere on the floor”<br><em>to “right here.”</em></h3><p>See what changes when the shopper's brief stays connected to product, variant and physical destination.</p></div>
+    <div class="transform-tabs" role="group" aria-label="Compare the in-store journey">
+      <button type="button" class="active" data-transform-state="before" aria-pressed="true">The usual journey</button>
+      <button type="button" data-transform-state="after" aria-pressed="false">With VENDORA <span>↗</span></button>
+    </div>
+  </div>
+  <div class="transform-stage">
+    <div class="transform-panel transform-before is-active" data-transform-panel="before">
+      <article class="transform-brief-card">
+        <div class="transform-card-head"><span>THE SHOPPER'S IDEA</span><small>STARTING POINT</small></div>
+        <div class="transform-quote">“Something pastel for a sangeet. Comfortable, but still special.”</div>
+        <div class="transform-tags"><span>Pastel</span><span>Embroidered</span><span>Size M</span><span>Under ₹5,000</span></div>
+        <div class="transform-human-note"><span>↗</span><p>The inspiration is clear to the shopper. It may not yet be connected to a particular product or variant.</p></div>
+      </article>
+      <div class="transform-old-path">
+        <div class="transform-path-head"><span>THE IN-STORE SEARCH</span><small>ILLUSTRATIVE</small></div>
+        <div class="transform-rail-row"><i>01</i><div><b>Browse the department</b><small>Move between rails and displays.</small></div><span>→</span></div>
+        <div class="transform-rail-row"><i>02</i><div><b>Check individual pieces</b><small>Compare colour, size and details.</small></div><span>→</span></div>
+        <div class="transform-rail-row"><i>03</i><div><b>Confirm availability</b><small>Ask whether the exact size is here.</small></div><span>?</span></div>
+        <div class="transform-old-outcome"><span>THE GAP</span><b>The brief can get separated from the exact item and its location.</b></div>
+      </div>
+    </div>
+    <div class="transform-panel transform-after" data-transform-panel="after" hidden>
+      <article class="transform-product-card">
+        <div class="transform-card-head"><span>01 / MATCHED VARIANT</span><small>FICTIONAL SAMPLE</small></div>
+        <div class="transform-product-visual"><span class="transform-garment"></span><span class="transform-visual-label">V / SAMPLE CATALOGUE</span></div>
+        <div class="transform-product-meta"><div><small>PASTEL / FESTIVE EDIT</small><b>Pastel embroidered kurta</b><span>Blush · Size M · Relaxed fit</span></div><strong>₹2,999</strong></div>
+      </article>
+      <article class="transform-location-card">
+        <div class="transform-card-head"><span>02 / PHYSICAL DESTINATION</span><small>RACK PATH</small></div>
+        <div class="transform-location-summary"><span>⌖</span><div><small>SAMPLE FLAGSHIP</small><b>Level 01 · Zone B03</b></div></div>
+        <div class="transform-map-grid" aria-hidden="true"><i>ENTRY</i><i>A02</i><i>B03</i><i>C01</i><i>D02</i><i class="active">RACK 03</i><i>E01</i><i>STAIRS</i></div>
+        <div class="transform-rack-meta"><span>FLOOR / LEVEL 01</span><span>ZONE / B03</span><span>AISLE / 04</span><span>BAY / B</span><strong>RACK / 03</strong></div>
+        <div class="transform-location-foot"><span>8 sample units · updated 2h ago</span><small>Illustrative data only</small></div>
+      </article>
+    </div>
+  </div>
+  <p class="transform-note" data-transform-note aria-live="polite">The usual journey is illustrative. Store processes differ; no time-saving or conversion uplift is assumed.</p>
+</div>
  <p class="difference-note">This is the product thesis, not a claim that every retailer integration or AI capability is already connected in the public prototype.</p>
 </div>
 </section><section class="section value" id="technology">
