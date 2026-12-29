@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const SUPABASE_URL=document.querySelector('meta[name="vendora-supabase-url"]').content;
 const PUBLIC_KEY=document.querySelector('meta[name="vendora-publishable-key"]').content;
 const API_URL=document.querySelector('meta[name="vendora-api-url"]').content;
-let mode="signin",session=null,workspaces=[],activeTenant=null,snapshot=null,recoveryMode=false,catalogPage=1,rackPage=1;
+let mode="signin",session=null,workspaces=[],activeTenant=null,snapshot=null,recoveryMode=false,catalogPage=1,rackPage=1,inventoryPage=1;
 const TABLE_PAGE_SIZE=25;
 function status(id,msg){$(id).textContent=msg||""}
 function authHeaders(token){return {"apikey":PUBLIC_KEY,"Content-Type":"application/json",...(token?{"Authorization":"Bearer "+token}:{})}}
@@ -20,6 +20,57 @@ $("forgot-password").onclick=async()=>{const email=$("auth-email").value.trim();
 $("auth-form").onsubmit=async e=>{e.preventDefault();const email=$("auth-email").value.trim(),password=$("auth-password").value;const submit=$("auth-submit");submit.disabled=true;try{if(recoveryMode){if(!session?.access_token)throw new Error("Your recovery link has expired. Request a new password reset email.");const r=await fetch(SUPABASE_URL+"/auth/v1/user",{method:"PUT",headers:authHeaders(session.access_token),body:JSON.stringify({password})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.message||j.error_description||"Password update failed.");recoveryMode=false;saveSession(null);session=null;setMode("signin");$("auth-mode-toggle").parentElement.style.display="";$("forgot-password").parentElement.style.display="";status("auth-status","Password updated. Sign in with your new password.");}else if(mode==="signup"){const j=await authRequest("signup?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email,password});if(j.access_token){saveSession(j);await startApp()}else status("auth-status","Account created. Check your inbox for the verification email, then sign in.");}else{const j=await authRequest("token?grant_type=password",{email,password});saveSession(j);await startApp()}}catch(err){status("auth-status",err.message)}finally{submit.disabled=false}};
 async function loadWorkspaces(){const r=await call("tenant.list");workspaces=r.workspaces||[];$("workspace-select").replaceChildren();workspaces.forEach(w=>{const o=document.createElement("option");o.value=w.id;o.textContent=w.name+" · "+w.slug+" ("+w.role+")";$("workspace-select").append(o)});if(!workspaces.length){activeTenant=null;snapshot=null;renderSnapshot();status("app-status","Create your first workspace to start adding branches and catalogue records.");return}activeTenant=workspaces[0].id;$("workspace-select").value=activeTenant;await loadSnapshot()}
 async function loadSnapshot(){if(!activeTenant)return;status("app-status","Loading retailer data…");const r=await call("workspace.snapshot",{tenant_id:activeTenant});snapshot=r;renderSnapshot();status("app-status",r.truncated?"Cloud workspace loaded with a retrieval cap. Counts and JSON exports are partial; contact support for a larger data export.":"Cloud workspace loaded.")}
+function renderLaunchReadiness(){
+ const host=$("launch-checklist");if(!host)return;host.replaceChildren();
+ const data=snapshot||{},branches=data.branches||[],variants=data.variants||[],inventory=data.inventory||[],racks=data.rack_locations||[];
+ const workspace=workspaces.find(w=>w.id===activeTenant);
+ const complete=racks.filter(r=>[r.floor,r.zone,r.aisle,r.bay,r.rack].every(v=>typeof v==="string"&&v.trim())).length;
+ const verified=racks.filter(r=>!!r.verified_at).length;
+ const observed=inventory.filter(r=>r.observed_at).length;
+ const positive=inventory.filter(r=>Number(r.quantity)>0).length;
+ const checks=[
+  ["Retailer workspace",!!workspace,workspace?"Active workspace: "+workspace.name:"Create a retailer workspace first."],
+  ["Active branch",branches.some(b=>b.active!==false),branches.length+" branch record(s); "+branches.filter(b=>b.active!==false).length+" active."],
+  ["Sellable catalogue",variants.length>0,variants.length+" sellable variant(s) imported."],
+  ["Stock observations",inventory.length>0,inventory.length+" branch inventory record(s); "+observed+" have an observation timestamp; "+positive+" report positive quantity."],
+  ["Complete physical paths",complete>0,complete+" of "+racks.length+" rack record(s) have all five location fields."],
+  ["Verified destinations",verified>0,verified+" rack record(s) have a verification timestamp. Verification applies to the mapping at the time checked."],
+  ["Public shopper discovery",workspace?.public_discovery_enabled===true,workspace?.public_discovery_enabled?"Enabled for this workspace.":"Off by default; an owner/admin must enable it after review."]
+ ];
+ checks.forEach(([title,done,detail])=>{
+  const card=document.createElement("article");card.className="readiness-item "+(done?"done":"pending");
+  const mark=document.createElement("span");mark.className="readiness-mark";mark.textContent=done?"✓":"!";
+  const copy=document.createElement("div"),heading=document.createElement("strong"),description=document.createElement("small");
+  heading.textContent=title;description.textContent=detail;copy.append(heading,description);card.append(mark,copy);host.append(card);
+ });
+}
+function renderInventoryTable(){
+ const data=snapshot||{},inventory=data.inventory||[],variants=data.variants||[],products=data.products||[],branches=data.branches||[];
+ const variantMap=new Map(variants.map(v=>[v.id,v])),productMap=new Map(products.map(p=>[p.id,p])),branchMap=new Map(branches.map(b=>[b.id,b]));
+ const branchSelect=$("inventory-branch-filter"),oldBranch=branchSelect.value;branchSelect.replaceChildren();
+ const all=document.createElement("option");all.value="";all.textContent="All branches";branchSelect.append(all);
+ branches.forEach(b=>{const o=document.createElement("option");o.value=b.id;o.textContent=b.name+" · "+b.code;branchSelect.append(o)});
+ branchSelect.value=branches.some(b=>b.id===oldBranch)?oldBranch:"";
+ const q=$("inventory-filter").value.trim().toLowerCase(),state=$("inventory-state-filter").value,branchId=branchSelect.value;
+ const filtered=inventory.filter(r=>{
+  const v=variantMap.get(r.variant_id)||{},p=productMap.get(v.product_id)||{},b=branchMap.get(r.branch_id)||{};
+  const qty=r.quantity==null||r.quantity===""?"unknown":Number(r.quantity)===0?"zero":Number(r.quantity)>0?"positive":"unknown";
+  const hay=[p.name,p.product_code,v.sku,b.name,b.code,r.source].join(" ").toLowerCase();
+  return(!q||hay.includes(q))&&(!branchId||r.branch_id===branchId)&&(!state||qty===state);
+ });
+ const pages=Math.max(1,Math.ceil(filtered.length/TABLE_PAGE_SIZE));inventoryPage=Math.min(inventoryPage,pages);
+ const body=$("inventory-body");body.replaceChildren();
+ filtered.slice((inventoryPage-1)*TABLE_PAGE_SIZE,inventoryPage*TABLE_PAGE_SIZE).forEach(r=>{
+  const v=variantMap.get(r.variant_id)||{},p=productMap.get(v.product_id)||{},b=branchMap.get(r.branch_id)||{},tr=document.createElement("tr");
+  const observed=r.observed_at?new Date(r.observed_at):null;
+  const age=observed&&!Number.isNaN(observed.getTime())?observed.toLocaleString()+" · "+Math.max(0,Math.floor((Date.now()-observed.getTime())/3600000))+"h ago":"Timestamp not supplied";
+  [p.name||"—",v.sku||"—",b.name||"—",r.quantity==null?"Unknown":String(r.quantity),r.source||"Not supplied",age].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.append(td)});
+  body.append(tr);
+ });
+ if(!filtered.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.className="empty";td.textContent=inventory.length?"No inventory observations match these filters.":"No branch inventory records have been imported.";tr.append(td);body.append(tr)}
+ $("inventory-page-status").textContent=filtered.length?("Showing "+((inventoryPage-1)*TABLE_PAGE_SIZE+1)+"–"+Math.min(inventoryPage*TABLE_PAGE_SIZE,filtered.length)+" of "+filtered.length+" inventory records"+(data.truncated?" · Snapshot retrieval limit reached":"")):"0 inventory records";
+ $("inventory-prev").disabled=inventoryPage<=1;$("inventory-next").disabled=inventoryPage>=pages;
+}
 function renderCloudTables(){
  const data=snapshot||{},products=data.products||[],variants=data.variants||[],racks=data.rack_locations||[],branches=data.branches||[];
  const productMap=new Map(products.map(p=>[p.id,p])),variantMap=new Map(variants.map(v=>[v.id,v])),branchMap=new Map(branches.map(b=>[b.id,b]));
@@ -70,6 +121,8 @@ function renderSnapshot(){
  $("public-toggle").setAttribute("aria-pressed",String(!!workspaces.find(w=>w.id===activeTenant)?.public_discovery_enabled));
  renderBranchKioskLinks();
  renderCloudTables();
+ renderLaunchReadiness();
+ renderInventoryTable();
  const variantMap=new Map(variants.map(v=>[v.id,v]));
  const eventBody=$("events-body");eventBody.replaceChildren();
  events.slice(0,30).forEach(e=>{const tr=document.createElement("tr"),type=document.createElement("td"),time=document.createElement("td"),sku=document.createElement("td");type.textContent=String(e.event_type||"event").replaceAll("_"," ");const date=new Date(e.occurred_at);time.textContent=Number.isNaN(date.getTime())?"—":date.toLocaleString();sku.textContent=variantMap.get(e.variant_id)?.sku||"—";tr.append(type,time,sku);eventBody.append(tr)});
@@ -81,6 +134,9 @@ $("catalog-prev").onclick=()=>{catalogPage=Math.max(1,catalogPage-1);renderCloud
 $("catalog-next").onclick=()=>{catalogPage+=1;renderCloudTables()};
 $("rack-prev").onclick=()=>{rackPage=Math.max(1,rackPage-1);renderCloudTables()};
 $("rack-next").onclick=()=>{rackPage+=1;renderCloudTables()};
+["inventory-filter","inventory-branch-filter","inventory-state-filter"].forEach(id=>$(id).addEventListener(id==="inventory-filter"?"input":"change",()=>{inventoryPage=1;renderInventoryTable()}));
+$("inventory-prev").onclick=()=>{inventoryPage=Math.max(1,inventoryPage-1);renderInventoryTable()};
+$("inventory-next").onclick=()=>{inventoryPage+=1;renderInventoryTable()};
 async function startApp(){showApp();await loadWorkspaces()}
 $("workspace-form").onsubmit=async e=>{
  e.preventDefault();

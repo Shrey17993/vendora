@@ -72,6 +72,8 @@ assert.match(kioskScript,/VENDORA SAMPLE CATALOGUE/);
 assert.match(kioskCss,/cloud-store-fields/);
 assert.match(cloud,/branch-kiosk-links/);
 assert.match(cloud,/renderBranchKioskLinks/);
+assert.match(cloud,/renderLaunchReadiness/);
+assert.match(cloud,/renderInventoryTable/);
 assert.match(homepage,/signature-motion\.css/);
 assert.match(homepage,/signature-motion\.js/);
 assert.match(homepage,/landing-editorial\.css/);
