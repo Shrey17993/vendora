@@ -6,10 +6,9 @@ Static, mobile-first VENDORA public website with a separate authenticated retail
 - `/` — product and retailer landing page
 - `/retailer-console/` — local browser-only sample discovery and retailer console
 - `/associate/` — local associate retrieval and exception-reporting demonstration
-- `/associate/` — local associate retrieval and exception-reporting demonstration
 - `/retailer-cloud/` — authenticated multi-tenant retailer workspace backed by Supabase
 - `/showcase/` — guided investor and fashion-retailer walkthrough hub
-- `/kiosk/` — touch-first shopper kiosk with isolated fictional sample data and reset controls
+- `/kiosk/` — touch-first shopper kiosk with isolated fictional sample data, visitor reset controls and an inactivity warning
 - `/early-access/` — retailer pilot request
 - `/investors/` — thesis, wedge, expansion path and current-stage framing
 - `/privacy/` — retailer enquiry privacy notice
@@ -47,4 +46,8 @@ The demo catalogue, availability and rack map are illustrative. The first commer
 5. Review the privacy notice, the legal entity/operator contact and enquiry retention schedule.
 6. Complete real-device iOS/Android testing and check the full demo kiosk separately.
 
-The India-wide statement is an ambition and product direction, not a claim of current market coverage or retailer adoption. The product thesis is discovery → exact variant → trustworthy availability → verified destination → associate retrieval → outcome learning. The associate demo records local events only; it does not certify physical stock, change inventory quantities or update a live retailer rack map. The product thesis is discovery → exact variant → trustworthy availability → verified destination → associate retrieval → outcome learning. The associate demo records local events only; it does not certify physical stock, change inventory quantities or update a live retailer rack map.
+The India-wide statement is an ambition and product direction, not a claim of current market coverage or retailer adoption. The product thesis is discovery → exact variant → trustworthy availability → verified destination → associate retrieval → outcome learning. The associate demo records local events only; it does not certify physical stock, change inventory quantities or update a live retailer rack map.
+
+
+## Physical kiosk deployment boundary
+The kiosk is a browser-based prototype, not a packaged kiosk operating system or offline-ready appliance. The browser session returns to the attract screen after inactivity, warns before clearing the session, and clears local demo activity when a visitor session resets or the page returns after being backgrounded. Before installation in a public store, deploy on managed kiosk hardware with browser/app pinning, OS-level restart and network controls, physical-device security, a tested offline content strategy, retailer-specific catalogue and map validation, and an on-site accessibility/touchscreen test. Do not expose the company website or reset controls on a public production terminal without a store-operator decision.
