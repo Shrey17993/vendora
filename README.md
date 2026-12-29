@@ -29,7 +29,8 @@ The demo catalogue, availability and rack map are illustrative. The first commer
 ## Quality and launch boundaries
 - A privacy notice is published at `/privacy/`; it does not invent a legal entity or retention schedule. Complete those details and obtain legal review before broad commercial launch.
 - `assets/optimizations.css` improves mobile readability, focus states, menu affordances and new India-scale/investor sections.
-- `assets/signature-motion.css` and `assets/signature-motion.js` provide the animated editorial layer on the homepage and showcase: scroll reveals, reading progress, product-to-rack visual, subtle pointer response and reduced-motion support. The sample product card is explicitly labelled illustrative and uses the existing fictional demo catalogue.
+- `assets/signature-motion.css` and `assets/signature-motion.js` provide VENDORA's editorial visual system: original boutique campaign photography, scroll reveals, reading progress, subtle pointer response, kiosk motion polish and reduced-motion support.
+- The homepage includes an interactive before/after store journey. Its VENDORA state uses the fictional sample kurta variant, stock and rack path already present in the browser demo; no operational improvement metric is claimed.
 - The enquiry UI includes a honeypot and a 12-second request timeout. The server-side Neon rate limits and origin allowlist remain authoritative.
 - `Content-Security-Policy` allows only local scripts, required Google Fonts assets, and the specific Neon API origin for network calls.
 - The sample console uses DOM text nodes rather than rendering product values as HTML.
