@@ -1,0 +1,77 @@
+/* VENDORA kiosk visual system and seasonal journal repair */
+body.kiosk-mode{background:#0b1412;color:#f4eee3}
+body.kiosk-mode #experience{padding-top:clamp(22px,3.2vw,42px);padding-bottom:clamp(52px,7vw,88px)}
+body.kiosk-mode .kiosk-attract{border-radius:30px;box-shadow:0 28px 85px rgba(0,0,0,.24)}
+body.kiosk-mode .kiosk-attract-actions button{border-radius:999px;min-height:54px;padding:0 25px;box-shadow:0 12px 28px rgba(32,48,35,.14)}
+body.kiosk-mode .kiosk-discovery-prompts button{border-radius:999px;min-height:44px;padding:0 16px;background:rgba(255,255,255,.48);border:1px solid rgba(61,75,57,.2);transition:transform .2s,background .2s,border-color .2s}
+body.kiosk-mode .kiosk-discovery-prompts button:hover{transform:translateY(-2px);background:#fffaf0;border-color:#9a7b50}
+body.kiosk-mode .studio-shell{overflow:hidden;border-radius:28px;box-shadow:0 32px 90px rgba(0,0,0,.27)}
+body.kiosk-mode .studio-topline{border-radius:26px 26px 0 0}
+body.kiosk-mode .studio-progress{padding:7px;gap:6px;border-radius:0 0 16px 16px}
+body.kiosk-mode .studio-tab{border:0;border-radius:12px;padding:15px 17px;transition:background .2s,color .2s}
+body.kiosk-mode .studio-tab.active{border:0;border-radius:12px;background:rgba(232,189,123,.13);box-shadow:inset 0 0 0 1px rgba(232,189,123,.23)}
+body.kiosk-mode .input-card,body.kiosk-mode .preference-card{border-radius:19px;box-shadow:0 12px 28px rgba(0,0,0,.12)}
+body.kiosk-mode .photo-drop{border-radius:16px}
+body.kiosk-mode .photo-local-preview{border-radius:15px;overflow:hidden}
+body.kiosk-mode .search-box,body.kiosk-mode .voice-row select,body.kiosk-mode .preference-field select,
+body.kiosk-mode .studio-pane textarea,body.kiosk-mode .studio-pane input:not([type=checkbox]):not([type=radio]){border-radius:13px}
+body.kiosk-mode .sample-product{border-radius:18px;overflow:hidden;padding:10px}
+body.kiosk-mode .sample-product-art{border-radius:13px}
+body.kiosk-mode .match-summary,body.kiosk-mode .compare-panel,body.kiosk-mode .trial-concept-art,
+body.kiosk-mode .trial-details,body.kiosk-mode .rack-card,body.kiosk-mode .store-map{border-radius:20px;overflow:hidden}
+body.kiosk-mode .studio-primary,body.kiosk-mode .text-action,body.kiosk-mode .compare-button,
+body.kiosk-mode .choice-options button,body.kiosk-mode .studio-actions button{border-radius:999px}
+body.kiosk-mode :is(button,a,input,select,textarea):focus-visible{outline:3px solid #d6b17a;outline-offset:3px}
+body.kiosk-mode button{transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+body.kiosk-mode button:active{transform:scale(.985)}
+
+/* Journal is deliberately self-contained: it remains legible even if other page CSS changes. */
+.kiosk-style-journal{position:relative;isolation:isolate;display:block;width:100%;max-width:1280px;min-height:640px;margin:clamp(34px,5vw,68px) auto clamp(52px,7vw,92px);padding:clamp(24px,4vw,52px);overflow:hidden;color:#1b2a21;background:radial-gradient(ellipse at 4% 12%,rgba(199,173,130,.22),transparent 38%),linear-gradient(135deg,#f0eadf 0%,#e8e0d2 52%,#eee8dc 100%);border:1px solid rgba(125,99,64,.18);border-radius:30px;box-shadow:0 28px 80px rgba(0,0,0,.16)}
+.kiosk-style-journal:before{content:"V / 01";position:absolute;z-index:-1;right:-.03em;top:-.27em;font:500 clamp(150px,27vw,360px)/1 var(--serif);letter-spacing:-.1em;color:rgba(100,83,57,.055);pointer-events:none}
+.kiosk-journal-head{display:flex;align-items:end;justify-content:space-between;gap:35px;margin:0 0 clamp(22px,3vw,38px)}
+.kiosk-journal-kicker{font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#967247;margin-bottom:14px}
+.kiosk-journal-head h2{font:500 clamp(32px,4.6vw,59px)/1.02 var(--serif);letter-spacing:-.045em;margin:0;max-width:690px;color:#1b2a21}
+.kiosk-journal-head>p{max-width:300px;margin:0 0 4px;color:#6d7065;font-size:12px;line-height:1.8}
+.kiosk-journal-stage{position:relative;min-height:clamp(390px,46vw,570px)}
+.kiosk-journal-slide{display:none;grid-template-columns:minmax(0,1.08fr) minmax(260px,.82fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:inherit}
+.kiosk-journal-slide.is-active{display:grid;animation:kioskJournalIn .55s ease both}
+.kiosk-journal-photo{height:clamp(390px,44vw,550px);min-height:390px;min-width:0;position:relative;overflow:hidden;background:linear-gradient(145deg,#d4c2a8,#89927d);border-radius:46% 46% 24px 24px / 35% 35% 24px 24px;box-shadow:0 22px 55px rgba(41,34,23,.18)}
+.kiosk-journal-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 36%}
+.kiosk-journal-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,25,20,.4),transparent 38%);pointer-events:none}
+.kiosk-journal-photo small{position:absolute;z-index:1;left:18px;bottom:17px;max-width:calc(100% - 36px);padding:9px 12px;border-radius:999px;background:rgba(20,29,23,.76);backdrop-filter:blur(8px);color:#f4eee3;font-size:8px;letter-spacing:.14em;text-transform:uppercase}
+.kiosk-journal-copy{position:relative;max-width:440px;padding:28px 0 28px 12px}
+.kiosk-journal-copy:before{content:"";position:absolute;width:clamp(150px,19vw,235px);aspect-ratio:1;border:1px solid rgba(147,116,73,.23);border-radius:50%;right:-12%;top:-20%;z-index:-1}
+.kiosk-journal-copy>span{display:block;color:#98764d;font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-bottom:23px}
+.kiosk-journal-copy h3{font:500 clamp(39px,5vw,68px)/.98 var(--serif);letter-spacing:-.05em;color:#1b2a21;margin:0 0 22px;max-width:430px}
+.kiosk-journal-copy p{max-width:340px;color:#6b7065;font:400 clamp(13px,1.3vw,16px)/1.8 var(--sans);margin:0 0 30px}
+.kiosk-journal-cta{min-height:52px;padding:0 24px;border:0;border-radius:999px;background:#203327;color:#f3ecdf;font-size:9px;font-weight:700;letter-spacing:.13em;box-shadow:0 9px 22px rgba(32,51,39,.17);transition:transform .2s,background .2s}
+.kiosk-journal-cta:hover{transform:translateY(-3px);background:#314936}
+.kiosk-journal-controls{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:18px;border-top:1px solid rgba(38,48,38,.2)}
+.kiosk-journal-dots{display:flex;align-items:center;gap:9px}
+.kiosk-journal-dots button{width:28px;height:5px;padding:0;border:0;border-radius:999px;background:rgba(45,57,43,.25);transition:width .25s,background .25s}
+.kiosk-journal-dots button[aria-current=true]{width:52px;background:#947249}
+.kiosk-journal-arrows{display:flex;gap:8px}
+.kiosk-journal-arrows button{width:46px;height:46px;border:1px solid rgba(38,48,38,.3);border-radius:50%;background:rgba(255,255,255,.28);color:#26382b;font-size:18px;transition:background .2s,color .2s}
+.kiosk-journal-arrows button:hover{background:#26382b;color:#f3ecdf}
+.kiosk-journal-disclosure{max-width:740px;margin:20px 0 0;color:#858477;font-size:9px;line-height:1.7}
+@keyframes kioskJournalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ body.kiosk-mode #experience{padding-top:16px}
+ body.kiosk-mode .kiosk-attract{border-radius:22px}
+ body.kiosk-mode .studio-shell{border-radius:22px}
+ body.kiosk-mode .studio-pane{padding:23px 17px 20px}
+ body.kiosk-mode .studio-progress{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.kiosk-mode .studio-tab{padding:13px 11px}
+ .kiosk-style-journal{min-height:0;margin:24px 0 46px;padding:24px 18px;border-radius:22px}
+ .kiosk-journal-head{display:block;margin-bottom:22px}
+ .kiosk-journal-head>p{margin-top:13px;max-width:440px}
+ .kiosk-journal-stage{min-height:0}
+ .kiosk-journal-slide,.kiosk-journal-slide.is-active{grid-template-columns:1fr;gap:0;min-height:0}
+ .kiosk-journal-photo{height:clamp(330px,105vw,490px);min-height:330px;border-radius:46% 46% 18px 18px / 31% 31% 18px 18px}
+ .kiosk-journal-copy{padding:25px 4px 12px}
+ .kiosk-journal-copy>span{margin-bottom:13px}
+ .kiosk-journal-copy h3{font-size:clamp(39px,11vw,58px);margin-bottom:12px}
+ .kiosk-journal-copy p{margin-bottom:19px}
+ .kiosk-journal-copy:before{right:0;top:0}
+}
+@media(prefers-reduced-motion:reduce){.kiosk-journal-slide.is-active{animation:none}body.kiosk-mode button{transition:none}}
