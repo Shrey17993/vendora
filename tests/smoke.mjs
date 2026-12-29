@@ -71,7 +71,7 @@ assert.match(homepage,/Pastel embroidered kurta/);
 assert.ok(homepage.includes("vendora-editorial-boutique.webp"));
 assert.ok(showcase.includes("vendora-editorial-boutique.webp"));
 assert.ok(kiosk.includes("signature-motion.css"));
-assert.ok(kiosk.includes("signature-motion.css"));
+assert.ok(kiosk.includes("signature-motion.js"));
 assert.match(motion,/data-transform-state/);
 assert.match(motionCss,/journey-transform/);
 
