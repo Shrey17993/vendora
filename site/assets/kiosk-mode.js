@@ -27,7 +27,7 @@ function applyPreset(key){
  });
  const discover=byId("discover-looks");if(discover)discover.click();
 }
-document.querySelectorAll("[data-kiosk-preset]").forEach(button=>button.addEventListener("click",()=>applyPreset(button.dataset.kioskPreset)));
+document.querySelectorAll("[data-kiosk-preset]").forEach(button=>button.addEventListener("click",()=>{applyPreset(button.dataset.kioskPreset);byId("shopper-studio")?.scrollIntoView({behavior:"smooth",block:"start"});}));
 function mountStyleJournal(){
  const hero=byId("kiosk-attract");
  if(!hero||!window.VendoraData||!window.VendoraData.getStyleJournal)return;
@@ -46,7 +46,7 @@ function mountStyleJournal(){
  const intro=document.createElement("p");
  kicker.className="kiosk-journal-kicker";
  kicker.textContent=config.season||"THE VENDORA STYLE JOURNAL";
- title.textContent="A new edit. A new point of view.";
+ title.textContent="Styled for the season. Ready for the store.";
  intro.textContent=config.intro||"Discover the pieces and moods shaping this season.";
  heading.append(kicker,title);
  head.append(heading,intro);
