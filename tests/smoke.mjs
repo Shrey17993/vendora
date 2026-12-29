@@ -13,6 +13,8 @@ for(const p of [
   "site/assets/kiosk-mode.js",
   "site/assets/signature-motion.css",
   "site/assets/signature-motion.js",
+  "site/assets/landing-editorial.css",
+  "site/assets/landing-editorial.js",
   "site/assets/vendora-editorial-boutique.webp",
   "site/retailer-cloud/index.html",
   "site/retailer-console/index.html",
@@ -64,9 +66,18 @@ assert.match(kioskScript,/240000/);
 assert.match(kioskScript,/data-kiosk-preset/);
 assert.match(homepage,/signature-motion\.css/);
 assert.match(homepage,/signature-motion\.js/);
+assert.match(homepage,/landing-editorial\.css/);
+assert.match(homepage,/landing-editorial\.js/);
+assert.match(homepage,/Find the piece/);
+assert.match(homepage,/hero-art-main/);
 assert.match(showcase,/signature-motion\.css/);
 assert.match(showcase,/signature-motion\.js/);
 assert.match(motion,/IntersectionObserver/);
+const landingCss=read("site/assets/landing-editorial.css");
+const landingJs=read("site/assets/landing-editorial.js");
+assert.match(landingCss,/hero-editorial/);
+assert.match(landingCss,/prefers-reduced-motion/);
+assert.match(landingJs,/aria-expanded/);
 assert.match(motion,/hero-signal-card/);
 assert.match(motionCss,/prefers-reduced-motion/);
 assert.match(homepage,/data-journey-transform/);
