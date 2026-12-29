@@ -255,6 +255,51 @@ body.kiosk-mode button:focus-visible,body.kiosk-mode a:focus-visible{outline:3px
 .kiosk-idle-card p strong{color:#17231c;font-size:19px;font-variant-numeric:tabular-nums}
 .kiosk-idle-card button{min-height:52px;padding:0 24px;margin-top:12px;border:0;border-radius:999px;background:#182b20;color:#f5eddf;font-size:11px;font-weight:700;letter-spacing:.06em}
 @media(max-width:600px){.kiosk-meta{display:none}.kiosk-actions a{display:none}.kiosk-actions button{min-height:44px}.kiosk-brand{font-size:17px}}
+
+/* Seasonal Style Journal — editorial carousel */
+.kiosk-style-journal{position:relative;isolation:isolate;margin:clamp(34px,5vw,68px) auto clamp(52px,7vw,92px);padding:clamp(24px,4vw,52px);max-width:1280px;overflow:hidden;color:#1b2a21;background:radial-gradient(ellipse at 4% 12%,rgba(199,173,130,.22),transparent 38%),linear-gradient(135deg,#f0eadf 0%,#e8e0d2 52%,#eee8dc 100%);border:1px solid rgba(125,99,64,.18);box-shadow:0 28px 80px rgba(0,0,0,.16)}
+.kiosk-style-journal:before{content:"V / 01";position:absolute;z-index:-1;right:-.03em;top:-.27em;font:500 clamp(150px,27vw,360px)/1 var(--serif);letter-spacing:-.1em;color:rgba(100,83,57,.055);pointer-events:none}
+.kiosk-journal-head{display:flex;align-items:end;justify-content:space-between;gap:35px;margin:0 0 clamp(22px,3vw,38px)}
+.kiosk-journal-kicker{font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#967247;margin-bottom:14px}
+.kiosk-journal-head h2{font:500 clamp(32px,4.6vw,59px)/1.02 var(--serif);letter-spacing:-.045em;margin:0;max-width:690px;color:#1b2a21}
+.kiosk-journal-head>div>p,.kiosk-journal-head>p{max-width:300px;margin:0 0 4px;color:#6d7065;font-size:12px;line-height:1.8}
+.kiosk-journal-stage{position:relative;min-height:clamp(390px,46vw,570px)}
+.kiosk-journal-slide{display:none;grid-template-columns:minmax(0,1.08fr) minmax(260px,.82fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:inherit;animation:kioskJournalIn .55s ease both}
+.kiosk-journal-slide.is-active{display:grid}
+.kiosk-journal-photo{height:clamp(390px,44vw,550px);min-width:0;position:relative;overflow:hidden;background-color:#b9a98f;background-position:center 38%;background-size:cover;border-radius:48% 48% 3px 3px / 36% 36% 3px 3px;box-shadow:0 22px 55px rgba(41,34,23,.18)}
+.kiosk-journal-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,25,20,.35),transparent 34%);pointer-events:none}
+.kiosk-journal-photo small{position:absolute;z-index:1;left:18px;bottom:17px;padding:8px 11px;background:rgba(20,29,23,.74);backdrop-filter:blur(8px);color:#f4eee3;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+.kiosk-journal-copy{position:relative;max-width:440px;padding:28px 0 28px 12px}
+.kiosk-journal-copy:before{content:"";position:absolute;width:clamp(150px,19vw,235px);aspect-ratio:1;border:1px solid rgba(147,116,73,.23);border-radius:50%;right:-12%;top:-20%;z-index:-1}
+.kiosk-journal-copy>span{display:block;color:#98764d;font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-bottom:23px}
+.kiosk-journal-copy h3{font:500 clamp(39px,5vw,68px)/.98 var(--serif);letter-spacing:-.05em;color:#1b2a21;margin:0 0 22px;max-width:430px}
+.kiosk-journal-copy p{max-width:340px;color:#6b7065;font:400 clamp(13px,1.3vw,16px)/1.8 var(--sans);margin:0 0 30px}
+.kiosk-journal-cta{min-height:52px;padding:0 22px;border:1px solid #28392c;border-radius:0;background:#203327;color:#f3ecdf;font-size:9px;font-weight:700;letter-spacing:.13em;transition:transform .2s,background .2s}
+.kiosk-journal-cta:hover{transform:translateY(-3px);background:#314936}
+.kiosk-journal-controls{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:18px;border-top:1px solid rgba(38,48,38,.2)}
+.kiosk-journal-dots{display:flex;align-items:center;gap:9px}
+.kiosk-journal-dots button{width:28px;height:3px;padding:0;border:0;background:rgba(45,57,43,.25);transition:width .25s,background .25s}
+.kiosk-journal-dots button[aria-current=true]{width:52px;background:#947249}
+.kiosk-journal-arrows{display:flex;gap:8px}
+.kiosk-journal-arrows button{width:43px;height:43px;border:1px solid rgba(38,48,38,.3);border-radius:50%;background:transparent;color:#26382b;font-size:18px;transition:background .2s,color .2s}
+.kiosk-journal-arrows button:hover{background:#26382b;color:#f3ecdf}
+.kiosk-journal-disclosure{max-width:740px;margin:20px 0 0;color:#858477;font-size:9px;line-height:1.7}
+@keyframes kioskJournalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .kiosk-style-journal{margin:24px 0 46px;padding:24px 18px}
+ .kiosk-journal-head{display:block;margin-bottom:22px}
+ .kiosk-journal-head>p{margin-top:13px;max-width:440px}
+ .kiosk-journal-stage{min-height:0}
+ .kiosk-journal-slide,.kiosk-journal-slide.is-active{grid-template-columns:1fr;gap:0}
+ .kiosk-journal-photo{height:clamp(330px,105vw,490px);border-radius:48% 48% 2px 2px / 31% 31% 2px 2px}
+ .kiosk-journal-copy{padding:25px 4px 12px}
+ .kiosk-journal-copy>span{margin-bottom:13px}
+ .kiosk-journal-copy h3{font-size:clamp(39px,11vw,58px);margin-bottom:12px}
+ .kiosk-journal-copy p{margin-bottom:19px}
+ .kiosk-journal-copy:before{right:0;top:0}
+}
+@media(prefers-reduced-motion:reduce){.kiosk-journal-slide{animation:none}}
+
 </style><meta property="og:image" content="https://vendora-retailer-site.onrender.com/assets/vendora-editorial-boutique.webp">
 <link rel="stylesheet" href="/assets/signature-motion.css">
 </head><body class="kiosk-mode">
