@@ -5,6 +5,7 @@ Static, mobile-first VENDORA public website with a separate authenticated retail
 ## Routes
 - `/` — product and retailer landing page
 - `/retailer-console/` — local browser-only sample discovery and retailer console
+- `/associate/` — local associate retrieval and exception-reporting demonstration
 - `/retailer-cloud/` — authenticated multi-tenant retailer workspace backed by Supabase
 - `/showcase/` — guided investor and fashion-retailer walkthrough hub
 - `/kiosk/` — touch-first shopper kiosk with isolated fictional sample data and reset controls
@@ -45,4 +46,4 @@ The demo catalogue, availability and rack map are illustrative. The first commer
 5. Review the privacy notice, the legal entity/operator contact and enquiry retention schedule.
 6. Complete real-device iOS/Android testing and check the full demo kiosk separately.
 
-The India-wide statement is an ambition and product direction, not a claim of current market coverage or retailer adoption.
+The India-wide statement is an ambition and product direction, not a claim of current market coverage or retailer adoption. The product thesis is discovery → exact variant → trustworthy availability → verified destination → associate retrieval → outcome learning. The associate demo records local events only; it does not certify physical stock, change inventory quantities or update a live retailer rack map.
