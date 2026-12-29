@@ -83,6 +83,33 @@
     }
   }
 
+  const journeyTransform = document.querySelector('[data-journey-transform]');
+  if (journeyTransform) {
+    const buttons = Array.from(journeyTransform.querySelectorAll('[data-transform-state]'));
+    const panels = Array.from(journeyTransform.querySelectorAll('[data-transform-panel]'));
+    const note = journeyTransform.querySelector('[data-transform-note]');
+    const copy = {
+      before: 'The usual journey is illustrative. Store processes differ; no time-saving or conversion uplift is assumed.',
+      after: 'This is a fictional sample journey. Its product, 8-unit quantity, freshness and rack path are demonstration data, not a live retailer feed.'
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const state = button.dataset.transformState;
+      if (!['before', 'after'].includes(state)) return;
+      journeyTransform.dataset.state = state;
+      buttons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.transformPanel === state;
+        panel.hidden = !active;
+        panel.classList.toggle('is-active', active);
+      });
+      if (note) note.textContent = copy[state];
+    }));
+  }
+
   const groups = [
     '.route', '.step', '.evidence article', '.journey-step', '.value-card',
     '.trust-card', '.spectrum-card', '.capability-card', '.retailer-point',
