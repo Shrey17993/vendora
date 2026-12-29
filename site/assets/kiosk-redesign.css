@@ -353,3 +353,52 @@ body.kiosk-mode .sample-results-grid>*{min-width:0}
  body.kiosk-mode .kiosk-art-image{width:min(72vw,280px)}
  body.kiosk-mode .studio-pane{padding-inline:12px}
 }
+
+
+/* Hard viewport containment: final overrides for actual kiosk display bounds. */
+body.kiosk-mode{width:100%;max-width:100%;overflow-x:clip}
+body.kiosk-mode #main,body.kiosk-mode #experience{width:100%;max-width:100%;min-width:0}
+body.kiosk-mode #experience{padding:0 0 30px;overflow:visible}
+body.kiosk-mode .kiosk-attract{
+ box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+ height:calc(100svh - 72px);min-height:540px;max-height:900px;
+ grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+ padding-block:clamp(18px,3.5vh,42px);
+}
+body.kiosk-mode .kiosk-attract-copy,body.kiosk-mode .kiosk-attract-art{min-width:0;max-width:100%}
+body.kiosk-mode .kiosk-attract h1{font-size:clamp(48px,6vw,88px);overflow-wrap:normal}
+body.kiosk-mode .kiosk-attract-art{height:min(57svh,520px);min-height:280px}
+body.kiosk-mode .kiosk-art-image{width:min(29vw,370px);height:min(49svh,450px);min-height:280px}
+body.kiosk-mode .kiosk-style-journal,body.kiosk-mode .studio-shell{box-sizing:border-box;min-width:0;max-width:calc(100% - 48px)}
+body.kiosk-mode .kiosk-journal-stage,body.kiosk-mode .kiosk-journal-slide,body.kiosk-mode .studio-input-layout{min-width:0}
+body.kiosk-mode .sample-results-grid,body.kiosk-mode .trial-concept-layout,body.kiosk-mode .store-handoff{min-width:0}
+body.kiosk-mode img,body.kiosk-mode video,body.kiosk-mode canvas{max-width:100%}
+@media(max-height:820px) and (min-width:761px){
+ body.kiosk-mode .kiosk-attract{height:calc(100svh - 72px);min-height:0;padding-block:14px}
+ body.kiosk-mode .kiosk-attract-overline{margin-top:12px}
+ body.kiosk-mode .kiosk-attract h1{font-size:clamp(44px,5.3vw,70px);margin:10px 0 12px}
+ body.kiosk-mode .kiosk-attract-lead{font-size:12px;line-height:1.5}
+ body.kiosk-mode .kiosk-attract-actions{margin-top:13px}
+ body.kiosk-mode .kiosk-attract-actions button{min-height:46px}
+ body.kiosk-mode .kiosk-discovery-prompts{margin-top:10px}
+ body.kiosk-mode .kiosk-discovery-prompts button{min-height:34px}
+ body.kiosk-mode .kiosk-attract-note{margin-top:7px}
+ body.kiosk-mode .kiosk-attract-foot{margin-top:11px}
+ body.kiosk-mode .kiosk-attract-art{height:calc(100svh - 160px);min-height:250px}
+ body.kiosk-mode .kiosk-art-image{height:calc(100svh - 230px);min-height:230px}
+}
+@media(max-width:1050px) and (min-width:761px){
+ body.kiosk-mode .kiosk-attract{grid-template-columns:minmax(0,1fr) minmax(0,.76fr);padding-inline:clamp(20px,3vw,34px)}
+ body.kiosk-mode .kiosk-attract h1{font-size:clamp(46px,5.7vw,68px)}
+ body.kiosk-mode .kiosk-attract-actions>span{max-width:120px;line-height:1.45}
+ body.kiosk-mode .kiosk-art-image{width:min(30vw,310px)}
+}
+@media(max-width:760px){
+ body.kiosk-mode .kiosk-attract{height:auto;min-height:0;max-height:none}
+ body.kiosk-mode .kiosk-style-journal,body.kiosk-mode .studio-shell{max-width:calc(100% - 24px)}
+}
+@media(max-width:430px){
+ body.kiosk-mode .kiosk-attract{width:100%;padding-inline:16px}
+ body.kiosk-mode .kiosk-journal-head h2{overflow-wrap:anywhere}
+ body.kiosk-mode .studio-shell{width:calc(100% - 16px);max-width:calc(100% - 16px)}
+}
