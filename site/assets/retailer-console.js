@@ -86,6 +86,21 @@ $('reset').onclick=function(){rows=window.VendoraData.reset();render();toast('Sh
 $('catalogue-search').addEventListener('input',renderCatalogue);$('category-filter').addEventListener('change',renderCatalogue);$('stock-filter').addEventListener('change',renderCatalogue);$('inventory-branch-filter').addEventListener('change',renderInventory);$('mapping-search').addEventListener('input',renderMapping);
 document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-view]').forEach(function(x){x.classList.toggle('active',x===b)});document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id==='view-'+b.dataset.view)});window.scrollTo({top:0,behavior:'smooth'})})});
 document.querySelectorAll('[data-jump]').forEach(function(b){b.addEventListener('click',function(){document.querySelector('[data-view="'+b.dataset.jump+'"]').click()})});
+function renderJournalEditor(){
+var journal=window.VendoraData.getStyleJournal();
+$('journal-season').value=journal.season||'';
+$('journal-intro').value=journal.intro||'';
+$('journal-slides').innerHTML=journal.slides.map(function(x,i){return '<article class="journal-slide"><div class="journal-image" id="journal-image-'+i+'">CAMPAIGN IMAGE '+(i+1)+'</div><div><div class="eyebrow">STYLE STORY 0'+(i+1)+'</div><div class="journal-fields"><div><label for="journal-eyebrow-'+i+'">Edit label</label><input id="journal-eyebrow-'+i+'" maxlength="50" value="'+esc(x.eyebrow)+'"></div><div><label for="journal-title-'+i+'">Story title</label><input id="journal-title-'+i+'" maxlength="70" value="'+esc(x.title)+'"></div><div class="wide"><label for="journal-copy-'+i+'">Editorial description</label><input id="journal-copy-'+i+'" maxlength="160" value="'+esc(x.copy)+'"></div><div class="wide"><label for="journal-image-url-'+i+'">Product / campaign image URL (HTTPS)</label><input id="journal-image-url-'+i+'" type="url" placeholder="https://your-cdn.com/campaign-image.jpg" value="'+esc(x.image_url)+'"></div><div class="wide"><label for="journal-query-'+i+'">Discovery hint (occasion / style / category)</label><input id="journal-query-'+i+'" maxlength="80" value="'+esc(x.query)+'"></div></div></div></article>'}).join('');
+journal.slides.forEach(function(x,i){var image=$('journal-image-'+i);if(x.image_url){image.style.backgroundImage='url('+JSON.stringify(x.image_url)+')';image.textContent='';}else{image.textContent='VENDORA SAMPLE EDITORIAL';}});
+}
+function saveJournalEditor(){
+try{var value={season:$('journal-season').value,intro:$('journal-intro').value,slides:[0,1,2].map(function(i){return {eyebrow:$('journal-eyebrow-'+i).value,title:$('journal-title-'+i).value,copy:$('journal-copy-'+i).value,image_url:$('journal-image-url-'+i).value,query:$('journal-query-'+i).value}})};
+window.VendoraData.saveStyleJournal(value);$('journal-status').textContent='Saved on this device. Open the kiosk in this same browser to preview.';toast('Seasonal style journal saved locally.');renderJournalEditor();
+}catch(e){$('journal-status').textContent=e.message;toast(e.message);}
+}
+$('journal-save').onclick=saveJournalEditor;
+$('journal-reset').onclick=function(){window.localStorage.removeItem(window.VendoraData.journalKey);renderJournalEditor();$('journal-status').textContent='Sample edits restored.';toast('Sample journal restored.');};
+renderJournalEditor();
 render();
-window.addEventListener("storage",function(e){if(e.key===window.VendoraData.key){rows=window.VendoraData.getRecords();render()}else if(e.key===window.VendoraData.eventKey){renderDemand()}});
+window.addEventListener("storage",function(e){if(e.key===window.VendoraData.key){rows=window.VendoraData.getRecords();render()}else if(e.key===window.VendoraData.eventKey){renderDemand()}else if(e.key===window.VendoraData.journalKey){renderJournalEditor()}});
 })();
