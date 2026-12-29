@@ -127,7 +127,7 @@
 
   const menuButton = document.querySelector('.menu-toggle');
   if (menuButton) {
-    const sourceNav = document.querySelector('#navLinks, .nav-links');
+    const sourceNav = document.querySelector('#navLinks, .nav-links, .desktop-nav');
     const sourceLinks = sourceNav
       ? Array.from(sourceNav.querySelectorAll('a')).map((link) => [link.textContent.trim(), link.getAttribute('href')]).filter(([label, href]) => label && href)
       : [

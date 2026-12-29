@@ -20,11 +20,13 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;background:#0811
 @media(max-width:560px){.wrap{width:calc(100% - 34px)}header{height:68px}.brand-name{font-size:17px}.navlinks{gap:12px;font-size:10px}.navlinks a:nth-child(1){display:none}.intro h1{font-size:44px}.intro p{font-size:12px}.enquiry{padding:25px 19px}.enquiry h2{font-size:29px}.why h2{font-size:29px}.footer{flex-direction:column;line-height:1.7}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/assets/brand-system.css">
 </head>
-<body>
+<body class="brand-page brand-early-access">
 <header><div class="wrap nav">
   <a class="brand" href="/" aria-label="VENDORA home"><span class="mark"><span>V</span></span><span class="brand-name">VENDORA</span></a>
-  <nav class="navlinks" aria-label="Page navigation"><a href="/#experience">Experience</a><a href="/showcase/">Platform tour</a><a href="/investors/">Company</a></nav>
+  <nav class="navlinks" id="navLinks" aria-label="Page navigation"><a href="/#experience">Experience</a><a href="/showcase/">Platform tour</a><a href="/investors/">Company</a></nav>
+  <details class="brand-mobile-menu"><summary>Menu</summary><div class="brand-mobile-menu__panel"><a href="/">Main website</a><a href="/#experience">Shopper experience</a><a href="/showcase/">Platform tour</a><a href="/investors/">Company</a></div></details>
 </div></header>
 <main><div class="wrap content">
   <div class="intro"><div class="kicker">For fashion and apparel retailers / first-store pilot</div><h1>Make your store<br><em>searchable from within.</em></h1><p>Bring VENDORA into one store and one agreed category. Connect approved product data, validate the physical rack map, and test a continuous shopper journey — before deciding what should scale.</p></div>

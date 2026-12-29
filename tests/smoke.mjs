@@ -23,6 +23,7 @@ for(const p of [
   "site/assets/atelier-experience.css",
   "site/assets/workspace-switcher.css",
   "site/assets/workspace-switcher.js",
+  "site/assets/brand-system.css",
   "site/assets/shopper-studio.js",
   "site/assets/vendora-data.js",
   "supabase/functions/vendora-api/index.ts",
@@ -98,6 +99,20 @@ for(const page of [consolePage,associatePage,cloudPage]){
   assert.ok(page.includes("/assets/workspace-switcher.css"));
   assert.ok(page.includes("/assets/workspace-switcher.js"));
 }
+
+for(const p of [
+  "site/showcase/index.html","site/early-access/index.html","site/investors/index.html",
+  "site/privacy/index.html","site/kiosk/index.html","site/retailer-console/index.html",
+  "site/retailer-cloud/index.html","site/associate/index.html","site/404.html",
+  "site/classic/index.html","site/editorial/index.html","site/early-access/classic/index.html",
+  "site/retailer-console/classic/index.html"
+]){
+  assert.ok(read(p).includes("/assets/brand-system.css"),`Shared brand system missing from ${p}`);
+}
+for(const p of ["site/early-access/index.html","site/showcase/index.html"]){
+  assert.ok(read(p).includes("brand-mobile-menu"),`Responsive page menu missing from ${p}`);
+}
+assert.match(read("site/assets/site.js"),/\.desktop-nav/);
 assert.match(homepage,/hero-art-main/);
 assert.match(showcase,/signature-motion\.css/);
 assert.match(showcase,/signature-motion\.js/);

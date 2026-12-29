@@ -1,0 +1,131 @@
+/* VENDORA brand system — one identity across public pages and store workspaces. */
+:root{
+ --vd-forest:#14251b;--vd-forest-deep:#0b1711;--vd-forest-soft:#20382a;
+ --vd-ivory:#f4f0e6;--vd-paper:#ebe6da;--vd-paper-bright:#faf8f2;
+ --vd-ink:#18251d;--vd-muted:#687367;--vd-gold:#d7b47d;--vd-citrus:#d9ee8d;
+ --vd-line:rgba(24,37,29,.16);--vd-serif:"Playfair Display",Georgia,serif;--vd-sans:"DM Sans",Arial,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body.brand-page{font-family:var(--vd-sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.brand-page :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--vd-citrus);outline-offset:3px}
+.brand-page ::selection{background:rgba(217,238,141,.42);color:var(--vd-forest-deep)}
+.brand-page :is(h1,h2,h3,h4){text-wrap:balance}
+.brand-page .brand-mobile-menu{display:none;position:relative;z-index:70;color:var(--vd-ivory)}
+.brand-page .brand-mobile-menu>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 14px;border:1px solid rgba(215,180,125,.48);background:rgba(255,255,255,.035);color:var(--vd-ivory);font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+.brand-page .brand-mobile-menu>summary::-webkit-details-marker{display:none}
+.brand-page .brand-mobile-menu>summary:after{content:"⌄";color:var(--vd-citrus);font-size:13px}
+.brand-page .brand-mobile-menu__panel{position:absolute;right:0;top:calc(100% + 9px);width:240px;max-width:calc(100vw - 30px);display:grid;gap:3px;padding:8px;border:1px solid rgba(215,180,125,.34);background:#102018;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.brand-page .brand-mobile-menu__panel a{display:flex;align-items:center;min-height:42px;padding:0 12px;color:#eceee5;font-size:10px;text-decoration:none}
+.brand-page .brand-mobile-menu__panel a:hover{background:rgba(217,238,141,.1);color:var(--vd-citrus)}
+.brand-page .brand-mobile-menu[open]>summary{border-color:var(--vd-citrus)}
+.brand-investors .site-header,.brand-privacy .site-header,.brand-legacy .site-header{background:rgba(15,31,21,.96);border-color:rgba(215,180,125,.22);color:var(--vd-ivory);backdrop-filter:blur(16px)}
+.brand-page .site-header .wordmark{color:var(--vd-ivory);font:500 20px var(--vd-serif);letter-spacing:.24em}
+.brand-page .site-header .mark{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--vd-gold);background:transparent;color:var(--vd-gold);font:italic 18px var(--vd-serif);clip-path:none;transform:rotate(45deg);letter-spacing:0}
+.brand-page .site-header .mark span{transform:rotate(-45deg)}
+.brand-page .desktop-nav{gap:clamp(14px,2vw,27px);margin-left:24px}
+.brand-page .desktop-nav a{color:#d2dace;font-size:10px;font-weight:600;letter-spacing:.035em}
+.brand-page .desktop-nav a:hover{color:var(--vd-citrus)}
+.brand-page .site-header .header-cta{min-height:43px;padding:0 17px;background:var(--vd-gold);color:#17251b;font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.brand-page .site-header .header-cta:hover{background:#efd7ab}
+.brand-page .menu-toggle{border:1px solid rgba(215,180,125,.45);background:transparent}
+.brand-page .menu-toggle span{background:var(--vd-ivory)}
+.brand-page .menu-panel{background:#102018;color:var(--vd-ivory);border:1px solid rgba(215,180,125,.3);box-shadow:0 20px 45px rgba(0,0,0,.28)}
+.brand-page .menu-panel a{color:#e9ecdf}
+.brand-page .menu-panel a:hover{color:var(--vd-citrus)}
+.brand-page .topline{background:#0d1b13;color:#d7dfd2;border-bottom:1px solid rgba(215,180,125,.16)}
+.brand-page .topline-right{color:#9eac9b}
+.brand-page .button-dark,.brand-page .button-accent{background:var(--vd-gold);color:#17251b}
+.brand-page .button-dark:hover,.brand-page .button-accent:hover{background:#efd7ab}
+.brand-page .button-quiet{border:1px solid rgba(215,180,125,.55);background:transparent;color:inherit}
+.brand-page .button-quiet:hover{background:rgba(215,180,125,.1)}
+.brand-page .site-footer{background:#0d1b13;color:var(--vd-ivory)}
+.brand-page .site-footer .footer-statement{color:var(--vd-ivory)}
+.brand-page .site-footer .footer-statement em{color:var(--vd-gold)}
+.brand-page .site-footer .footer-links a{color:#c4cec1}
+.brand-page .site-footer .footer-links a:hover{color:var(--vd-citrus)}
+.brand-page .site-footer .footer-bottom{border-color:rgba(244,240,230,.15);color:#8f9a8c}
+.brand-page .subpage-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 20%,rgba(217,238,141,.1),transparent 36%),linear-gradient(116deg,#0b1711,#15291d 68%,#1d3023);color:var(--vd-ivory)}
+.brand-page .subpage-hero:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(215,180,125,.58),transparent)}
+.brand-page .subpage-hero .section-kicker{color:var(--vd-citrus)}
+.brand-page .subpage-hero h1{font:500 clamp(48px,6vw,76px)/.98 var(--vd-serif);letter-spacing:-.055em;color:var(--vd-ivory)}
+.brand-page .subpage-hero h1 em{color:var(--vd-citrus)}
+.brand-page .subpage-hero p{color:#bec8bb}
+.brand-page .subpage-content{background:var(--vd-paper-bright)}
+.brand-page .investor-card{border:1px solid rgba(24,37,29,.14);border-radius:2px;background:#f5f2e9;box-shadow:none;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.brand-page .investor-card:hover{transform:translateY(-3px);border-color:rgba(113,135,78,.5);background:#fffdf7;box-shadow:none}
+.brand-page .investor-card h3,.brand-page .subpage-content h2{font-family:var(--vd-serif);font-weight:500;letter-spacing:-.035em}
+.brand-page .investor-card span,.brand-page .section-kicker{color:#8a7149}
+.brand-page .privacy-block{border-color:rgba(24,37,29,.16)}
+.brand-page .privacy-block h2{font:500 clamp(27px,3vw,39px)/1.1 var(--vd-serif);letter-spacing:-.035em;color:var(--vd-ink)}
+.brand-page .privacy-block p{color:#667167}
+.brand-page .subpage-cta{background:var(--vd-gold);color:#18251d}
+.brand-early-access{background:#0b1711;color:var(--vd-ivory)}
+.brand-early-access header{position:sticky;top:0;z-index:40;height:78px;background:rgba(13,29,20,.96);border-bottom:1px solid rgba(215,180,125,.2);backdrop-filter:blur(16px)}
+.brand-early-access .nav{width:min(1240px,calc(100% - 72px));height:100%;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand-early-access .brand{display:inline-flex;align-items:center;gap:14px;color:var(--vd-ivory);font:500 20px var(--vd-serif);letter-spacing:.23em}
+.brand-early-access .mark{width:29px;height:29px;display:grid;place-items:center;border:1px solid var(--vd-gold);background:transparent;color:var(--vd-gold);font:italic 18px var(--vd-serif);transform:rotate(45deg)}
+.brand-early-access .mark span{transform:rotate(-45deg)}
+.brand-early-access .navlinks{display:flex;gap:clamp(15px,2.4vw,29px);color:#d1d9cf;font-size:10px;letter-spacing:.04em}
+.brand-early-access .navlinks a:hover{color:var(--vd-citrus)}
+.brand-early-access .content{padding-top:82px;padding-bottom:100px}
+.brand-early-access .intro h1{font:500 clamp(44px,5.6vw,73px)/1.02 var(--vd-serif);letter-spacing:-.045em}
+.brand-early-access .intro h1 em{color:var(--vd-citrus)}
+.brand-early-access .intro p,.brand-early-access .why p{color:#b4beb2}
+.brand-early-access .kicker{color:var(--vd-gold)}
+.brand-early-access .step{border-color:rgba(215,180,125,.32);background:rgba(255,255,255,.025)}
+.brand-early-access .step span{color:var(--vd-citrus)}
+.brand-early-access .enquiry{border:1px solid rgba(215,180,125,.27);border-radius:3px;background:linear-gradient(150deg,#1b2c20,#142219);box-shadow:0 24px 80px rgba(0,0,0,.22)}
+.brand-early-access .enquiry h2{font:500 32px/1.08 var(--vd-serif);letter-spacing:-.03em}
+.brand-early-access .enquiry input,.brand-early-access .enquiry select{border:1px solid rgba(215,180,125,.3);border-radius:2px;background:#0c1811;color:var(--vd-ivory)}
+.brand-early-access .enquiry input:focus,.brand-early-access .enquiry select:focus{outline:2px solid var(--vd-citrus);outline-offset:2px}
+.brand-early-access .form-submit{min-height:50px;border:0;border-radius:2px;background:var(--vd-gold);color:#18251d;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.brand-early-access .form-submit:hover{background:#efd7ab}
+.brand-early-access .form-privacy,.brand-early-access .form-status{color:#b8c4b6}
+.brand-early-access footer{background:#08130d;border-top:1px solid rgba(215,180,125,.17);color:#aeb8aa}
+.brand-showcase .navlinks{gap:26px}
+.brand-showcase .notice{background:#e5ead8;color:#384331}
+.brand-showcase .notice b{color:#718347}
+.brand-showcase footer{background:#0d1b13;color:#a9b5a7;border-color:rgba(215,180,125,.2)}
+.brand-showcase .button{border-radius:2px}
+.brand-kiosk{--vk-ink:#14251b;--vk-ink-2:#20382a;--vk-lime:#d9ee8d;--vk-gold:#d7b47d;--vk-paper:#f4f0e6;--vk-paper-2:#ebe6da}
+.brand-kiosk .kiosk-bar{background:#0d1b13;border-bottom:1px solid rgba(215,180,125,.2)}
+.brand-kiosk .kiosk-brand-mark{border-color:var(--vd-citrus);color:var(--vd-citrus)}
+.brand-kiosk .kiosk-live-pill{border-color:rgba(217,238,141,.38);color:var(--vd-citrus)}
+.brand-kiosk .kiosk-attract{background:radial-gradient(ellipse at 79% 44%,rgba(217,238,141,.12),transparent 34%),linear-gradient(118deg,#0c1811,#182c20 76%)}
+.brand-kiosk .kiosk-attract h1 em{color:var(--vd-citrus)}
+.brand-kiosk .kiosk-attract-actions button{background:var(--vd-citrus)}
+@media(max-width:1000px){
+ .brand-investors .desktop-nav,.brand-privacy .desktop-nav{display:none}
+ .brand-investors .menu-toggle,.brand-privacy .menu-toggle{display:flex}
+ .brand-investors .site-header,.brand-privacy .site-header{padding-inline:24px}
+}
+@media(max-width:760px){
+ .brand-early-access .nav,.brand-showcase .wrap{width:calc(100% - 34px)}
+ .brand-early-access header{height:70px}
+ .brand-early-access .navlinks,.brand-showcase .navlinks{display:none}
+ .brand-early-access .brand-mobile-menu,.brand-showcase .brand-mobile-menu{display:block}
+ .brand-early-access .content{padding-top:55px;padding-bottom:70px}
+ .brand-early-access .pilot-grid{grid-template-columns:1fr;gap:30px}
+ .brand-early-access .enquiry{max-width:none}
+ .brand-showcase header{height:68px}
+ .brand-showcase .brand{font-size:17px}
+ .brand-showcase .brand-mobile-menu>summary{min-height:38px}
+ .brand-showcase .section{padding:72px 0}
+ .brand-showcase .steps{grid-template-columns:1fr 1fr}
+ .brand-showcase .step,.brand-showcase .step:first-child{padding:17px 12px;border-left:0;border-top:1px solid rgba(244,240,230,.15)}
+ .brand-investors .topline,.brand-privacy .topline{padding-inline:17px}
+ .brand-investors .site-header,.brand-privacy .site-header{height:68px;padding-inline:17px}
+ .brand-investors .site-header .wordmark,.brand-privacy .site-header .wordmark{font-size:17px}
+ .brand-investors .site-header .mark,.brand-privacy .site-header .mark{width:26px;height:26px}
+ .brand-investors .menu-panel,.brand-privacy .menu-panel{top:96px}
+ .brand-early-access .footer{flex-direction:column;align-items:flex-start;line-height:1.8}
+ .brand-not-found .subpage-hero{min-height:calc(100svh - 29px)}
+}
+@media(max-width:520px){
+ .brand-early-access .brand-name{font-size:17px}
+ .brand-showcase .steps{grid-template-columns:1fr}
+ .brand-investors .footer-main,.brand-privacy .footer-main{grid-template-columns:1fr;gap:22px}
+ .brand-investors .footer-links,.brand-privacy .footer-links{grid-template-columns:1fr 1fr}
+ .brand-legacy .subpage-hero h1{font-size:45px}
+}
+@media(prefers-reduced-motion:reduce){.brand-page *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
