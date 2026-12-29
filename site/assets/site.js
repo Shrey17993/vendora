@@ -127,33 +127,56 @@
 
   const menuButton = document.querySelector('.menu-toggle');
   if (menuButton) {
+    const sourceNav = document.querySelector('#navLinks, .nav-links');
+    const sourceLinks = sourceNav
+      ? Array.from(sourceNav.querySelectorAll('a')).map((link) => [link.textContent.trim(), link.getAttribute('href')]).filter(([label, href]) => label && href)
+      : [
+          ['Platform', '/#journey'], ['India vision', '/#india-vision'],
+          ['First-store pilot', '/early-access/'], ['Experience', '/showcase/'],
+          ['Company', '/investors/'], ['Privacy', '/privacy/'], ['Talk about your store ↗', '/early-access/']
+        ];
     const panel = document.createElement('nav');
-    panel.id = 'mobile-navigation'; panel.className = 'menu-panel';
+    panel.id = 'mobile-navigation';
+    panel.className = 'menu-panel';
     panel.setAttribute('aria-label', 'Mobile navigation');
-    const links = [
-      ['Platform', '/#how-it-works'], ['India vision', '/#india-vision'],
-      ['First-store pilot', '/#first-store'], ['Experience', '/retailer-console/'],
-      ['Company', '/investors/'], ['Privacy', '/privacy/'], ['Talk about your store ↗', '/#pilot-request']
-    ];
-    links.forEach(([label, href]) => {
-      const link = document.createElement('a'); link.href = href; link.textContent = label; panel.append(link);
+    panel.setAttribute('aria-hidden', 'true');
+    sourceLinks.forEach(([label, href]) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      panel.append(link);
     });
     document.body.append(panel);
-    const closeMenu = () => {
-      panel.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-controls', 'mobile-navigation');
+    const closeMenu = (restoreFocus = false) => {
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden', 'true');
+      menuButton.setAttribute('aria-expanded', 'false');
       menuButton.setAttribute('aria-label', 'Open navigation');
+      document.body.classList.remove('menu-open');
+      if (restoreFocus) menuButton.focus();
     };
     menuButton.addEventListener('click', () => {
       const open = !panel.classList.contains('open');
-      panel.classList.toggle('open', open); menuButton.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('open', open);
+      panel.setAttribute('aria-hidden', String(!open));
+      menuButton.setAttribute('aria-expanded', String(open));
       menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      document.body.classList.toggle('menu-open', open);
       if (open) panel.querySelector('a')?.focus();
     });
-    panel.addEventListener('click', (event) => { if (event.target.closest('a')) closeMenu(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeMenu(); menuButton.focus(); } });
+    panel.addEventListener('click', (event) => {
+      if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && panel.classList.contains('open')) closeMenu(true);
+    });
     document.addEventListener('click', (event) => {
       if (panel.classList.contains('open') && !panel.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
     });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) closeMenu();
+    }, { passive: true });
   }
 
   const consoleSearch = document.querySelector('.console-search');

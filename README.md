@@ -8,7 +8,7 @@ Static, mobile-first VENDORA public website with a separate authenticated retail
 - `/associate/` — local associate retrieval and exception-reporting demonstration
 - `/retailer-cloud/` — authenticated multi-tenant retailer workspace backed by Supabase
 - `/showcase/` — guided investor and fashion-retailer walkthrough hub
-- `/kiosk/` — touch-first shopper kiosk with a rotating three-story seasonal style journal, retailer-configurable campaign imagery/copy, visitor reset controls and an inactivity warning
+- `/kiosk/` — touch-first shopper kiosk with mood-led entry points, browser-local sample discovery, visitor reset controls and an inactivity warning
 - `/early-access/` — retailer pilot request
 - `/investors/` — thesis, wedge, expansion path and current-stage framing
 - `/privacy/` — retailer enquiry privacy notice
@@ -50,10 +50,5 @@ The India-wide statement is an ambition and product direction, not a claim of cu
 
 
 ## Physical kiosk deployment boundary
-The kiosk is a browser-based prototype, not a packaged kiosk operating system or offline-ready appliance. The browser session returns to the attract screen after inactivity, warns before clearing the session, and clears local demo activity when a visitor session resets or the page returns after being backgrounded. Before installation in a public store, deploy on managed kiosk hardware with browser/app pinning, OS-level restart and network controls, physical-device security, a tested offline content strategy, retailer-specific catalogue and map validation, and an on-site accessibility/touchscreen test. Do not expose the company website or reset controls on a public production terminal without a store-operator decision.
+The kiosk is a browser-based prototype, not a packaged kiosk operating system or offline-ready appliance. The seasonal style journal was removed from the public kiosk and local retailer console until a properly connected campaign system is deliberately reintroduced. The browser session returns to the attract screen after inactivity, warns before clearing the session, and clears local demo activity when a visitor session resets or the page returns after being backgrounded. Before installation in a public store, deploy on managed kiosk hardware with browser/app pinning, OS-level restart and network controls, physical-device security, a tested offline content strategy, retailer-specific catalogue and map validation, and an on-site accessibility/touchscreen test. Do not expose the company website or reset controls on a public production terminal without a store-operator decision.
 
-
-## Seasonal style journal
-The local retailer console includes a Style journal editor for a season/campaign name, introduction and three rotating editorial stories. Each story supports a label, title, short copy, an HTTPS campaign/product image URL and a discovery hint. The kiosk rotates stories automatically, supports touch navigation and pauses rotation briefly after interaction. If no story image is supplied, it uses the clearly labelled VENDORA sample editorial image. It can also use HTTPS `image_url` values from matching catalogue records. This supports retailer-owned photography without presenting generated demo imagery as real product photography.
-
-The journal shares the same origin-scoped local browser storage as the local retailer console and kiosk, and is included in workspace JSON backups. It does not sync between devices, persist to the cloud workspace or publish to multiple stores. A production retailer deployment needs authenticated tenant-scoped campaign storage, image upload/CDN delivery, scheduling and approval/publish controls.

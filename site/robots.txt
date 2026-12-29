@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /assets/
 Sitemap: https://vendora-retailer-site.onrender.com/sitemap.xml
