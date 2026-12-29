@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const path = location.pathname;
-  const page = path.startsWith('/showcase/') ? 'showcase' : (path.startsWith('/kiosk/') ? 'kiosk' : 'home');
+  const page = path.startsWith('/showcase/') ? 'showcase' : (path.startsWith('/kiosk/') ? 'kiosk' : (path.startsWith('/retailer-console/') ? 'console' : (path.startsWith('/retailer-cloud/') ? 'cloud' : 'home')));
   document.body.dataset.vendoraPage = page;
 
   const progress = document.createElement('div');
@@ -113,7 +113,7 @@
   const groups = [
     '.route', '.step', '.evidence article', '.journey-step', '.value-card',
     '.trust-card', '.spectrum-card', '.capability-card', '.retailer-point',
-    '.pilot-step', '.pilot-metrics > div', '.faq-list details', '.connected-item'
+    '.pilot-step', '.pilot-metrics > div', '.faq-list details', '.connected-item', '.metric', '.panel', '.auth-card'
   ];
   const animated = new Set(document.querySelectorAll('.reveal'));
   groups.forEach((selector) => document.querySelectorAll(selector).forEach((node) => {
