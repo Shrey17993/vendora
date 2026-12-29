@@ -170,3 +170,66 @@ body[data-vendora-page="kiosk"] .kiosk-actions button:hover,body[data-vendora-pa
 body[data-vendora-page="kiosk"] .kiosk-presets{border:1px solid rgba(232,189,123,.2);background:linear-gradient(110deg,rgba(232,189,123,.08),transparent)}
 body[data-vendora-page="kiosk"] .studio-shell{box-shadow:0 28px 90px rgba(0,0,0,.32),0 0 0 1px rgba(232,189,123,.08)}
 @media(prefers-reduced-motion:reduce){.transform-panel.is-active{animation:none}.transform-garment{animation:none!important}}
+
+/* Shared retailer workspace shell — same forest, paper and brass language. */
+:root{
+  --vendora-forest:#0b1412;
+  --vendora-forest-soft:#14231b;
+  --vendora-brass:#d7b27a;
+  --vendora-paper:#f0ece3;
+  --vendora-muted:#9da99d;
+}
+body[data-vendora-page="console"] .top,
+body[data-vendora-page="cloud"] header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(9,18,14,.96);
+  border-bottom:1px solid rgba(232,189,123,.22);
+  backdrop-filter:blur(16px);
+  box-shadow:0 9px 30px rgba(0,0,0,.12);
+}
+body[data-vendora-page="console"] .mark{transition:transform .45s ease}
+body[data-vendora-page="console"] .brand:hover .mark{transform:rotate(135deg)}
+body[data-vendora-page="console"] .navright a,
+body[data-vendora-page="cloud"] header .nav>a:last-child{
+  transition:color .2s ease,opacity .2s ease;
+}
+body[data-vendora-page="console"] .navright a:hover,
+body[data-vendora-page="cloud"] header .nav>a:last-child:hover{color:#f0cf9b;opacity:1}
+body[data-vendora-page="console"] .navbtn{transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease}
+body[data-vendora-page="console"] .navbtn:hover{transform:translateX(3px);background:rgba(196,154,97,.1)}
+body[data-vendora-page="console"] .navbtn.active{box-shadow:inset 2px 0 #c49a61}
+body[data-vendora-page="console"] .btn,
+body[data-vendora-page="cloud"] .btn{
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease;
+}
+body[data-vendora-page="console"] .btn:hover,
+body[data-vendora-page="cloud"] .btn:hover{
+  transform:translateY(-2px);box-shadow:0 9px 22px rgba(0,0,0,.14)
+}
+body[data-vendora-page="console"] .panel,
+body[data-vendora-page="console"] .metric,
+body[data-vendora-page="cloud"] .auth-card,
+body[data-vendora-page="cloud"] .panel{
+  border-radius:13px;
+  transition:border-color .24s ease,box-shadow .24s ease,transform .24s ease;
+}
+body[data-vendora-page="console"] .panel:hover,
+body[data-vendora-page="cloud"] .panel:hover{
+  border-color:rgba(196,154,97,.55);
+  box-shadow:0 16px 38px rgba(18,29,21,.08);
+}
+body[data-vendora-page="cloud"] .auth-card{
+  border-color:rgba(232,189,123,.28);
+  box-shadow:0 25px 65px rgba(0,0,0,.18);
+}
+body[data-vendora-page="console"] :focus-visible,
+body[data-vendora-page="cloud"] :focus-visible{
+  outline:2px solid #c49a61;outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-vendora-page="console"] .navbtn,
+  body[data-vendora-page="console"] .btn,
+  body[data-vendora-page="cloud"] .btn,
+  body[data-vendora-page="console"] .panel,
+  body[data-vendora-page="cloud"] .panel{transition:none!important}
+}
