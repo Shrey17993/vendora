@@ -33,6 +33,16 @@ label{display:block;color:#dce0d5;font-size:9px;margin:12px 0 6px}input,select{w
 .table-pager .btn:disabled{opacity:.4;cursor:not-allowed}
 .table-wrap{max-width:100%;overflow:auto}
 @media(max-width:620px){.table-tools{align-items:stretch;flex-direction:column}.table-filter{min-width:100%}.table-pager{align-items:flex-start;flex-direction:column}}
+
+.branch-kiosk-launcher{display:grid;gap:9px;margin-top:17px}
+.branch-kiosk-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--white)}
+.branch-kiosk-card strong{display:block;color:var(--ink);font-size:12px}
+.branch-kiosk-card small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.branch-kiosk-card a,.branch-kiosk-card .disabled{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 13px;border-radius:999px;font-size:9px;font-weight:700;white-space:nowrap}
+.branch-kiosk-card a{background:#20382a;color:#f7f4e9}
+.branch-kiosk-card a:hover{background:#78913c}
+.branch-kiosk-card .disabled{background:#eceee7;color:#7b8576}
+@media(max-width:580px){.branch-kiosk-card{align-items:flex-start;flex-direction:column}.branch-kiosk-card a,.branch-kiosk-card .disabled{width:100%}}
 </style>
 <link rel="stylesheet" href="/assets/signature-motion.css">
 </head>
@@ -65,6 +75,7 @@ label{display:block;color:#dce0d5;font-size:9px;margin:12px 0 6px}input,select{w
     <form id="branch-form"><div class="form-row"><div><label for="branch-name">Branch name</label><input id="branch-name" required placeholder="Phoenix Palladium"></div><div><label for="branch-code">Branch code</label><input id="branch-code" required placeholder="BOM02"></div></div><div class="actions"><button class="btn secondary" type="submit">Save branch</button></div></form>
     <div class="toggle-row"><div><strong>Public shopper discovery</strong><small>When enabled, the public shopper demo can read this workspace's product and branch stock/rack data. Only the fields required for discovery are returned.</small></div><button class="toggle" id="public-toggle" type="button" aria-pressed="false" aria-label="Toggle public discovery"></button></div>
     <p class="footnote">Public discovery is off by default. Enabling it publishes the selected branch's catalogue, stock signals and rack labels to anyone with the workspace slug and branch code.</p>
+    <div class="branch-kiosk-launcher" id="branch-kiosk-links" aria-live="polite"><p class="empty">Create a branch to generate a branch-specific kiosk link.</p></div>
    </section>
    <section class="panel">
     <div class="eyebrow">03 / Catalogue & inventory</div><h2>Import your sellable variants.</h2><p class="panel-intro">CSV import accepts one row per SKU and branch combination. The same SKU may appear once per branch, with identical product and variant details across those rows. Add a branch code to connect inventory and physical location.</p>

@@ -44,12 +44,31 @@ function renderCloudTables(){
  $("rack-page-status").textContent=filteredRacks.length?("Showing "+((rackPage-1)*TABLE_PAGE_SIZE+1)+"–"+Math.min(rackPage*TABLE_PAGE_SIZE,filteredRacks.length)+" of "+filteredRacks.length+" locations"+(data.truncated?" · Workspace retrieval limit reached":"")):"0 locations";
  $("rack-prev").disabled=rackPage<=1;$("rack-next").disabled=rackPage>=rackPages;
 }
+function renderBranchKioskLinks(){
+ const host=$("branch-kiosk-links");if(!host)return;host.replaceChildren();
+ const data=snapshot||{},workspace=workspaces.find(w=>w.id===activeTenant),branches=data.branches||[];
+ const enabled=workspace?.public_discovery_enabled===true;
+ if(!branches.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="Create a branch to generate a branch-specific kiosk link.";host.append(empty);return;}
+ branches.forEach(branch=>{
+  const card=document.createElement("div");card.className="branch-kiosk-card";
+  const info=document.createElement("div"),name=document.createElement("strong"),code=document.createElement("small");
+  name.textContent=branch.name;code.textContent="BRANCH "+branch.code;info.append(name,code);
+  if(enabled){
+   const url=new URL("/kiosk/",location.origin);url.searchParams.set("store",workspace.slug);url.searchParams.set("branch",branch.code);
+   const link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open branch kiosk ↗";card.append(info,link);
+  }else{
+   const disabled=document.createElement("span");disabled.className="disabled";disabled.textContent="Enable public discovery to create link";card.append(info,disabled);
+  }
+  host.append(card);
+ });
+}
 function renderSnapshot(){
  const data=snapshot||{},count=x=>Array.isArray(x)?x.length:0,products=data.products||[],variants=data.variants||[],events=data.events||[],canVerify=["owner","admin","manager"].includes(data.role);
  $("m-products").textContent=count(products);$("m-variants").textContent=count(variants);$("m-stock").textContent=count(data.inventory);$("m-racks").textContent=count(data.rack_locations);$("m-branches").textContent=count(data.branches);$("m-events").textContent=count(events);
  const eventCount=type=>events.filter(e=>e.event_type===type).length;
  $("m-searches").textContent=eventCount("search");$("m-no-results").textContent=eventCount("no_result");$("m-selections").textContent=eventCount("select");$("m-locates").textContent=eventCount("locate");
  $("public-toggle").setAttribute("aria-pressed",String(!!workspaces.find(w=>w.id===activeTenant)?.public_discovery_enabled));
+ renderBranchKioskLinks();
  renderCloudTables();
  const variantMap=new Map(variants.map(v=>[v.id,v]));
  const eventBody=$("events-body");eventBody.replaceChildren();
@@ -83,7 +102,7 @@ $("branch-form").onsubmit=async e=>{e.preventDefault();try{const r=await call("b
 $("workspace-select").onchange=async()=>{activeTenant=$("workspace-select").value;await loadSnapshot()};
 $("refresh").onclick=()=>loadWorkspaces().catch(e=>status("app-status",e.message));
 $("rack-body").addEventListener("click",async e=>{const btn=e.target.closest("[data-verify-rack]");if(!btn)return;btn.disabled=true;try{await call("rack.verify",{tenant_id:activeTenant,branch_id:btn.dataset.branchId,variant_id:btn.dataset.variantId});status("app-status","Rack location verified. It can now appear in public shopper discovery.");await loadSnapshot()}catch(err){btn.disabled=false;status("app-status",err.message)}});
-$("public-toggle").onclick=async()=>{try{const current=$("public-toggle").getAttribute("aria-pressed")==="true";const r=await call("tenant.public_discovery",{tenant_id:activeTenant,enabled:!current});const w=workspaces.find(x=>x.id===activeTenant);if(w)w.public_discovery_enabled=r.public_discovery_enabled;$("public-toggle").setAttribute("aria-pressed",String(r.public_discovery_enabled));status("app-status",r.public_discovery_enabled?"Public discovery enabled. Use the workspace slug and branch code in the shopper demo.":"Public discovery disabled.")}catch(e){status("app-status",e.message)}};
+$("public-toggle").onclick=async()=>{try{const current=$("public-toggle").getAttribute("aria-pressed")==="true";const r=await call("tenant.public_discovery",{tenant_id:activeTenant,enabled:!current});const w=workspaces.find(x=>x.id===activeTenant);if(w)w.public_discovery_enabled=r.public_discovery_enabled;$("public-toggle").setAttribute("aria-pressed",String(r.public_discovery_enabled));status("app-status",r.public_discovery_enabled?"Public discovery enabled. Branch-specific kiosk links are now available below the branch settings.":"Public discovery disabled.");renderBranchKioskLinks()}catch(e){status("app-status",e.message)}};
 function parseCSV(text){
  const rows=[];let row=[],cell="",quoted=false;
  text=String(text).replace(/^\\uFEFF/,"");

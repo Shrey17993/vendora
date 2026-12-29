@@ -402,3 +402,11 @@ body.kiosk-mode img,body.kiosk-mode video,body.kiosk-mode canvas{max-width:100%}
  body.kiosk-mode .kiosk-journal-head h2{overflow-wrap:anywhere}
  body.kiosk-mode .studio-shell{width:calc(100% - 16px);max-width:calc(100% - 16px)}
 }
+
+.kiosk-retailer-connection{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:8px 12px;border:1px solid rgba(115,143,59,.28);border-radius:999px;background:#edf2df;color:#526f2d;font-size:8px;font-weight:800;letter-spacing:.13em}
+.kiosk-connected-hint{color:#668045!important}
+
+
+body.kiosk-mode .cloud-store-fields{display:none!important}
+body.kiosk-mode .cloud-store-fields+.studio-hint{display:none!important}
+body.kiosk-mode .kiosk-retailer-connection.sample{border-color:rgba(232,189,123,.24);background:rgba(232,189,123,.08);color:#bca174}

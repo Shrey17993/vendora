@@ -8,6 +8,32 @@ const presets={
  work:{query:"An understated linen shirt for work. Neutral palette, relaxed fit, under ₹3,000.",occasion:"Work",category:"Shirts & tops",budget:"3000",size:"L",fit:"Relaxed",style:"Minimal",colour:"Warm neutrals"},
  travel:{query:"An easy co-ord set for travel in earthy colours, comfortable and under ₹5,000.",occasion:"Travel",category:"Co-ord sets",budget:"5000",size:"M",fit:"Regular",style:"Minimal",colour:"Earthy"}
 };
+function configureRetailerKiosk(){
+ const params=new URLSearchParams(location.search);
+ const slug=(params.get("store")||"").trim().toLowerCase();
+ const branch=(params.get("branch")||"").trim().toUpperCase();
+ if(!slug&&!branch){
+  const sampleNote=document.createElement("span");sampleNote.className="kiosk-retailer-connection sample";sampleNote.textContent="VENDORA SAMPLE CATALOGUE";document.querySelector(".studio-pane-heading")?.append(sampleNote);
+  if(status)status.textContent="You are exploring the clearly labelled VENDORA sample catalogue.";
+  return;
+ }
+ const status=byId("brief-status"),slugField=byId("cloud-store-slug"),branchField=byId("cloud-branch-code");
+ const validSlug=/^[a-z0-9-]{2,63}$/.test(slug),validBranch=/^[A-Z0-9_-]{2,64}$/.test(branch);
+ if(!validSlug||!validBranch||!slugField||!branchField){
+  if(status)status.textContent="This kiosk link is incomplete or invalid. Please ask the store team for its current kiosk link.";
+  return;
+ }
+ slugField.value=slug;branchField.value=branch;
+ const controls=slugField.closest(".cloud-store-fields");
+ if(controls){controls.hidden=true;controls.setAttribute("aria-hidden","true");controls.style.display="none";}
+ const hint=controls?.nextElementSibling;
+ if(hint){hint.textContent="This kiosk is connected to the store's enabled catalogue. Product availability and verified locations come from the selected branch.";hint.classList.add("kiosk-connected-hint");}
+ const note=document.createElement("span");
+ note.className="kiosk-retailer-connection";
+ note.textContent="STORE CONNECTED · "+branch;
+ document.querySelector(".studio-pane-heading")?.append(note);
+ if(status)status.textContent="This kiosk is configured for a retailer branch. Choose your style and discover eligible products from the store's enabled catalogue.";
+}
 function setChip(attribute,value){
  const node=document.querySelector('['+attribute+'="'+value+'"]');
  if(node&&!node.classList.contains("selected"))node.click();
@@ -27,6 +53,7 @@ function applyPreset(key){
  });
  const discover=byId("discover-looks");if(discover)discover.click();
 }
+configureRetailerKiosk();
 document.querySelectorAll("[data-kiosk-preset]").forEach(button=>button.addEventListener("click",()=>{applyPreset(button.dataset.kioskPreset);byId("shopper-studio")?.scrollIntoView({behavior:"smooth",block:"start"});}));
 function mountStyleJournal(){
  const hero=byId("kiosk-attract");
@@ -156,7 +183,7 @@ function mountStyleJournal(){
 function resetKiosk(){
  stopTimers();
  try{if(window.VendoraData){window.VendoraData.reset();window.VendoraData.saveShortlist([]);}}catch(e){}
- window.location.replace("/kiosk/");
+ window.location.replace("/kiosk/"+location.search);
 }
 const reset=byId("kiosk-reset");if(reset)reset.addEventListener("click",resetKiosk);
 
