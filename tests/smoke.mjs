@@ -146,4 +146,16 @@ assert.match(motion,/retailer-cloud/);
 assert.match(motion,/data-transform-state/);
 assert.match(motionCss,/journey-transform/);
 
+
+const investorPage=read("site/investors/index.html");
+assert.match(investorPage,/canonical" href="https:\/\/vendora-retailer-site\.onrender\.com\/investors\//);
+assert.match(investorPage,/india-market-title/);
+assert.match(investorPage,/₹9\.3 lakh cr/);
+assert.match(investorPage,/83%/);
+assert.match(investorPage,/TAM \/ SAM \/ SOM/);
+assert.match(investorPage,/not a market forecast/);
+assert.match(investorPage,/href="\/showcase\/">Explore the platform tour/);
+assert.match(read("site/assets/optimizations.css"),/Final India TAM and problem-map section/);
+assert.ok(exists("docs/VENDORA-INDIA-TAM-AND-PRODUCT-THESIS.md"));
+assert.ok(exists("docs/VENDORA-FREEZE-AND-REOPEN.md"));
 console.log("VENDORA smoke checks passed.");

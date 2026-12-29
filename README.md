@@ -49,6 +49,14 @@ The demo catalogue, availability and rack map are illustrative. The first commer
 The India-wide statement is an ambition and product direction, not a claim of current market coverage or retailer adoption. The product thesis is discovery → exact variant → trustworthy availability → verified destination → associate retrieval → outcome learning. The associate demo records local events only; it does not certify physical stock, change inventory quantities or update a live retailer rack map.
 
 
+## Final strategy and freeze point
+
+The India market thesis, problem-to-product map, bottom-up TAM methodology and five-month freeze/reopen checklist are recorded in:
+- `docs/VENDORA-INDIA-TAM-AND-PRODUCT-THESIS.md`
+- `docs/VENDORA-FREEZE-AND-REOPEN.md`
+
+As of 29 December 2026, VENDORA remains an early pilot-stage product with no participating retailer or commercial results. The website is intended to remain publicly accessible while the code and product scope are frozen; do not suspend or delete the Render service or the database project as part of the study pause.
+
 ## Physical kiosk deployment boundary
 The kiosk is a browser-based prototype, not a packaged kiosk operating system or offline-ready appliance. It uses the sample catalogue by default; a branch-specific launch link from the authenticated cloud workspace can configure it for a retailer slug and branch code. That cloud mode requires public discovery to be explicitly enabled and an internet connection. Visitor resets preserve the branch configuration so the next shopper stays in the correct store context. The seasonal style journal was removed from the public kiosk and local retailer console until a properly connected campaign system is deliberately reintroduced. The browser session returns to the attract screen after inactivity, warns before clearing the session, and clears local demo activity when a visitor session resets or the page returns after being backgrounded. Before installation in a public store, deploy on managed kiosk hardware with browser/app pinning, OS-level restart and network controls, physical-device security, a tested offline content strategy, retailer-specific catalogue and map validation, and an on-site accessibility/touchscreen test. Do not expose the company website or reset controls on a public production terminal without a store-operator decision.
 
