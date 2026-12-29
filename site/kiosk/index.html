@@ -196,13 +196,14 @@ body.kiosk-mode .kiosk-brand{font-size:20px;letter-spacing:.25em}
 body.kiosk-mode .kiosk-brand-mark{width:29px;height:29px}
 body.kiosk-mode .kiosk-meta{font-size:9px;letter-spacing:.2em}
 body.kiosk-mode .kiosk-actions button{min-height:42px;border-radius:999px;padding:0 19px;font-size:9px}
-.kiosk-attract{position:relative;min-height:clamp(330px,44svh,510px);overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:clamp(30px,5vw,76px) clamp(28px,7vw,112px);background:radial-gradient(ellipse at 80% 48%,rgba(183,148,98,.17),transparent 34%),linear-gradient(110deg,#f3eee5 0%,#e9e1d3 100%);color:#17231c}
+.kiosk-attract{position:relative;min-height:clamp(560px,76svh,820px);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(38px,6vw,88px) clamp(28px,7vw,112px);background:radial-gradient(ellipse at 75% 44%,rgba(211,175,125,.19),transparent 38%),linear-gradient(112deg,#f4eee4 0%,#e7dece 54%,#d8c9b3 100%);color:#17231c}
+.kiosk-attract:after{content:"V / 01";position:absolute;right:3%;bottom:3%;font:italic clamp(72px,12vw,170px)/1 var(--serif);letter-spacing:-.08em;color:rgba(43,57,42,.055);pointer-events:none}
 .kiosk-attract:before{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(125,102,69,.15);border-radius:50%;right:8%;top:-25%;pointer-events:none}
 .kiosk-attract-copy{position:relative;z-index:2;max-width:650px}
 .kiosk-live-pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(32,55,40,.18);border-radius:999px;padding:9px 13px;font-size:9px;letter-spacing:.17em;font-weight:700;color:#52634e}
 .kiosk-live-pill i{width:7px;height:7px;border-radius:50%;background:#79916c;box-shadow:0 0 0 4px rgba(121,145,108,.15)}
 .kiosk-attract-overline{font-size:9px;letter-spacing:.22em;color:#967348;font-weight:700;margin:26px 0 0}
-.kiosk-attract h1{font:500 clamp(48px,6.1vw,88px)/.94 var(--serif);letter-spacing:-.055em;margin:14px 0 17px;color:#17231c}
+.kiosk-attract h1{font:500 clamp(58px,7.4vw,112px)/.88 var(--serif);letter-spacing:-.065em;margin:18px 0 22px;color:#17231c;max-width:720px}.kiosk-attract h1 em{display:block;margin-left:clamp(0px,3vw,42px)}
 .kiosk-attract h1 em{color:#927047;font-weight:500}
 .kiosk-attract-lead{max-width:460px;color:#687064;font-size:clamp(12px,1.1vw,15px);line-height:1.8;margin:0}
 .kiosk-attract-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:27px}
@@ -210,12 +211,12 @@ body.kiosk-mode .kiosk-actions button{min-height:42px;border-radius:999px;paddin
 .kiosk-attract-actions button:hover{transform:translateY(-3px);box-shadow:0 17px 32px rgba(29,45,33,.23)}
 .kiosk-attract-actions button span{font-size:16px;margin-left:12px;color:#e7c18b}
 .kiosk-attract-actions>span{font-size:8px;letter-spacing:.15em;color:#858578}
-.kiosk-attract-foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#8b806d;font-size:8px;letter-spacing:.16em}
-.kiosk-attract-art{position:relative;justify-self:center;width:min(100%,430px);height:360px;display:grid;place-items:center}
-.kiosk-art-orbit{position:absolute;width:330px;height:330px;border:1px solid rgba(145,111,68,.28);border-radius:50%;box-shadow:0 0 0 24px rgba(145,111,68,.035),0 0 0 55px rgba(145,111,68,.025)}
-.kiosk-art-image{position:relative;width:230px;height:310px;border-radius:46% 46% 9px 9px;background:#a3a58d url("/assets/vendora-editorial-boutique.webp") center/cover no-repeat;box-shadow:0 28px 65px rgba(54,54,37,.2);transform:rotate(3deg)}
+.kiosk-attract-foot{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#8b806d;font-size:8px;letter-spacing:.16em}.kiosk-discovery-prompts{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.kiosk-discovery-prompts button{border:1px solid rgba(32,55,40,.24);border-radius:999px;background:rgba(255,255,255,.28);color:#354536;padding:11px 15px;font-size:10px;letter-spacing:.04em;transition:background .2s,transform .2s,border-color .2s}.kiosk-discovery-prompts button:hover{background:#fff;transform:translateY(-2px);border-color:#927047}.kiosk-discovery-prompts button span{color:#9a754b;margin-right:7px}.kiosk-attract-note{margin-top:17px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#8b806d}
+.kiosk-attract-art{position:relative;justify-self:center;width:min(100%,560px);height:clamp(390px,48vw,590px);display:grid;place-items:center}
+.kiosk-art-orbit{position:absolute;width:min(92%,490px);aspect-ratio:1;border:1px solid rgba(145,111,68,.28);border-radius:50%;box-shadow:0 0 0 24px rgba(145,111,68,.035),0 0 0 55px rgba(145,111,68,.025)}
+.kiosk-art-image{position:relative;width:clamp(250px,28vw,390px);height:clamp(340px,39vw,510px);border-radius:46% 46% 9px 9px;background:#a3a58d url("/assets/vendora-editorial-boutique.webp") center/cover no-repeat;box-shadow:0 28px 65px rgba(54,54,37,.2);transform:rotate(3deg)}
 .kiosk-art-image:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(0deg,rgba(15,26,19,.3),transparent 55%)}
-.kiosk-art-sticker{position:absolute;z-index:2;right:0;top:43px;width:91px;height:91px;border-radius:50%;display:grid;place-content:center;text-align:center;background:#c8a16c;color:#17231c;font:italic 15px/.98 var(--serif);transform:rotate(11deg);box-shadow:0 10px 25px rgba(42,39,28,.17)}
+.kiosk-art-sticker{position:absolute;z-index:2;right:1%;top:7%;width:clamp(84px,8vw,112px);height:clamp(84px,8vw,112px);border-radius:50%;display:grid;place-content:center;text-align:center;background:#c8a16c;color:#17231c;font:italic 15px/.98 var(--serif);transform:rotate(11deg);box-shadow:0 10px 25px rgba(42,39,28,.17)}
 .kiosk-art-caption{position:absolute;z-index:3;bottom:5px;left:5px;display:grid;gap:5px;color:#f5eee3;text-shadow:0 1px 9px #17231c}
 .kiosk-art-caption span{font-size:8px;letter-spacing:.19em;color:#e8c58f}
 .kiosk-art-caption b{font:500 20px var(--serif)}
@@ -236,8 +237,8 @@ body.kiosk-mode .studio-primary{min-height:56px;padding:0 27px;font-size:11px;bo
 body.kiosk-mode .studio-data-note{max-width:55%;font-size:10px}
 body.kiosk-mode .studio-disclaimer{font-size:9px;padding:18px 28px}
 body.kiosk-mode .demo-live-status,body.kiosk-mode .studio-live-status{font-size:10px}
-@media(max-width:900px){.kiosk-attract{grid-template-columns:1fr .7fr;padding:35px 30px}.kiosk-attract-art{transform:scale(.82)}body.kiosk-mode .studio-shell{width:calc(100% - 24px)}}
-@media(max-width:650px){.kiosk-attract{grid-template-columns:1fr;min-height:auto;padding:42px 23px 54px}.kiosk-attract-art{display:none}.kiosk-attract h1{font-size:56px}.kiosk-attract-foot{gap:12px}.kiosk-scroll-cue{display:none}body.kiosk-mode .kiosk-meta{display:none}body.kiosk-mode .studio-shell{margin:16px auto 28px;border-radius:14px}body.kiosk-mode .studio-topline{height:54px;flex-basis:54px;padding:0 13px}body.kiosk-mode .studio-context{font-size:6px}body.kiosk-mode .studio-progress{padding:0 5px}body.kiosk-mode .studio-tab{min-height:54px;font-size:8px}body.kiosk-mode .studio-pane{padding:19px 14px}body.kiosk-mode .studio-data-note{max-width:100%}body.kiosk-mode .studio-actions{align-items:stretch;flex-direction:column}body.kiosk-mode .studio-primary{width:100%}}
+@media(max-width:900px){.kiosk-attract{grid-template-columns:1fr .8fr;padding:35px 30px;min-height:600px}.kiosk-attract-art{transform:scale(.88)}body.kiosk-mode .studio-shell{width:calc(100% - 24px)}}
+@media(max-width:650px){.kiosk-attract{grid-template-columns:1fr;min-height:auto;padding:48px 23px 58px}.kiosk-attract-art{display:none}.kiosk-attract h1{font-size:clamp(58px,13vw,76px)}.kiosk-discovery-prompts{gap:7px}.kiosk-discovery-prompts button{padding:10px 12px}.kiosk-attract h1{font-size:56px}.kiosk-attract-foot{gap:12px}.kiosk-scroll-cue{display:none}body.kiosk-mode .kiosk-meta{display:none}body.kiosk-mode .studio-shell{margin:16px auto 28px;border-radius:14px}body.kiosk-mode .studio-topline{height:54px;flex-basis:54px;padding:0 13px}body.kiosk-mode .studio-context{font-size:6px}body.kiosk-mode .studio-progress{padding:0 5px}body.kiosk-mode .studio-tab{min-height:54px;font-size:8px}body.kiosk-mode .studio-pane{padding:19px 14px}body.kiosk-mode .studio-data-note{max-width:100%}body.kiosk-mode .studio-actions{align-items:stretch;flex-direction:column}body.kiosk-mode .studio-primary{width:100%}}
 @media(prefers-reduced-motion:no-preference){.kiosk-art-image{animation:kiosk-float 7s ease-in-out infinite}.kiosk-art-orbit{animation:kiosk-orbit 26s linear infinite}.kiosk-live-pill i{animation:kiosk-pulse 2.2s ease-in-out infinite}}
 @keyframes kiosk-float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 @keyframes kiosk-orbit{to{transform:rotate(360deg)}}
@@ -266,8 +267,21 @@ body.kiosk-mode button:focus-visible,body.kiosk-mode a:focus-visible{outline:3px
 <main id="main"><section class="section full-experience" id="experience">
 <div class="wrap">
 <div class="kiosk-attract" id="kiosk-attract">
- <div class="kiosk-attract-copy"><span class="kiosk-live-pill"><i></i> YOUR STYLE, IN STORE</span><p class="kiosk-attract-overline">VENDORA / THE IN-STORE STYLE STUDIO</p><h1>Your next<br><em>favourite find.</em></h1><p class="kiosk-attract-lead">Got a vibe? A saved look? A plan tonight? Tell us what you’re feeling. We’ll help you explore pieces in this store.</p><div class="kiosk-attract-actions"><button type="button" id="kiosk-start">LET’S FIND YOUR LOOK <span>↗</span></button><span>ABOUT 60 SECONDS · NO SIGN-IN</span></div><div class="kiosk-attract-foot"><span>01 / DISCOVER</span><span>02 / EXPLORE</span><span>03 / FIND IN STORE</span></div></div>
- <div class="kiosk-attract-art" aria-hidden="true"><div class="kiosk-art-orbit"></div><div class="kiosk-art-image"></div><div class="kiosk-art-sticker">YOUR<br>VIBE.<br>YOUR<br>FIND.</div><div class="kiosk-art-caption"><span>THE STYLE EDIT</span><b>Made for your moment.</b></div></div>
+ <div class="kiosk-attract-copy">
+  <span class="kiosk-live-pill"><i></i> THE IN-STORE STYLE EDIT</span>
+  <p class="kiosk-attract-overline">VENDORA / A NEW WAY TO DISCOVER</p>
+  <h1>Find your<br><em>kind of style.</em></h1>
+  <p class="kiosk-attract-lead">A colour. A mood. Somewhere you're going. Start with whatever inspires you and discover pieces waiting in this store.</p>
+  <div class="kiosk-attract-actions"><button type="button" id="kiosk-start">STEP INTO THE STYLE EDIT <span>↗</span></button><span>PLAY WITH YOUR STYLE · NO SIGN-IN</span></div>
+  <div class="kiosk-discovery-prompts" aria-label="Explore a style edit">
+   <button type="button" data-kiosk-preset="sangeet"><span>✳</span> Dressed for a celebration</button>
+   <button type="button" data-kiosk-preset="work"><span>◌</span> Everyday, elevated</button>
+   <button type="button" data-kiosk-preset="travel"><span>↗</span> Out-of-office mood</button>
+  </div>
+  <div class="kiosk-attract-note">No perfect brief. No wrong way to explore.</div>
+  <div class="kiosk-attract-foot"><span>01 / GET INSPIRED</span><span>02 / MAKE IT YOURS</span><span>03 / FIND YOUR PIECE</span></div>
+ </div>
+ <div class="kiosk-attract-art" aria-hidden="true"><div class="kiosk-art-orbit"></div><div class="kiosk-art-image"></div><div class="kiosk-art-sticker">STYLE<br>STARTS<br>WITH<br>YOU</div><div class="kiosk-art-caption"><span>VENDORA STYLE JOURNAL · 001</span><b>Made for your moment.</b></div></div>
  <button type="button" class="kiosk-scroll-cue" id="kiosk-scroll-cue" aria-label="Start discovering">↓</button>
 </div>
   <div class="full-experience-head reveal"><div><div class="kicker">The complete VENDORA experience</div><h2 class="section-title">Not just a product search.<br><em>A whole shopping brief.</em></h2></div><p class="section-intro">Show us the vibe. Tell us the occasion, budget, colours or size. VENDORA is designed to understand the brief, shape the look and keep the selected product connected to the real store.</p></div>
