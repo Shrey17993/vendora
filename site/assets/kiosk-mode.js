@@ -42,7 +42,7 @@ function mountStyleJournal(){
  slides.forEach((item,index)=>{
   const slide=document.createElement("article");slide.className="kiosk-journal-slide"+(index===0?" is-active":"");slide.setAttribute("aria-hidden",index===0?"false":"true");
   const photo=document.createElement("div");photo.className="kiosk-journal-photo";
-  let image=fallback;let productPhoto=item.image_url||"";if(!productPhoto&&window.VendoraData&&item.query){const terms=item.query.toLowerCase().split(/\\s+/).filter(Boolean);const candidate=window.VendoraData.getRecords().find(r=>r.image_url&&terms.some(t=>(String(r.category||"")+" "+String(r.product_name||"")+" "+String(r.style_tags||"")+" "+String(r.occasion_tags||"")).toLowerCase().includes(t)));if(candidate)productPhoto=candidate.image_url;}try{const u=new URL(productPhoto,location.href);if(u.protocol==="https:")image=u.href;}catch(e){}
+  let image=fallback;let productPhoto=item.image_url||"";if(!productPhoto&&window.VendoraData&&item.query){const terms=item.query.toLowerCase().split(/\s+/).filter(Boolean);const candidate=window.VendoraData.getRecords().find(r=>r.image_url&&terms.some(t=>(String(r.category||"")+" "+String(r.product_name||"")+" "+String(r.style_tags||"")+" "+String(r.occasion_tags||"")).toLowerCase().includes(t)));if(candidate)productPhoto=candidate.image_url;}try{const u=new URL(productPhoto,location.href);if(u.protocol==="https:")image=u.href;}catch(e){}
   photo.style.backgroundImage='url("'+image.replace(/["\\\\]/g,"")+'")';
   const imageNote=document.createElement("small");imageNote.textContent=productPhoto?"RETAILER PRODUCT / CAMPAIGN PHOTOGRAPHY":"VENDORA SAMPLE EDITORIAL IMAGE";photo.append(imageNote);
   const copy=document.createElement("div");copy.className="kiosk-journal-copy";
