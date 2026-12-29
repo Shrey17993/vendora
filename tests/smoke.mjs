@@ -19,7 +19,10 @@ for(const p of [
   "site/retailer-cloud/index.html",
   "site/retailer-console/index.html",
   "site/retailer-cloud/index.html",
-  "site/assets/retailer-cloud.js",\n  "site/assets/atelier-experience.css",\n  "site/assets/workspace-switcher.css",\n  "site/assets/workspace-switcher.js",
+  "site/assets/retailer-cloud.js",
+  "site/assets/atelier-experience.css",
+  "site/assets/workspace-switcher.css",
+  "site/assets/workspace-switcher.js",
   "site/assets/shopper-studio.js",
   "site/assets/vendora-data.js",
   "supabase/functions/vendora-api/index.ts",
@@ -37,7 +40,8 @@ const api=read("supabase/functions/vendora-api/index.ts");
 const workflowTest=read("supabase/tests/vendora_cloud_workflow.sql");
 const kiosk=read("site/kiosk/index.html");
 const consolePage=read("site/retailer-console/index.html");
-const cloudPage=read("site/retailer-cloud/index.html");\nconst associatePage=read("site/associate/index.html");
+const cloudPage=read("site/retailer-cloud/index.html");
+const associatePage=read("site/associate/index.html");
 const kioskScript=read("site/assets/kiosk-mode.js");
 const kioskCss=read("site/assets/kiosk-redesign.css");
 const demoData=read("site/assets/vendora-data.js");
@@ -81,16 +85,18 @@ assert.match(homepage,/signature-motion\.js/);
 assert.match(homepage,/landing-editorial\.css/);
 assert.doesNotMatch(homepage,/landing-editorial\.js/);
 assert.match(homepage,/Find the piece/);
-assert.match(homepage,/atelier-experience\\.css/);
-assert.match(homepage,/Platform tour/);
-const publicNavigation=(homepage.match(/<nav class="nav-links"[\\s\\S]*?<\\/nav>/)||[])[0]||"";
+assert.ok(homepage.includes("/assets/atelier-experience.css"));
+assert.ok(homepage.includes("Platform tour"));
+const publicNavStart=homepage.indexOf('<nav class="nav-links"');
+const publicNavEnd=homepage.indexOf("</nav>",publicNavStart);
+const publicNavigation=homepage.slice(publicNavStart,publicNavEnd+6);
 assert.ok(publicNavigation.includes('href="/showcase/"'),"Homepage should use one platform-tour entry point.");
-assert.doesNotMatch(publicNavigation,/\\/(?:associate|retailer-console|retailer-cloud|kiosk)\\//,"Operational tools should not be scattered through the public navigation.");
-assert.match(showcase,/atelier-experience\\.css/);
+assert.ok(!["/associate/","/retailer-console/","/retailer-cloud/","/kiosk/"].some((route)=>publicNavigation.includes(route)),"Operational tools should not be scattered through public navigation.");
+assert.ok(showcase.includes("/assets/atelier-experience.css"));
 for(const page of [consolePage,associatePage,cloudPage]){
-  assert.match(page,/workspace-menu/);
-  assert.match(page,/workspace-switcher\\.css/);
-  assert.match(page,/workspace-switcher\\.js/);
+  assert.ok(page.includes("workspace-menu"));
+  assert.ok(page.includes("/assets/workspace-switcher.css"));
+  assert.ok(page.includes("/assets/workspace-switcher.js"));
 }
 assert.match(homepage,/hero-art-main/);
 assert.match(showcase,/signature-motion\.css/);

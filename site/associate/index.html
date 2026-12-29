@@ -13,7 +13,8 @@
 @media(max-width:760px){.layout{grid-template-columns:1fr}.top nav{gap:12px}.hero{padding-top:42px}.panel{padding:17px}.wrap{width:calc(100% - 30px)}}
 </style>
 <link rel="stylesheet" href="/assets/associate.css">
-<link rel="stylesheet" href="/assets/workspace-switcher.css">\n</head>
+<link rel="stylesheet" href="/assets/workspace-switcher.css">
+</head>
 <body class="associate-page">
 <header class="top"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px"><a class="brand" href="/">VENDORA</a><details class="workspace-menu"><summary>Switch workspace</summary><div class="workspace-menu__panel"><a href="/retailer-cloud/">Retailer cloud workspace</a><a href="/retailer-console/">Retailer demo · sample data</a><a href="/kiosk/">Shopper kiosk</a><a href="/showcase/">Platform tour</a></div></details></div></header>
 <main class="wrap">
@@ -58,4 +59,5 @@ $("stock").addEventListener("click",()=>outcome("associate_stock_mismatch","Stoc
 try{rows=window.VendoraData.getRecords();renderResults();renderHistory()}catch(e){$("results").textContent="The local sample catalogue could not be loaded. Open the retailer demo once to initialise it."}
 })();
 </script>
-<script src="/assets/workspace-switcher.js" defer></script>\n</body></html>
+<script src="/assets/workspace-switcher.js" defer></script>
+</body></html>

@@ -388,7 +388,7 @@ body[data-vendora-page="showcase"] footer{background:#0d1b13;color:#aab4a4}
  body[data-vendora-page="showcase"] .routes{grid-template-columns:1fr}
  body[data-vendora-page="showcase"] .route{min-height:0;padding:25px}
  body[data-vendora-page="showcase"] .steps{grid-template-columns:1fr 1fr}
- body[data-vendora-page="showcase"] .step,.body[data-vendora-page="showcase"] .step:first-child{padding:17px 12px;border-left:0;border-top:1px solid rgba(244,240,230,.15)}
+ body[data-vendora-page="showcase"] .step,body[data-vendora-page="showcase"] .step:first-child{padding:17px 12px;border-left:0;border-top:1px solid rgba(244,240,230,.15)}
  body[data-vendora-page="showcase"] .evidence{grid-template-columns:1fr 1fr}
  body[data-vendora-page="showcase"] .evidence article{padding:18px;border:0;border-top:1px solid rgba(24,37,29,.13)}
 }
