@@ -97,3 +97,16 @@ A shopper result is eligible only when the selected size has positive reported s
 - Kiosk sessions do not connect to a retailer workspace or transmit shopper events to the cloud. Product, stock, branch and rack information are fictional sample records. The sample map is illustrative and must not be used for real-world navigation.
 - `/retailer-console/` remains a separate local-only retailer operations demonstration. It uses its own local demo key and sample dataset; its imports, edits and event measurements are not cloud retailer data.
 - `/retailer-cloud/` remains the separate authenticated workspace for a real retailer's own records. Do not use the showcase sample data as a claim of customer adoption, store integration, live inventory or measured commercial outcomes.
+
+
+## Associate retrieval and confidence model
+
+The product workflow is discovery → exact SKU/variant → branch availability → mapped destination → associate retrieval → outcome event → retailer learning. Inventory confidence and location confidence are separate dimensions:
+
+- Inventory confidence describes the source and age of a branch stock observation. A fresh feed is not proof that the unit is physically present.
+- Location confidence describes whether the physical path was checked by an authorised store team, when it was checked and whether the path has since changed.
+- A verified rack path confirms the mapping at the time of verification; it does not prove that a particular unit remains there after a pick, return, transfer or staff move.
+- Associate outcomes should be recorded as distinct events: found, not found, moved, stock mismatch and location mismatch. These events must not silently mutate on-hand inventory or certify a new rack path.
+- The current /associate/ page is a local-only demonstration using the shared browser sample catalogue and event log. It is not an authenticated staff workflow, does not write to the cloud tenant, and does not validate real physical inventory.
+
+The proposed operational north star is Verified Product Retrieval Rate = successful verified retrievals / retrieval attempts. Establish a real-store baseline before making improvement claims. Also track failed retrieval rate, time to retrieval, stale inventory share, unverified-location share and exception resolution time.
