@@ -13,6 +13,7 @@ for(const p of [
   "site/assets/kiosk-mode.js",
   "site/assets/signature-motion.css",
   "site/assets/signature-motion.js",
+  "site/assets/vendora-editorial-boutique.webp",
   "site/retailer-cloud/index.html",
   "site/retailer-console/index.html",
   "site/assets/retailer-cloud.js",
@@ -65,5 +66,13 @@ assert.match(showcase,/signature-motion\.js/);
 assert.match(motion,/IntersectionObserver/);
 assert.match(motion,/hero-signal-card/);
 assert.match(motionCss,/prefers-reduced-motion/);
+assert.match(homepage,/data-journey-transform/);
+assert.match(homepage,/Pastel embroidered kurta/);
+assert.match(homepage,/vendora-editorial-boutique\\.webp/);
+assert.match(showcase,/vendora-editorial-boutique\\.webp/);
+assert.match(kiosk,/signature-motion\\.css/);
+assert.match(kiosk,/signature-motion\\.js/);
+assert.match(motion,/data-transform-state/);
+assert.match(motionCss,/journey-transform/);
 
 console.log("VENDORA smoke checks passed.");
