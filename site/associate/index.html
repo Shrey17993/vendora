@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1412">
+<meta name="description" content="VENDORA associate retrieval workflow demonstration.">
+<title>Associate retrieval workflow — VENDORA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1412;--panel:#13201a;--line:rgba(232,189,123,.25);--gold:#e8bd7b;--cream:#f4eee3;--muted:#aab0a6;--sans:"DM Sans",Arial,sans-serif;--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,rgba(133,112,72,.15),transparent 40%),var(--bg);color:var(--cream);font:14px var(--sans)}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font:600 21px var(--serif);letter-spacing:.2em}.top nav{display:flex;gap:22px;font-size:11px;color:#d7d5cb}.hero{padding:58px 0 34px}.eyebrow{font-size:9px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}.hero h1{font:500 clamp(38px,6vw,62px)/1.04 var(--serif);margin:16px 0}.hero p{max-width:700px;color:var(--muted);line-height:1.8;font-size:13px}.notice{border:1px solid var(--line);background:#111d18;border-radius:12px;padding:15px 18px;color:#b9bdb3;font-size:11px;line-height:1.7;margin:0 0 22px}.notice b{color:var(--gold)}.layout{display:grid;grid-template-columns:1fr .9fr;gap:18px;padding-bottom:70px}.panel{border:1px solid var(--line);border-radius:16px;background:rgba(19,32,26,.92);padding:22px;min-width:0}.panel h2{font:500 24px var(--serif);margin:0 0 8px}.sub{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 17px}.search{width:100%;height:46px;border-radius:9px;border:1px solid #536052;background:#0b1412;color:var(--cream);padding:0 13px;font:12px var(--sans);outline-offset:3px}.results{display:grid;gap:8px;margin-top:13px}.item{width:100%;text-align:left;border:1px solid rgba(255,255,255,.1);background:#101b16;color:var(--cream);border-radius:10px;padding:13px;cursor:pointer}.item[aria-pressed=true]{border-color:var(--gold);background:#1b2a20}.item b{display:block;font:500 16px var(--serif);margin-bottom:5px}.item small{font-size:10px;color:#aab0a6}.empty{padding:20px;border:1px dashed #536052;border-radius:10px;color:var(--muted);font-size:12px}.detail{min-height:280px}.detail h3{font:500 26px var(--serif);margin:12px 0}.meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}.meta div{padding:11px;border:1px solid rgba(255,255,255,.1);border-radius:9px}.meta small{display:block;font-size:8px;letter-spacing:.16em;color:var(--gold);margin-bottom:6px}.meta b{font-size:11px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}.status{font-size:10px;color:var(--muted);line-height:1.7}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.actions button{min-height:42px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--cream);font:600 10px var(--sans);cursor:pointer;padding:8px}.actions button.primary{background:var(--gold);color:#18221c;border-color:var(--gold)}.actions button.wide{grid-column:1/-1}.actions button:disabled{opacity:.35;cursor:not-allowed}.history{margin-top:18px}.history h3{font:500 19px var(--serif)}.event{padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:10px;color:#b7bdb2;line-height:1.6}.event b{color:var(--gold)}footer{border-top:1px solid var(--line);padding:22px 0;color:#828c82;font-size:9px;letter-spacing:.1em}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.top nav{gap:12px}.hero{padding-top:42px}.panel{padding:17px}.wrap{width:calc(100% - 30px)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="/">VENDORA</a><nav><a href="/showcase/">Showcase</a><a href="/retailer-console/">Retailer workspace</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Store associate / retrieval workflow</div><h1>From a selected SKU<br>to a real-world outcome.</h1><p>Help a shopper or colleague retrieve the exact variant. Review its stock signal and mapped destination, then record what happened on the floor. The outcome becomes an operational signal—not an automatic stock adjustment.</p></section>
+<div class="notice"><b>LOCAL DEMONSTRATION · FICTIONAL DATA.</b> This page uses the browser's sample catalogue and local event log. Recording an outcome does not verify a real rack, change inventory, update a cloud retailer workspace or represent an authenticated staff action.</div>
+<div class="layout">
+<section class="panel"><h2>Find the product</h2><p class="sub">Search by product name, SKU, colour, size or branch. Select the exact sellable variant before going to the floor.</p><input id="search" class="search" type="search" placeholder="Search product, SKU, colour, size…" autocomplete="off"><div id="results" class="results"><div class="empty">Loading sample catalogue…</div></div></section>
+<section class="panel detail" aria-live="polite"><div class="eyebrow">Selected retrieval task</div><div id="selected"><h3>No variant selected</h3><p class="sub">Choose a product variant from the results to see its branch, stock signal and mapped destination.</p></div><div class="actions"><button id="attempt" class="primary" disabled>Start retrieval</button><button id="found" disabled>Found at location</button><button id="notfound" disabled>Not found</button><button id="moved" disabled>Location mismatch / moved</button><button id="stock" class="wide" disabled>Stock mismatch</button></div><div id="feedback" class="status" role="status" style="margin-top:12px"></div></section>
+</div>
+<section class="panel history"><h3>Recent associate outcomes</h3><p class="sub">Local event history. A “found” event records a reported retrieval outcome; it does not certify that the rack path remains correct for the next shopper.</p><div id="history"></div></section>
+</main>
+<footer><div class="wrap">VENDORA · DISCOVER → LOCATE → RETRIEVE → VERIFY → LEARN</div></footer>
+<script src="/assets/vendora-data.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);let rows=[];let selected=null;let startedAt=null;
+const fields=r=>[r.product_name,r.sku,r.colour,r.size,r.category,r.branch].join(" ").toLowerCase();
+function safe(v){return v==null||v===""?"Not supplied":String(v)}
+function stock(r){if(r.stock_qty==null||r.stock_qty==="")return "Unknown quantity";const n=Number(r.stock_qty);return Number.isFinite(n)?(n>0?n+" reported units":"Reported out of stock"):"Unknown quantity"}
+function freshness(r){if(!r.updated_at)return "Update time unknown";const t=Date.parse(r.updated_at);if(!Number.isFinite(t))return "Update time invalid";const h=(Date.now()-t)/3600000;return h>24?"Stale · "+Math.floor(h)+"h old":"Updated "+Math.max(0,Math.floor(h))+"h ago"}
+function location(r){return [r.floor,r.zone,r.aisle,r.bay,r.rack].every(x=>x&&String(x).trim())?[r.floor,r.zone,r.aisle,r.bay,r.rack].join(" → "):"Incomplete physical map"}
+function renderResults(){
+ const q=$("search").value.trim().toLowerCase();const found=rows.filter(r=>!q||fields(r).includes(q)).slice(0,60);
+ $("results").replaceChildren();
+ if(!found.length){const e=document.createElement("div");e.className="empty";e.textContent="No matching sample variants."; $("results").append(e);return}
+ found.forEach(r=>{const b=document.createElement("button");b.className="item";b.type="button";b.setAttribute("aria-pressed",String(selected&&selected.sku===r.sku&&selected.branch===r.branch));const title=document.createElement("b");title.textContent=r.product_name;const sub=document.createElement("small");sub.textContent=r.sku+" · "+safe(r.colour)+" · "+safe(r.size)+" · "+safe(r.branch);b.append(title,sub);b.addEventListener("click",()=>choose(r));$("results").append(b)});
+}
+function choose(r){selected=r;startedAt=null;$("selected").replaceChildren();const h=document.createElement("h3");h.textContent=r.product_name;const p=document.createElement("p");p.className="sub";p.textContent=r.sku+" · "+safe(r.colour)+" · "+safe(r.size);const grid=document.createElement("div");grid.className="meta";
+ [["BRANCH",r.branch],["REPORTED STOCK",stock(r)],["STOCK FRESHNESS",freshness(r)],["MAPPED DESTINATION",location(r)]].forEach(([k,v])=>{const d=document.createElement("div");const s=document.createElement("small");s.textContent=k;const b=document.createElement("b");b.textContent=safe(v);d.append(s,b);grid.append(d)});
+ const note=document.createElement("p");note.className="status";note.textContent="Stock quantity and rack path are imported sample signals. A mapped destination is not proof that a unit is physically present."; $("selected").append(h,p,grid,note);
+ ["attempt","found","notfound","moved","stock"].forEach(id=>$(id).disabled=false);$("feedback").textContent="Ready to begin a local sample retrieval.";renderResults();
+}
+function log(type,extra){if(!selected)return;const detail=Object.assign({sku:selected.sku,product_id:selected.product_id,branch:selected.branch,product_name:selected.product_name,started_at:startedAt},extra||{});window.VendoraData.trackEvent(type,detail);renderHistory()}
+function outcome(type,label){if(!selected)return;if(!startedAt)startedAt=new Date().toISOString();const elapsed=Date.now()-Date.parse(startedAt);log(type,{elapsed_ms:elapsed});$("feedback").textContent=label+" recorded in this browser's local event log. No stock or rack record was changed."}
+function renderHistory(){const events=window.VendoraData.getEvents().filter(e=>/^associate_/.test(e.type)).slice(-8).reverse();$("history").replaceChildren();if(!events.length){const p=document.createElement("div");p.className="empty";p.textContent="No associate outcomes recorded in this browser yet."; $("history").append(p);return}events.forEach(e=>{const d=document.createElement("div");d.className="event";const b=document.createElement("b");b.textContent=e.type.replace("associate_","").replaceAll("_"," ").toUpperCase();d.append(b,document.createTextNode(" · "+safe(e.detail.product_name)+" · "+safe(e.detail.sku)+" · "+new Date(e.at).toLocaleString()));$("history").append(d)})}
+$("search").addEventListener("input",renderResults);
+$("attempt").addEventListener("click",()=>{startedAt=new Date().toISOString();log("associate_retrieval_attempt");$("feedback").textContent="Retrieval attempt started. Check the mapped destination and report the floor outcome."});
+$("found").addEventListener("click",()=>outcome("associate_retrieval_found","Found at location"));
+$("notfound").addEventListener("click",()=>outcome("associate_retrieval_not_found","Not found"));
+$("moved").addEventListener("click",()=>outcome("associate_location_mismatch","Location mismatch / moved"));
+$("stock").addEventListener("click",()=>outcome("associate_stock_mismatch","Stock mismatch"));
+try{rows=window.VendoraData.getRecords();renderResults();renderHistory()}catch(e){$("results").textContent="The local sample catalogue could not be loaded. Open the retailer demo once to initialise it."}
+})();
+</script>
+</body></html>
