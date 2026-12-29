@@ -152,7 +152,7 @@ function mountStyleJournal(){
   setInterval(()=>{if(Date.now()>pausedUntil&&!document.hidden)show(active+1);},8500);
  }
 }
-mountStyleJournal();
+// Seasonal Style Journal is hidden on the public kiosk by design.
 function resetKiosk(){
  stopTimers();
  try{if(window.VendoraData){window.VendoraData.reset();window.VendoraData.saveShortlist([]);}}catch(e){}
