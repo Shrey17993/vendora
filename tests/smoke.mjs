@@ -16,6 +16,7 @@ for(const p of [
   "site/assets/vendora-editorial-boutique.webp",
   "site/retailer-cloud/index.html",
   "site/retailer-console/index.html",
+  "site/retailer-cloud/index.html",
   "site/assets/retailer-cloud.js",
   "site/assets/shopper-studio.js",
   "site/assets/vendora-data.js",
@@ -33,6 +34,8 @@ const shopper=read("site/assets/shopper-studio.js");
 const api=read("supabase/functions/vendora-api/index.ts");
 const workflowTest=read("supabase/tests/vendora_cloud_workflow.sql");
 const kiosk=read("site/kiosk/index.html");
+const consolePage=read("site/retailer-console/index.html");
+const cloudPage=read("site/retailer-cloud/index.html");
 const kioskScript=read("site/assets/kiosk-mode.js");
 const demoData=read("site/assets/vendora-data.js");
 const homepage=read("site/index.html");
@@ -72,6 +75,12 @@ assert.ok(homepage.includes("vendora-editorial-boutique.webp"));
 assert.ok(showcase.includes("vendora-editorial-boutique.webp"));
 assert.ok(kiosk.includes("signature-motion.css"));
 assert.ok(kiosk.includes("signature-motion.js"));
+assert.ok(consolePage.includes("signature-motion.css"));
+assert.ok(consolePage.includes("signature-motion.js"));
+assert.ok(cloudPage.includes("signature-motion.css"));
+assert.ok(cloudPage.includes("signature-motion.js"));
+assert.match(motion,/retailer-console/);
+assert.match(motion,/retailer-cloud/);
 assert.match(motion,/data-transform-state/);
 assert.match(motionCss,/journey-transform/);
 
