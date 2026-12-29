@@ -4,6 +4,7 @@
  --vd-ivory:#f4f0e6;--vd-paper:#ebe6da;--vd-paper-bright:#faf8f2;
  --vd-ink:#18251d;--vd-muted:#687367;--vd-gold:#d7b47d;--vd-citrus:#d9ee8d;
  --vd-line:rgba(24,37,29,.16);--vd-serif:"Playfair Display",Georgia,serif;--vd-sans:"DM Sans",Arial,sans-serif;
+ --accent:#d7b47d;--lime:#d9ee8d;--ink:#18251d;--paper:#ebe6da;--white:#faf8f2;--line:rgba(24,37,29,.16);--serif:"Playfair Display",Georgia,serif;
 }
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 body.brand-page{font-family:var(--vd-sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
@@ -32,6 +33,28 @@ body.brand-page{font-family:var(--vd-sans);text-rendering:optimizeLegibility;-we
 .brand-page .menu-panel{background:#102018;color:var(--vd-ivory);border:1px solid rgba(215,180,125,.3);box-shadow:0 20px 45px rgba(0,0,0,.28)}
 .brand-page .menu-panel a{color:#e9ecdf}
 .brand-page .menu-panel a:hover{color:var(--vd-citrus)}
+.brand-investors .menu-panel,.brand-privacy .menu-panel{
+ display:none;position:fixed;top:100px;left:24px;right:24px;z-index:100;
+ padding:12px 16px;border:1px solid rgba(215,180,125,.3);
+ background:#102018;box-shadow:0 20px 45px rgba(0,0,0,.28);
+}
+.brand-investors .menu-panel.open,.brand-privacy .menu-panel.open{display:grid;gap:6px}
+.brand-investors .menu-panel a,.brand-privacy .menu-panel a{min-height:43px;padding:0 10px;font-size:12px}
+.brand-investors .investor-expansion-grid article>span{color:#92764d}
+.brand-associate{--as-lime:#d9ee8d}
+.brand-associate .brand,.brand-cloud .brand{position:relative;display:inline-flex;align-items:center;padding-left:42px}
+.brand-associate .brand:before,.brand-cloud .brand:before{
+ content:"";position:absolute;left:7px;top:50%;width:25px;height:25px;
+ border:1px solid var(--vd-gold);transform:translateY(-50%) rotate(45deg)
+}
+.brand-associate .brand:after,.brand-cloud .brand:after{
+ content:"V";position:absolute;left:14px;top:50%;transform:translateY(-50%);
+ color:var(--vd-gold);font:italic 16px var(--vd-serif)
+}
+.brand-console .pill{border-color:rgba(215,180,125,.4);color:#e4c99d}
+.brand-legacy .site-header .brand{color:var(--vd-ivory)}
+.brand-legacy .site-header .brand-mark,.brand-legacy .site-header .mark{background:transparent;border:1px solid var(--vd-gold);color:var(--vd-gold)}
+
 .brand-page .topline{background:#0d1b13;color:#d7dfd2;border-bottom:1px solid rgba(215,180,125,.16)}
 .brand-page .topline-right{color:#9eac9b}
 .brand-page .button-dark,.brand-page .button-accent{background:var(--vd-gold);color:#17251b}
