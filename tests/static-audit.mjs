@@ -14,7 +14,9 @@ const walk=(dir)=>{
   return files;
 };
 const htmlFiles=walk(site).filter(p=>p.toLowerCase().endsWith(".html"));
-assert.ok(htmlFiles.length>=6,"Expected public routes to be present.");\n\nconst routeRobots = new Map([["site/kiosk/index.html","noindex,follow"],["site/retailer-console/index.html","noindex,follow"],["site/associate/index.html","noindex,follow"],["site/retailer-cloud/index.html","noindex,nofollow"],["site/editorial/index.html","noindex,follow"],["site/classic/index.html","noindex,follow"],["site/early-access/classic/index.html","noindex,follow"],["site/retailer-console/classic/index.html","noindex,follow"]]);
+assert.ok(htmlFiles.length>=6,"Expected public routes to be present.");
+
+const routeRobots = new Map([["site/kiosk/index.html","noindex,follow"],["site/retailer-console/index.html","noindex,follow"],["site/associate/index.html","noindex,follow"],["site/retailer-cloud/index.html","noindex,nofollow"],["site/editorial/index.html","noindex,follow"],["site/classic/index.html","noindex,follow"],["site/early-access/classic/index.html","noindex,follow"],["site/retailer-console/classic/index.html","noindex,follow"]]);
 
 for(const file of htmlFiles){
   const html=fs.readFileSync(file,"utf8");
