@@ -29,46 +29,129 @@ function applyPreset(key){
 }
 document.querySelectorAll("[data-kiosk-preset]").forEach(button=>button.addEventListener("click",()=>applyPreset(button.dataset.kioskPreset)));
 function mountStyleJournal(){
- const hero=byId("kiosk-attract");if(!hero||!window.VendoraData||!window.VendoraData.getStyleJournal)return;
- const config=window.VendoraData.getStyleJournal(),slides=(config.slides||[]).slice(0,3);if(slides.length!==3)return;
- const section=document.createElement("section");section.className="kiosk-style-journal";section.id="kiosk-style-journal";
- const head=document.createElement("div");head.className="kiosk-journal-head";
- const heading=document.createElement("div"),kicker=document.createElement("div"),title=document.createElement("h2"),intro=document.createElement("p");
- kicker.className="kiosk-journal-kicker";kicker.textContent=config.season||"THE VENDORA STYLE JOURNAL";
- title.textContent="A new edit. A new point of view.";intro.textContent=config.intro||"Discover the pieces and moods shaping this season.";
- heading.append(kicker,title);head.append(heading,intro);section.append(head);
- const stage=document.createElement("div");stage.className="kiosk-journal-stage";stage.setAttribute("aria-live","off");
- const fallback="/assets/vendora-editorial-boutique.webp";
+ const hero=byId("kiosk-attract");
+ if(!hero||!window.VendoraData||!window.VendoraData.getStyleJournal)return;
+ const config=window.VendoraData.getStyleJournal();
+ const slides=(config.slides||[]).slice(0,3);
+ if(slides.length!==3)return;
+ const section=document.createElement("section");
+ section.className="kiosk-style-journal";
+ section.id="kiosk-style-journal";
+ section.setAttribute("aria-label","Seasonal style journal");
+ const head=document.createElement("div");
+ head.className="kiosk-journal-head";
+ const heading=document.createElement("div");
+ const kicker=document.createElement("div");
+ const title=document.createElement("h2");
+ const intro=document.createElement("p");
+ kicker.className="kiosk-journal-kicker";
+ kicker.textContent=config.season||"THE VENDORA STYLE JOURNAL";
+ title.textContent="A new edit. A new point of view.";
+ intro.textContent=config.intro||"Discover the pieces and moods shaping this season.";
+ heading.append(kicker,title);
+ head.append(heading,intro);
+ section.append(head);
+ const stage=document.createElement("div");
+ stage.className="kiosk-journal-stage";
+ stage.setAttribute("aria-live","off");
+ const fallbackUrl=new URL("/assets/vendora-editorial-boutique.webp",location.origin).href;
  slides.forEach((item,index)=>{
-  const slide=document.createElement("article");slide.className="kiosk-journal-slide"+(index===0?" is-active":"");slide.setAttribute("aria-hidden",index===0?"false":"true");
-  const photo=document.createElement("div");photo.className="kiosk-journal-photo";
-  let image=fallback;let productPhoto=item.image_url||"";if(!productPhoto&&window.VendoraData&&item.query){const terms=item.query.toLowerCase().split(/\s+/).filter(Boolean);const candidate=window.VendoraData.getRecords().find(r=>r.image_url&&terms.some(t=>(String(r.category||"")+" "+String(r.product_name||"")+" "+String(r.style_tags||"")+" "+String(r.occasion_tags||"")).toLowerCase().includes(t)));if(candidate)productPhoto=candidate.image_url;}try{const u=new URL(productPhoto,location.href);if(u.protocol==="https:")image=u.href;}catch(e){}
-  photo.style.backgroundImage='url("'+image.replace(/["\\\\]/g,"")+'")';
-  const imageNote=document.createElement("small");imageNote.textContent=productPhoto?"RETAILER PRODUCT / CAMPAIGN PHOTOGRAPHY":"VENDORA SAMPLE EDITORIAL IMAGE";photo.append(imageNote);
-  const copy=document.createElement("div");copy.className="kiosk-journal-copy";
-  const overline=document.createElement("span");overline.textContent=item.eyebrow||"THE STYLE EDIT";
-  const h=document.createElement("h3");h.textContent=item.title||"Find your next favourite.";
-  const p=document.createElement("p");p.textContent=item.copy||"Explore a new way to wear it.";
-  const cta=document.createElement("button");cta.type="button";cta.className="kiosk-journal-cta";cta.textContent="EXPLORE THIS EDIT  ↗";
-  cta.addEventListener("click",()=>{applyPreset(["sangeet","work","travel"][index]);byId("shopper-studio")?.scrollIntoView({behavior:"smooth",block:"start"});});
-  copy.append(overline,h,p,cta);slide.append(photo,copy);stage.append(slide);
+  const slide=document.createElement("article");
+  slide.className="kiosk-journal-slide"+(index===0?" is-active":"");
+  slide.setAttribute("aria-hidden",index===0?"false":"true");
+  const photo=document.createElement("div");
+  photo.className="kiosk-journal-photo";
+  let productPhoto=String(item.image_url||"").trim();
+  if(!productPhoto&&item.query&&window.VendoraData){
+   const terms=item.query.toLowerCase().split(/\\s+/).filter(Boolean);
+   const candidate=window.VendoraData.getRecords().find(r=>r.image_url&&terms.some(t=>(String(r.category||"")+" "+String(r.product_name||"")+" "+String(r.style_tags||"")+" "+String(r.occasion_tags||"")).toLowerCase().includes(t)));
+   if(candidate)productPhoto=String(candidate.image_url||"").trim();
+  }
+  let imageUrl="";
+  try{const u=new URL(productPhoto,location.href);if(u.protocol==="https:")imageUrl=u.href;}catch(e){}
+  let usingFallback=!imageUrl;
+  const image=document.createElement("img");
+  image.alt=(item.title||"VENDORA style story")+" editorial photography";
+  image.loading=index===0?"eager":"lazy";
+  image.decoding="async";
+  const imageNote=document.createElement("small");
+  imageNote.textContent=usingFallback?"VENDORA SAMPLE EDITORIAL IMAGE":"RETAILER PRODUCT / CAMPAIGN PHOTOGRAPHY";
+  image.addEventListener("error",()=>{
+   if(!usingFallback){usingFallback=true;imageNote.textContent="VENDORA SAMPLE EDITORIAL IMAGE";image.src=fallbackUrl;return;}
+   photo.classList.add("image-unavailable");
+   image.remove();
+  });
+  image.src=usingFallback?fallbackUrl:imageUrl;
+  photo.append(image,imageNote);
+  const copy=document.createElement("div");
+  copy.className="kiosk-journal-copy";
+  const overline=document.createElement("span");
+  overline.textContent=item.eyebrow||"THE STYLE EDIT";
+  const h=document.createElement("h3");
+  h.textContent=item.title||"Find your next favourite.";
+  const p=document.createElement("p");
+  p.textContent=item.copy||"Explore a new way to wear it.";
+  const cta=document.createElement("button");
+  cta.type="button";
+  cta.className="kiosk-journal-cta";
+  cta.textContent="EXPLORE THIS EDIT  ↗";
+  cta.addEventListener("click",()=>{
+   applyPreset(["sangeet","work","travel"][index]);
+   byId("shopper-studio")?.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  copy.append(overline,h,p,cta);
+  slide.append(photo,copy);
+  stage.append(slide);
  });
  section.append(stage);
- const controls=document.createElement("div");controls.className="kiosk-journal-controls";
- const dots=document.createElement("div");dots.className="kiosk-journal-dots";
- const arrows=document.createElement("div");arrows.className="kiosk-journal-arrows";
+ const controls=document.createElement("div");
+ controls.className="kiosk-journal-controls";
+ const dots=document.createElement("div");
+ dots.className="kiosk-journal-dots";
+ const arrows=document.createElement("div");
+ arrows.className="kiosk-journal-arrows";
  let active=0,pausedUntil=0;
  const panels=Array.from(stage.children),dotButtons=[];
- function show(index){active=(index+panels.length)%panels.length;panels.forEach((panel,i)=>{panel.classList.toggle("is-active",i===active);panel.setAttribute("aria-hidden",i===active?"false":"true")});dotButtons.forEach((button,i)=>button.setAttribute("aria-current",i===active?"true":"false"));if(window.VendoraData)window.VendoraData.trackEvent("style_journal_view",{slide:active,season:config.season});}
- slides.forEach((item,index)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Show style story "+(index+1));b.setAttribute("aria-current",index===0?"true":"false");b.addEventListener("click",()=>{show(index);pausedUntil=Date.now()+18000;});dots.append(b);dotButtons.push(b);});
- [["←","Previous story",-1],["→","Next story",1]].forEach(([label,aria,delta])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",aria);b.addEventListener("click",()=>{show(active+delta);pausedUntil=Date.now()+18000;});arrows.append(b);});
- controls.append(dots,arrows);section.append(controls);
- const note=document.createElement("p");note.className="kiosk-journal-disclosure";note.textContent="Retailer campaign photography and copy are managed in the retailer workspace. Product availability and store locations are confirmed separately in the discovery experience.";section.append(note);
+ function pause(){pausedUntil=Date.now()+18000;}
+ function show(index){
+  active=(index+panels.length)%panels.length;
+  panels.forEach((panel,i)=>{
+   panel.classList.toggle("is-active",i===active);
+   panel.setAttribute("aria-hidden",i===active?"false":"true");
+  });
+  dotButtons.forEach((button,i)=>button.setAttribute("aria-current",i===active?"true":"false"));
+  if(window.VendoraData)window.VendoraData.trackEvent("style_journal_view",{slide:active,season:config.season});
+ }
+ slides.forEach((item,index)=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.setAttribute("aria-label","Show style story "+(index+1));
+  b.setAttribute("aria-current",index===0?"true":"false");
+  b.addEventListener("click",()=>{show(index);pause();});
+  dots.append(b);
+  dotButtons.push(b);
+ });
+ [["←","Previous story",-1],["→","Next story",1]].forEach(([label,aria,delta])=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=label;
+  b.setAttribute("aria-label",aria);
+  b.addEventListener("click",()=>{show(active+delta);pause();});
+  arrows.append(b);
+ });
+ controls.append(dots,arrows);
+ section.append(controls);
+ const note=document.createElement("p");
+ note.className="kiosk-journal-disclosure";
+ note.textContent="Retailer campaign photography and copy are managed in the retailer workspace. Product availability and store locations are confirmed separately in the discovery experience.";
+ section.append(note);
  hero.insertAdjacentElement("afterend",section);
- section.addEventListener("pointerdown",()=>{pausedUntil=Date.now()+18000;});
- if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setInterval(()=>{if(Date.now()>pausedUntil&&!document.hidden)show(active+1);},8500);}
+ section.addEventListener("pointerdown",pause);
+ section.addEventListener("focusin",pause);
+ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  setInterval(()=>{if(Date.now()>pausedUntil&&!document.hidden)show(active+1);},8500);
+ }
 }
-
 mountStyleJournal();
 function resetKiosk(){
  stopTimers();
