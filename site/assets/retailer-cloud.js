@@ -3,7 +3,8 @@ const $=id=>document.getElementById(id);
 const SUPABASE_URL=document.querySelector('meta[name="vendora-supabase-url"]').content;
 const PUBLIC_KEY=document.querySelector('meta[name="vendora-publishable-key"]').content;
 const API_URL=document.querySelector('meta[name="vendora-api-url"]').content;
-let mode="signin",session=null,workspaces=[],activeTenant=null,snapshot=null,recoveryMode=false,catalogPage=1,rackPage=1;\nconst TABLE_PAGE_SIZE=25;
+let mode="signin",session=null,workspaces=[],activeTenant=null,snapshot=null,recoveryMode=false,catalogPage=1,rackPage=1;
+const TABLE_PAGE_SIZE=25;
 function status(id,msg){$(id).textContent=msg||""}
 function authHeaders(token){return {"apikey":PUBLIC_KEY,"Content-Type":"application/json",...(token?{"Authorization":"Bearer "+token}:{})}}
 async function authRequest(path,body,token){const r=await fetch(SUPABASE_URL+"/auth/v1/"+path,{method:"POST",headers:authHeaders(token),body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.message||j.error_description||j.error||"Authentication failed.");return j}
