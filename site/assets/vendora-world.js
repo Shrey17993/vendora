@@ -113,6 +113,55 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     return {points,speeds};
   };
 
+
+  // A compact store floor makes the product-to-rack route feel like a real branch.
+  const makeStoreFloor = (scene) => {
+    const group=new THREE.Group();
+    const floorMaterial=new THREE.MeshStandardMaterial({color:0x0b1325,metalness:.46,roughness:.52});
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(6.5,3.85),floorMaterial);
+    floor.rotation.x=-Math.PI/2;floor.position.set(0,-1.285,-.38);floor.receiveShadow=true;group.add(floor);
+    const edgeMaterial=new THREE.MeshBasicMaterial({color:0x526eaa,transparent:true,opacity:.52});
+    const edges=[
+      [6.48,.014,0,-2.3],[6.48,.014,0,1.54],
+      [.014,3.84,-3.24,-.38],[.014,3.84,3.24,-.38]
+    ];
+    edges.forEach(([w,d,x,z])=>{const line=new THREE.Mesh(new THREE.BoxGeometry(w,.008,d),edgeMaterial);line.position.set(x,-1.272,z);group.add(line);});
+    const laneMaterial=new THREE.MeshBasicMaterial({color:0x34527f,transparent:true,opacity:.34});
+    [-2.35,-1.42,-.48,.48,1.42,2.35].forEach(x=>{const lane=new THREE.Mesh(new THREE.BoxGeometry(.012,.006,3.35),laneMaterial);lane.position.set(x,-1.271,-.38);group.add(lane);});
+    [-1.67,-.72,.23,1.18].forEach(z=>{const cross=new THREE.Mesh(new THREE.BoxGeometry(6.18,.006,.012),laneMaterial);cross.position.set(0,-1.271,z);group.add(cross);});
+    const islandMaterial=new THREE.MeshStandardMaterial({color:0x1a2945,metalness:.58,roughness:.34,emissive:0x081a38,emissiveIntensity:.36});
+    const islandTopMaterial=new THREE.MeshStandardMaterial({color:0x40557c,metalness:.72,roughness:.27,emissive:0x102d61,emissiveIntensity:.24});
+    const ledMaterialA=new THREE.MeshBasicMaterial({color:0x14c8eb,transparent:true,opacity:.62});
+    const ledMaterialB=new THREE.MeshBasicMaterial({color:0xc8aff0,transparent:true,opacity:.62});
+    const islands=[[-2.35,-1.52],[-.75,-1.52],[.85,-1.52],[-2.35,.76],[-.75,.76],[.85,.76]];
+    islands.forEach(([x,z],index)=>{
+      const base=new THREE.Mesh(new THREE.BoxGeometry(.72,.2,.56),islandMaterial);base.position.set(x,-1.17,z);group.add(base);
+      const cap=new THREE.Mesh(new THREE.BoxGeometry(.75,.025,.59),islandTopMaterial);cap.position.set(x,-1.055,z);group.add(cap);
+      const led=new THREE.Mesh(new THREE.BoxGeometry(.68,.012,.014),index%2?ledMaterialB:ledMaterialA);led.position.set(x,-1.038,z+.28);group.add(led);
+    });
+    const marker=(x,z,color)=>{
+      const node=new THREE.Group();
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(.15,.012,8,48),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.92}));
+      ring.rotation.x=-Math.PI/2;ring.position.y=-1.25;
+      const core=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.035,20),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.05,metalness:.25,roughness:.25}));
+      core.position.y=-1.24;
+      const beacon=new THREE.Mesh(new THREE.CylinderGeometry(.012,.035,.36,12),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.34}));
+      beacon.position.y=-1.06;node.add(ring,core,beacon);node.position.set(x,0,z);group.add(node);
+      return {node,ring,beacon};
+    };
+    const entrance=marker(-2.82,1.16,0xffafa5);
+    const destination=marker(2.63,-1.05,0x14c8eb);
+    const points=[[-2.82,-1.245,1.16],[-2.15,-1.242,1.16],[-1.62,-1.242,.72],[-.72,-1.242,.72],[.22,-1.242,.72],[1.08,-1.242,.15],[1.82,-1.242,-.5],[2.63,-1.242,-1.05]].map(p=>new THREE.Vector3(...p));
+    const curve=new THREE.CatmullRomCurve3(points);
+    const routeMaterial=new THREE.MeshBasicMaterial({color:0x14c8eb,transparent:true,opacity:.88,depthWrite:false});
+    const route=new THREE.Mesh(new THREE.TubeGeometry(curve,180,.018,8,false),routeMaterial);route.renderOrder=3;group.add(route);
+    const pulse=new THREE.Mesh(new THREE.SphereGeometry(.052,16,12),new THREE.MeshBasicMaterial({color:0xf4f7ff,transparent:true,opacity:.95}));
+    pulse.position.copy(curve.getPointAt(.001));group.add(pulse);
+    scene.add(group);
+    const routeTotal=route.geometry.index?route.geometry.index.count:route.geometry.attributes.position.count;
+    return {group,route,curve,routeTotal,entrance,destination,pulse};
+  };
+
   const createWorld = (host,kind) => {
     if(!host || host.querySelector('.vendora-webgl-canvas')) return null;
     const canvas=document.createElement('canvas');
@@ -137,8 +186,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     const scene=new THREE.Scene();
     scene.fog=new THREE.FogExp2(0x080d1b,.038);
     const camera=new THREE.PerspectiveCamera(kind==='hero'?34:37,1,.1,70);
-    camera.position.set(kind==='hero'?.12:.12,kind==='hero'?.75:.65,kind==='hero'?7.0:8.4);
-    camera.lookAt(0,.12,0);
+    camera.position.set(kind==='hero'?.12:.12,kind==='hero'?.75:1.82,kind==='hero'?7.0:9.0);
+    camera.lookAt(0,kind==='hero'?.12:-.22,0);
 
     scene.add(new THREE.HemisphereLight(0xe2eaff,0x172342,1.5));
     scene.add(new THREE.AmbientLight(0xffffff,.52));
@@ -150,7 +199,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     const floorGrid=new THREE.GridHelper(16,40,0x537cff,0x243353);
     floorGrid.position.y=-1.33;
     floorGrid.material.transparent=true;floorGrid.material.opacity=.17;
+    if(kind!=='hero')floorGrid.visible=false;
     scene.add(floorGrid);
+    const storeFloor=kind==='hero'?null:makeStoreFloor(scene);
 
     // A restrained GLSL field gives the scene a living light source without becoming visual noise.
     const worldShader=new THREE.ShaderMaterial({
@@ -299,6 +350,14 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       runner.position.copy(route.getPointAt(Math.max(.001,q)));
       const routeReveal=.035+.965*smooth(0,.94,q);
       routeMesh.geometry.setDrawRange(0,Math.max(0,Math.floor(routeTotal*routeReveal)));
+      if(storeFloor){
+        const floorReveal=smooth(.02,.96,q);
+        storeFloor.route.geometry.setDrawRange(0,Math.max(0,Math.floor(storeFloor.routeTotal*floorReveal)));
+        storeFloor.pulse.position.copy(storeFloor.curve.getPointAt(Math.max(.001,floorReveal)));
+        storeFloor.destination.node.scale.setScalar(.62+smooth(.66,.98,q)*.38);
+        storeFloor.destination.beacon.material.opacity=.12+smooth(.58,.95,q)*.34;
+        storeFloor.destination.ring.material.opacity=.35+smooth(.62,.96,q)*.6;
+      }
       rackData.rackGlow.material.opacity=.04+smooth(.48,.86,q)*.42;
       worldShader.uniforms.uPointer.value.set(pointerX,pointerY);
       orbitField.position.x=apparel.position.x;
@@ -363,8 +422,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
         scan.rotation.z-=.0018*motion;
         orbitField.rotation.z+=.0012*motion;
         locatorRing.rotation.z+=.008*motion;
-        camera.position.x=.12+pointerX*.09;
-        camera.position.y=.65-pointerY*.06;
+        camera.position.x=.12+pointerX*.12;
+        camera.position.y=1.82-pointerY*.09;
       }
       particleData.points.rotation.y=Math.sin(t*.3)*.04*motion;
       const a=particleData.points.geometry.attributes.position;
@@ -376,7 +435,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
         }
         a.needsUpdate=true;
       }
-      camera.lookAt(kind==='hero'?0:.05,.12,0);
+      camera.lookAt(kind==='hero'?0:.05,kind==='hero'?.12:-.22,0);
       worldShader.uniforms.uTime.value=motion?t:0;
       renderer.render(scene,camera);
       if(!staticFrame && !reduced && !motionPaused && visible && !document.hidden) raf=requestAnimationFrame(n=>draw(n));
@@ -404,7 +463,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     resize();
     setProgress(progressState.value);
     if(reduced) draw(performance.now(),true);
-    return {setProgress,resize,dispose:()=>{disposed=true;stop();observer.disconnect();if(resizeObserver)resizeObserver.disconnect();else window.removeEventListener('resize',resize);window.removeEventListener('pointerup',pointerUp);host.removeEventListener('pointermove',pointer);host.removeEventListener('pointerdown',pointerDown);host.removeEventListener('pointercancel',pointerUp);host.removeEventListener('lostpointercapture',pointerUp);host.removeEventListener('pointerleave',pointerLeave);renderer.dispose();worldField.geometry.dispose();worldShader.dispose();canvas.remove();}};
+    return {setProgress,resize,dispose:()=>{disposed=true;stop();observer.disconnect();if(resizeObserver)resizeObserver.disconnect();else window.removeEventListener('resize',resize);window.removeEventListener('pointerup',pointerUp);host.removeEventListener('pointermove',pointer);host.removeEventListener('pointerdown',pointerDown);host.removeEventListener('pointercancel',pointerUp);host.removeEventListener('lostpointercapture',pointerUp);host.removeEventListener('pointerleave',pointerLeave);renderer.dispose();worldField.geometry.dispose();worldShader.dispose();if(storeFloor){storeFloor.group.traverse(object=>{if(object.geometry)object.geometry.dispose();if(object.material){if(Array.isArray(object.material))object.material.forEach(material=>material.dispose());else object.material.dispose();}});}canvas.remove();}};
   };
 
   const storyHost=document.querySelector('.signal-visual-shell');
