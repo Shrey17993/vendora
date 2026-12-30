@@ -2,51 +2,64 @@
 
 ## Brand direction
 
-VENDORA's interface language is editorial fashion retail rather than generic enterprise software. It combines a dark forest foundation, warm brass accents, cream/paper surfaces, fashion-led serif headlines and clear sans-serif interface typography.
+VENDORA is a premium fashion-retail discovery and retrieval layer. Its website should feel like a considered fashion editorial paired with a precise operating system—not a generic technology launch page.
 
-## Core visual tokens
+The visual language is deliberately restrained: warm paper, near-black ink, stone, soft graphite and one muted oxblood accent. Product photography, typography and the actual in-store journey carry the visual interest. Colour is reserved for active states, important actions and meaningful status.
 
-- Forest: `#0B1412` — primary dark surfaces and the campaign backdrop.
-- Deep forest: `#14231B` — secondary panels and product surfaces.
-- Brass: `#E8BD7B` — navigation accents, highlights and active states.
-- Cream: `#F4EEE3` — primary text on dark surfaces.
-- Warm paper: `#EEE9DF` — shopper-facing and editorial light sections.
-- Display: Playfair Display for editorial/product headlines.
-- Interface: DM Sans for navigation, labels, controls and body copy.
+## Core colour tokens
 
-The site retains page-specific CSS for the detailed shopper and retailer workflows. `assets/signature-motion.css` is the shared refinement layer; it should extend those styles rather than replace their layout or state logic.
+- Warm paper: `#F3F0E9` — primary public canvas.
+- Surface: `#FBFAF7` — product, form and workspace panels.
+- Stone: `#EBE7DF` — alternate surfaces and grouped controls.
+- Ink: `#1C1A17` — primary type and dark surfaces.
+- Copy: `#555047` — body copy.
+- Muted: `#817A70` — supporting labels.
+- Hairline: `#D9D3C8` — dividers and borders.
+- Oxblood: `#683B37` — the single brand accent for key actions and selected states.
+- Soft brass: `#9A8061` — restrained material detail in 3D scenes only.
 
-## Image direction
+## Typography
 
-`assets/vendora-editorial-boutique.webp` is original VENDORA campaign imagery created for this site. It establishes the visual mood: warm boutique lighting, deep green shadows, tactile materials, brass rails and contemporary Indian fashion.
+- Display: Playfair Display, used selectively for editorial headlines and major product statements.
+- Interface: DM Sans, used for navigation, labels, body copy, forms and operational data.
+- Headings use tight but readable line-height; body text stays at 14–16px or larger for key information.
+- Uppercase micro-labels are supporting metadata and never carry essential instructions.
 
-It is brand campaign imagery, not a participating retailer's store, a customer photograph or evidence of a live installation. Product and store-specific photography should replace it only when a retailer has supplied approved assets.
+## Layout principles
 
-## Motion principles
+- A 12-column editorial grid with explicit max-widths and shrinkable grid children.
+- Wide negative space around section headings; short, clearly ordered content groups.
+- Prefer open grids, dividers and image-led panels over a dense field of floating cards.
+- Use square or lightly rounded corners (2–4px), minimal shadows and consistent control heights.
+- Desktop navigation, two-column product stories and operational sidebars collapse deliberately at 900px, 680px and 430px.
+- Tables scroll inside their own containers; no page-level horizontal overflow.
 
-- Use restrained reveal transitions, staggered card entrances and hover feedback to guide attention.
-- Keep motion short and purposeful; avoid perpetual animation on every element.
-- Respect `prefers-reduced-motion`.
-- Use the scroll-progress line as orientation, not decoration.
-- Use pointer response only on devices with hover and a fine pointer.
-- Motion must not delay form submission, discovery, inventory edits, authentication or other product actions.
+## Motion and interaction
 
-## Product-story component
+Motion is the supporting layer, never the identity:
+- Kinetic typography is limited to the primary hero statement.
+- Scroll choreography explains the shopper-to-rack journey.
+- The 3D garment, store route and rack scene use neutral fabric, warm metal and one muted accent.
+- Hover states are short, weighted and meaningful; do not apply tilt to every content card.
+- Respect `prefers-reduced-motion`; motion must never delay product actions, form submission or workspace operations.
 
-The homepage's before/after journey is an interactive comparison:
-- The conventional journey is explicitly illustrative.
-- The VENDORA journey uses the sample catalogue's pastel embroidered kurta, size M and sample rack location.
-- Sample quantity and freshness are labelled fictional.
-- No time-saving, conversion, sales or inventory-accuracy lift is claimed.
+## Product truth and visual disclosure
 
-Keep this distinction if the sample scenario changes. Replace the values only when the linked sample record changes.
+- The shopper journey is a sample experience built from the browser's sample catalogue.
+- The location graph is a logical index built from branch, floor, zone, aisle, bay and rack fields. It is not a measured floor plan.
+- Inventory confidence is distinct from physical-location confidence.
+- A retailer feed does not prove physical rack placement; a verified rack map does not prove current stock.
+- Do not imply live retailer inventory, verified accuracy, or achieved commercial outcomes unless the connected source supplies evidence.
 
-## Surface consistency
+## Reference translation
 
-- Public website: explain the vision through editorial imagery, the shopper journey and proof of the product concept.
-- Showcase: guide a five-minute investor or retailer walkthrough.
-- Kiosk: prioritise large touch targets, clear state transitions and fast reset.
-- Retailer console: prioritise operational clarity and inspectable catalogue, stock and rack records.
-- Cloud workspace: prioritise trust, clear account state and tenant-scoped operations.
+The 48 design references are treated as disciplines, not templates to copy:
+- Apple, ETQ, Stripe, McMaster-Carr, Tesla, SWISS, Frans Hals Museum and Shopify Design inform hierarchy, product clarity, precision and confident negative space.
+- Lusion, Active Theory, Iventions, BDSN Club, Minh Pham, Solar Journey, OHZI and abeto inform how one spatial scene can explain a product system.
+- By-Kin, Eszter Bial and Dropbox inform restraint, purposeful motion and immediate interaction feedback.
+- Mat Voyce, Epic, Times Event, WorksBuddy and Jean Rottner inform limited, editorial kinetic typography.
+- Uncommon Studio, Unseen Studio, AntarA, OFF+BRAND, Noomo and Wanted For Nothing inform chapter pacing, navigation and controlled exploratory gestures.
+- Rive, Process Academy, heydaysss, Flyward and SWISS inform stateful controls, structured exploration and wayfinding.
+- Ghost, Raycast, Gumroad, Simply Chocolate, Species in Pieces, Scout Motors and Diageo inform distinctive brand storytelling without sacrificing clarity.
 
-All surfaces share the palette, typography, brand mark behaviour, focus treatment and restrained motion. Their workflows remain separate and page-specific.
+Do not copy another studio's source, artwork, logo or exact composition. VENDORA's product journey and brand identity remain original.

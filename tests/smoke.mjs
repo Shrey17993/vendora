@@ -24,6 +24,7 @@ for(const p of [
   "site/assets/workspace-switcher.css",
   "site/assets/workspace-switcher.js",
   "site/assets/brand-system.css",
+  "site/assets/prism-palette.css",
   "site/assets/shopper-studio.js",
   "site/assets/vendora-data.js",
   "supabase/functions/vendora-api/index.ts",
@@ -158,4 +159,19 @@ assert.match(investorPage,/href="\/showcase\/">Explore the platform tour/);
 assert.match(read("site/assets/optimizations.css"),/Final India TAM and problem-map section/);
 assert.ok(exists("docs/VENDORA-INDIA-TAM-AND-PRODUCT-THESIS.md"));
 assert.ok(exists("docs/VENDORA-FREEZE-AND-REOPEN.md"));
+const premiumPages=[
+  "site/index.html","site/showcase/index.html","site/investors/index.html","site/early-access/index.html",
+  "site/privacy/index.html","site/associate/index.html","site/kiosk/index.html","site/retailer-cloud/index.html",
+  "site/retailer-console/index.html"
+];
+for(const p of premiumPages){
+  const html=read(p);
+  assert.match(html,/prism-palette\.css\?v=20261230-quiet-01/, `Quiet Luxury stylesheet version missing from ${p}`);
+  assert.match(html,/immersion-2026\.css/, `Motion compatibility stylesheet missing from ${p}`);
+}
+const premiumCss=read("site/assets/prism-palette.css");
+assert.match(premiumCss,/--premium-paper:#f3f0e9/);
+assert.match(premiumCss,/--premium-accent:#683b37/);
+assert.match(premiumCss,/prefers-reduced-motion/);
+
 console.log("VENDORA smoke checks passed.");
