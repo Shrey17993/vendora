@@ -113,7 +113,8 @@
   const groups = [
     '.route', '.step', '.evidence article', '.journey-step', '.value-card',
     '.trust-card', '.spectrum-card', '.capability-card', '.retailer-point',
-    '.pilot-step', '.pilot-metrics > div', '.faq-list details', '.connected-item', '.metric', '.panel', '.auth-card'
+    '.pilot-step', '.pilot-metrics > div', '.faq-list details', '.connected-item', '.metric', '.panel', '.auth-card',
+    '.investor-card', '.tam-market-card', '.investor-expansion-grid article', '.tam-problem-grid article', '.investor-risk-grid article', '.privacy-block'
   ];
   const animated = new Set(document.querySelectorAll('.reveal'));
   groups.forEach((selector) => document.querySelectorAll(selector).forEach((node) => {
