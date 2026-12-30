@@ -166,12 +166,16 @@ const premiumPages=[
 ];
 for(const p of premiumPages){
   const html=read(p);
-  assert.match(html,/prism-palette\.css\?v=20261230-quiet-01/, `Quiet Luxury stylesheet version missing from ${p}`);
+  assert.match(html,/prism-palette\.css\?v=20261230-quiet-03/, `Quiet Luxury stylesheet version missing from ${p}`);
   assert.match(html,/immersion-2026\.css/, `Motion compatibility stylesheet missing from ${p}`);
 }
 const premiumCss=read("site/assets/prism-palette.css");
 assert.match(premiumCss,/--premium-paper:#f3f0e9/);
-assert.match(premiumCss,/--premium-accent:#683b37/);
+assert.match(premiumCss,/--premium-accent:#604840/);
+assert.ok(premiumCss.includes("body.brand-associate{--as-lime:var(--premium-accent)}"));
+assert.ok(premiumCss.includes("body.brand-kiosk,body.kiosk-mode"));
+assert.ok(premiumCss.includes("body.brand-page .site-header"));
+assert.doesNotMatch(premiumCss,/#d9ee8d|#d8f36a/);
 assert.match(premiumCss,/prefers-reduced-motion/);
 assert.match(premiumCss,/\.value-grid\.system-grid/);
 assert.match(premiumCss,/\.transform-map-grid/);

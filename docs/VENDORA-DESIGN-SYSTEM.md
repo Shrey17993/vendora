@@ -15,8 +15,8 @@ The visual language is deliberately restrained: warm paper, near-black ink, ston
 - Copy: `#555047` — body copy.
 - Muted: `#817A70` — supporting labels.
 - Hairline: `#D9D3C8` — dividers and borders.
-- Oxblood: `#683B37` — the single brand accent for key actions and selected states.
-- Soft brass: `#9A8061` — restrained material detail in 3D scenes only.
+- Muted walnut / oxblood: `#604840` — the single brand accent for key actions and selected states.
+- Soft brass: `#8E7D6B` — restrained material detail in 3D scenes only.
 
 ## Typography
 
@@ -30,8 +30,8 @@ The visual language is deliberately restrained: warm paper, near-black ink, ston
 - A 12-column editorial grid with explicit max-widths and shrinkable grid children.
 - Wide negative space around section headings; short, clearly ordered content groups.
 - Prefer open grids, dividers and image-led panels over a dense field of floating cards.
-- Use square or lightly rounded corners (2–4px), minimal shadows and consistent control heights.
-- Desktop navigation, two-column product stories and operational sidebars collapse deliberately at 900px, 680px and 430px.
+- Use square or lightly rounded corners (2–4px), minimal shadows and consistent control heights. Keep roughly 85% of the interface neutral; reserve the single muted accent for actions, focus and active states. Avoid neon, lime, rainbow gradients, ambient glow and glass-card treatments.
+- Desktop navigation, two-column product stories and operational sidebars collapse deliberately at 1100px, 900px, 760px, 680px and 430px.
 - Tables scroll inside their own containers; no page-level horizontal overflow.
 
 ## Motion and interaction
