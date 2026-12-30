@@ -585,3 +585,75 @@ body.brand-home.menu-open .nav-links a:nth-child(4){--v28-nav-index:3}
 @media(prefers-reduced-motion:reduce){
  body.brand-home .v28-kinetic-title .v28-char{opacity:1!important;transform:none!important}
 }
+
+
+/* READABILITY SYSTEM — keep interface metadata restrained, but make actions and information legible. */
+body.brand-page{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  font-kerning:normal;
+}
+body.brand-page :is(p,li){font-size:14px;line-height:1.72}
+body.brand-page :is(.section-intro,.hero-lead,.subpage-hero p,.intro>p,.hero p){font-size:15px;line-height:1.78}
+body.brand-page :is(label,.form-label,.table-filter span,.preference-field>span,.choice-label){font-size:12px;line-height:1.5}
+body.brand-page :is(input,select,textarea){min-height:44px;font-size:14px;line-height:1.45}
+body.brand-page textarea{min-height:104px;padding:12px 13px}
+body.brand-page :is(.desktop-nav a,.nav-links a,.navlinks a,.footer-links a,.workspace-menu>summary){font-size:12px}
+body.brand-page :is(.header-cta,.nav-cta,.button,.btn,.form-submit,.navbtn,.workspace-menu>summary,.actions button,.menu-toggle){min-height:44px;font-size:12px;line-height:1.25}
+body.brand-page .workspace-menu>summary{display:inline-flex;align-items:center;justify-content:center;padding:0 14px}
+body.brand-page :is(.eyebrow,.kicker,.section-kicker,.overline,.route-number,.step-no,.form-kicker,.studio-kicker){font-size:10px;line-height:1.5}
+body.brand-page :is(.sub,.notice,.status,.empty,.empty-state,.footnote,.form-privacy,.form-status,.form-hint,.auth-switch,.file-drop,.event,.table-pager,.aside-note,.readiness-item small,.branch-kiosk-card small){font-size:12px;line-height:1.65}
+body.brand-page :is(.meta small,.metric span,.table-filter span,.navright,.navbtn,.aside-kicker){font-size:11px}
+body.brand-page :is(.meta b,.readiness-item strong,.branch-kiosk-card strong,.metric strong,.metric b){font-size:13px;line-height:1.5}
+body.brand-page :is(.panel,.card,.auth-card,.readiness-panel,.table-wrap,.content-grid,.view,.associate-shell,.associate-panel){min-width:0;max-width:100%}
+body.brand-page :is(.table-wrap,.table-responsive,.table-scroll){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+body.brand-page table{font-size:12px;line-height:1.5}
+body.brand-page th{font-size:10px;line-height:1.4;letter-spacing:.09em}
+body.brand-page td{font-size:12px;line-height:1.5}
+body.brand-page :is(.nav-links a,.navlinks a,.workspace-menu a,.footer-links a,.navbtn,.table-pager button,.actions button,.btn,.button,.form-submit){touch-action:manipulation}
+body.brand-page :is(.nav-links a,.navlinks a,.workspace-menu a,.footer-links a,.navbtn,.table-pager button,.actions button,.btn,.button,.form-submit):focus-visible{outline:2px solid var(--prism-cyan,#14c8eb)!important;outline-offset:3px!important}
+body.brand-home :is(.journey-step p,.value-card p,.trust-card p,.retailer-point p,.pilot-step small,.faq-list p){font-size:14px;line-height:1.72}
+body.brand-home .hero-lead{font-size:16px;line-height:1.78}
+body.brand-showcase :is(.route p,.step p,.notice,.flow p){font-size:14px;line-height:1.72}
+body.brand-investors :is(.subpage-content p,.subpage-content li,.investor-expansion p,.investor-risk-grid p){font-size:14px;line-height:1.78}
+body.brand-early-access :is(.why p,.enquiry p,.form-privacy,.form-status,.step p){font-size:13px;line-height:1.7}
+body.brand-early-access .enquiry :is(input,select){min-height:48px;font-size:14px}
+body.brand-associate .top nav{font-size:12px}
+body.brand-associate :is(.notice,.sub,.status,.empty,.event){font-size:13px;line-height:1.7}
+body.brand-associate .item small{font-size:11px}
+body.brand-associate .meta small{font-size:10px}
+body.brand-associate .meta b{font-size:13px}
+body.brand-associate .actions button{min-height:46px;font-size:12px}
+body.brand-cloud .intro>p{font-size:15px;line-height:1.8}
+body.brand-cloud :is(label,.auth-card label){font-size:12px}
+body.brand-cloud :is(.auth-card p,.auth-switch,.status,.file-drop,.empty,.footnote){font-size:13px;line-height:1.7}
+body.brand-cloud :is(.auth-card input,.auth-card select,.auth-card textarea){min-height:48px;font-size:14px}
+body.brand-cloud :is(.btn,.branch-kiosk-card a,.branch-kiosk-card .disabled){min-height:44px;font-size:12px}
+body.brand-cloud :is(.readiness-item small,.branch-kiosk-card small){font-size:12px}
+body.brand-cloud .metric span{font-size:11px}
+body.brand-console .navbtn{min-height:44px;font-size:12px}
+body.brand-console .navright{font-size:12px}
+body.brand-console :is(.view p,.view label,.panel p,.panel label,.callout,.empty-state,.detail-panel p){font-size:13px;line-height:1.7}
+body.brand-console :is(.view input,.view select,.view textarea,.panel input,.panel select,.panel textarea){min-height:44px;font-size:14px}
+body.brand-console .table-wrap{max-width:100%;overflow-x:auto}
+body.brand-console :is(th,td){font-size:11px;padding:11px 10px}
+body.brand-kiosk :is(.studio-tab,.input-mode,.voice-button,.studio-primary,.kiosk-actions button){min-height:46px;font-size:12px}
+body.brand-kiosk :is(.studio-hint,.trial-note,.demo-disclaimer,.sample-product-meta){font-size:12px;line-height:1.65}
+body.brand-privacy :is(.privacy-content p,.privacy-block p,.privacy-content li){font-size:14px;line-height:1.8}
+@media(max-width:900px){body.brand-page :is(.desktop-nav a,.nav-links a,.navlinks a){font-size:12px}}
+@media(max-width:680px){
+  body.brand-page :is(p,li){font-size:14px;line-height:1.7}
+  body.brand-page :is(input,select,textarea){min-height:46px;font-size:16px}
+  body.brand-page :is(.button,.btn,.form-submit,.navbtn,.actions button,.workspace-menu>summary){min-height:46px}
+  body.brand-page :is(.panel,.card,.auth-card,.readiness-panel){border-radius:12px}
+  body.brand-associate .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.brand-console .navbtn{min-height:44px;padding:10px 13px!important;font-size:12px!important}
+  body.brand-cloud .grid,body.brand-cloud .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  body.brand-associate .meta{grid-template-columns:1fr}
+  body.brand-cloud .grid,body.brand-cloud .metrics{grid-template-columns:1fr}
+  body.brand-console main{padding-inline:12px!important}
+  body.brand-page .footer-links{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){body.brand-page *{scroll-behavior:auto!important}}
