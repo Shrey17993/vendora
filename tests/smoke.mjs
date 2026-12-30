@@ -173,5 +173,8 @@ const premiumCss=read("site/assets/prism-palette.css");
 assert.match(premiumCss,/--premium-paper:#f3f0e9/);
 assert.match(premiumCss,/--premium-accent:#683b37/);
 assert.match(premiumCss,/prefers-reduced-motion/);
+assert.match(premiumCss,/\.value-grid\.system-grid/);
+assert.match(premiumCss,/\.transform-map-grid/);
+assert.match(premiumCss,/@media\(max-width:430px\)/);
 
 console.log("VENDORA smoke checks passed.");
