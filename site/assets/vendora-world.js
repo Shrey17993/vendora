@@ -152,6 +152,54 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     floorGrid.material.transparent=true;floorGrid.material.opacity=.17;
     scene.add(floorGrid);
 
+    // A restrained GLSL field gives the scene a living light source without becoming visual noise.
+    const worldShader=new THREE.ShaderMaterial({
+      transparent:true,depthWrite:false,side:THREE.DoubleSide,
+      uniforms:{
+        uTime:{value:0},uPointer:{value:new THREE.Vector2(0,0)},
+        uBlue:{value:new THREE.Color(0x145fff)},
+        uCyan:{value:new THREE.Color(0x14c8eb)},
+        uLilac:{value:new THREE.Color(0xc8aff0)}
+      },
+      vertexShader:`
+        varying vec2 vUv;
+        void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
+      `,
+      fragmentShader:`
+        varying vec2 vUv;uniform float uTime;uniform vec2 uPointer;
+        uniform vec3 uBlue;uniform vec3 uCyan;uniform vec3 uLilac;
+        void main(){
+          vec2 p=(vUv-.5)*vec2(1.55,1.0);
+          p-=uPointer*.10;
+          float r=length(p);
+          float ring=exp(-abs(r-(.22+.018*sin(uTime*1.5+p.y*7.0)))*34.0);
+          float glow=exp(-r*3.2);
+          float sweep=.5+.5*sin((p.x*3.6+p.y*2.1-uTime*.22)*4.0);
+          vec3 col=mix(uBlue,uCyan,smoothstep(-.35,.42,p.x+uPointer.x*.15));
+          col=mix(col,uLilac,smoothstep(.12,.74,p.y)*.35);
+          col+=uCyan*ring*.24+uLilac*glow*.09*sweep;
+          float alpha=clamp(glow*.20+ring*.14,0.0,.24);
+          gl_FragColor=vec4(col,alpha);
+        }
+      `
+    });
+    const worldField=new THREE.Mesh(new THREE.PlaneGeometry(9,5.8),worldShader);
+    worldField.position.set(0,.12,-2.4);scene.add(worldField);
+
+    const orbitField=new THREE.Group();
+    [1.04,1.38,1.72].forEach((radius,index)=>{
+      const color=[0x0061fe,0x14c8eb,0xc8aff0][index];
+      const orbit=new THREE.Mesh(
+        new THREE.TorusGeometry(radius,.006,6,100),
+        new THREE.MeshBasicMaterial({color,transparent:true,opacity:.12-index*.025})
+      );
+      orbit.rotation.x=(index-1)*.18;
+      orbit.rotation.y=(index-1)*.12;
+      orbitField.add(orbit);
+    });
+    orbitField.position.set(kind==='hero'?-.05:-1.3,.12,-.16);
+    scene.add(orbitField);
+
     const garment=makeGarment(kind==='hero'?1.05:1.0);
     const hanger=makeHanger();
     const apparel=new THREE.Group();
@@ -206,7 +254,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
 
     const progressState={value:kind==='hero'?0:.04};
     let width=1,height=1,visible=false,raf=0,disposed=false;
-    let pointerX=0,pointerY=0,lastTime=0;
+    let pointerX=0,pointerY=0,dragging=false,dragYaw=0,dragPitch=0,lastPointerX=0,lastPointerY=0;
+    let motionPaused=false;
+    const routeTotal=routeMesh.geometry.index?routeMesh.geometry.index.count:routeMesh.geometry.attributes.position.count;
     const resize=()=>{
       const rect=host.getBoundingClientRect();
       width=Math.max(1,rect.width);height=Math.max(1,rect.height);
@@ -215,13 +265,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       draw(performance.now(),true);
     };
     const setProgress=(p)=>{
-      if(reduced) return;
       progressState.value=clamp(p,0,1);
       const q=progressState.value;
       if(kind!=='hero'){
         const travel=smooth(.12,.9,q);
         apparel.position.x=-1.3+travel*2.35;
-        apparel.rotation.y=.08+travel*5.35;
+        apparel.rotation.y=.08+travel*5.35+dragYaw;
+        apparel.rotation.x=dragPitch;
         apparel.scale.setScalar(1-.08*smooth(.18,.8,q));
         halo.position.x=apparel.position.x;
         scan.position.x=apparel.position.x;
@@ -237,32 +287,65 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
         node.material.emissiveIntensity=.25+active*1.45;
       });
       runner.position.copy(route.getPointAt(Math.max(.001,q)));
+      const routeReveal=.035+.965*smooth(0,.94,q);
+      routeMesh.geometry.setDrawRange(0,Math.max(0,Math.floor(routeTotal*routeReveal)));
+      rackData.rackGlow.material.opacity=.04+smooth(.48,.86,q)*.42;
+      worldShader.uniforms.uPointer.value.set(pointerX,pointerY);
+      orbitField.position.x=apparel.position.x;
+      orbitField.rotation.z=q*.18;
+      if(reduced||motionPaused)draw(performance.now(),true);
     };
     const pointer=(event)=>{
       const rect=host.getBoundingClientRect();
-      pointerX=((event.clientX-rect.left)/Math.max(1,rect.width)-.5)*2;
-      pointerY=((event.clientY-rect.top)/Math.max(1,rect.height)-.5)*2;
+      const nextX=((event.clientX-rect.left)/Math.max(1,rect.width)-.5)*2;
+      const nextY=((event.clientY-rect.top)/Math.max(1,rect.height)-.5)*2;
+      if(dragging){
+        dragYaw=clamp(dragYaw+(nextX-pointerX)*1.35,-1.55,1.55);
+        dragPitch=clamp(dragPitch+(nextY-pointerY)*-.48,-.42,.42);
+      }
+      pointerX=nextX;pointerY=nextY;
+      worldShader.uniforms.uPointer.value.set(pointerX,pointerY);
+      if(motionPaused||reduced)draw(performance.now(),true);
     };
-    if(fine){
-      host.addEventListener('pointermove',pointer,{passive:true});
-      host.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;},{passive:true});
-    }
+    const pointerDown=(event)=>{
+      dragging=true;lastPointerX=event.clientX;lastPointerY=event.clientY;
+      if(host.setPointerCapture&&event.pointerId!==undefined)host.setPointerCapture(event.pointerId);
+    };
+    const pointerUp=()=>{
+      dragging=false;
+    };
+    host.style.touchAction='pan-y';
+    host.addEventListener('pointermove',pointer,{passive:true});
+    host.addEventListener('pointerdown',pointerDown,{passive:true});
+    window.addEventListener('pointerup',pointerUp,{passive:true});
+    host.addEventListener('pointerleave',()=>{if(!dragging){pointerX=0;pointerY=0;}},{passive:true});
     const draw=(now,staticFrame=false)=>{
       if(disposed || !width || !height) return;
       const t=now*.00035;
-      const motion=(!reduced && !staticFrame)?1:0;
+      const motion=(!reduced && !motionPaused && !staticFrame)?1:0;
+      worldShader.uniforms.uTime.value=motion?t:0;
+      worldShader.uniforms.uPointer.value.set(pointerX,pointerY);
+      key.position.x=-3.7+pointerX*1.7;
+      key.position.y=5.4-pointerY*.85;
+      key.target.position.x=-.25+pointerX*.42;
+      rim.position.x=2.7+pointerX*.5;
+      fill.position.y=-.4-pointerY*.28;
       if(kind==='hero'){
         apparel.position.y=.02+Math.sin(t*1.55)*.07*motion;
-        apparel.rotation.y=.22+Math.sin(t*.7)*.13*motion+pointerX*.13;
-        apparel.rotation.x=pointerY*-.08;
+        apparel.rotation.y=.22+Math.sin(t*.7)*.13*motion+pointerX*.13+dragYaw;
+        apparel.rotation.x=pointerY*-.08+dragPitch;
         halo.rotation.z+=.0015*motion;scan.rotation.z-=.0011*motion;
+        orbitField.rotation.z+=.0008*motion;
         camera.position.x=.12+pointerX*.15;
         camera.position.y=.75-pointerY*.1;
       }else{
         apparel.position.y=.0+Math.sin(t*1.25)*.055*motion;
         apparel.rotation.y+=Math.sin(t*.72)*.0009*motion;
+        apparel.rotation.y+=dragYaw*.0009;
+        apparel.rotation.x=dragPitch;
         halo.rotation.z+=.0023*motion;
         scan.rotation.z-=.0018*motion;
+        orbitField.rotation.z+=.0012*motion;
         locatorRing.rotation.z+=.008*motion;
         camera.position.x=.12+pointerX*.09;
         camera.position.y=.65-pointerY*.06;
@@ -278,12 +361,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
         a.needsUpdate=true;
       }
       camera.lookAt(kind==='hero'?0:.05,.12,0);
+      worldShader.uniforms.uTime.value=motion?t:0;
       renderer.render(scene,camera);
-      if(!staticFrame && !reduced && visible && !document.hidden) raf=requestAnimationFrame(n=>draw(n));
+      if(!staticFrame && !reduced && !motionPaused && visible && !document.hidden) raf=requestAnimationFrame(n=>draw(n));
       else raf=0;
     };
     const start=()=>{
-      if(disposed || raf || reduced || !visible || document.hidden)return;
+      if(disposed || raf || reduced || motionPaused || !visible || document.hidden)return;
       raf=requestAnimationFrame(n=>draw(n));
     };
     const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0;}};
@@ -296,10 +380,15 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     const resizeObserver=('ResizeObserver' in window)?new ResizeObserver(resize):null;
     if(resizeObserver) resizeObserver.observe(host); else window.addEventListener('resize',resize,{passive:true});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(visible)start();});
+    window.addEventListener('vendora:motion-toggle',(event)=>{
+      motionPaused=Boolean(event.detail?.paused);
+      if(motionPaused){stop();draw(performance.now(),true);}
+      else start();
+    });
     resize();
     setProgress(progressState.value);
     if(reduced) draw(performance.now(),true);
-    return {setProgress,resize,dispose:()=>{disposed=true;stop();observer.disconnect();if(resizeObserver)resizeObserver.disconnect();else window.removeEventListener('resize',resize);renderer.dispose();canvas.remove();}};
+    return {setProgress,resize,dispose:()=>{disposed=true;stop();observer.disconnect();if(resizeObserver)resizeObserver.disconnect();else window.removeEventListener('resize',resize);window.removeEventListener('pointerup',pointerUp);renderer.dispose();worldField.geometry.dispose();worldShader.dispose();canvas.remove();}};
   };
 
   const storyHost=document.querySelector('.signal-visual-shell');

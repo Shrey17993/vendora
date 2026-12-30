@@ -141,21 +141,22 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
 <link rel="stylesheet" href="/assets/immersive-story.css">
 <link rel="stylesheet" href="/assets/dark-mobile-motion.css">
 <link rel="stylesheet" href="/assets/immersion-2026.css?v=20261230">
-<link rel="stylesheet" href="/assets/prism-palette.css?v=20261230">
+<link rel="stylesheet" href="/assets/prism-palette.css?v=20261230-prism2">
+<link rel="stylesheet" href="/assets/motion-chapters.css?v=20261230-a">
 </head>
 <body class="brand-page brand-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="header"><div class="wrap nav">
   <a class="brand" href="#top" aria-label="VENDORA home"><span class="brand-mark"><span>V</span></span><span class="brand-name">VENDORA</span></a>
   <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#experience">Shopper experience</a><a href="#platform">The system</a><a href="#retailers">For retailers</a><a href="/showcase/">Platform tour</a></nav>
-  <div class="nav-actions"><a class="nav-cta" href="/early-access/">Request a pilot <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span></button></div>
+  <div class="nav-actions"><a class="nav-cta" href="/early-access/">Request a pilot <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button></div>
 </div></header>
 <main id="main">
 <section class="hero hero-editorial" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="eyebrow">Fashion discovery, connected to the store floor</div>
-      <h1>Make every product<em>findable.</em></h1>
+      <h1 class="v28-kinetic-title" aria-label="Make every product findable."><span class="v28-title-line" aria-hidden="true">Make every product</span><span class="v28-title-line v28-title-accent" aria-hidden="true">findable<span class="v28-title-period">.</span></span></h1>
       <p class="hero-lead">From the first spark of inspiration to the exact size, colour and rack, VENDORA connects the shopper’s brief to the physical store.</p>
       <div class="hero-actions">
         <a class="button" href="#experience">Explore the shopper experience <span>→</span></a>
@@ -164,7 +165,7 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
       <a class="hero-secondary-link" href="/showcase/">Explore the VENDORA platform <span>↗</span></a>
       <div class="hero-signals"><span>PHOTO · VOICE · TEXT</span><i></i><span>PRODUCT · VARIANT</span><i></i><span>STORE DESTINATION</span></div>
     </div>
-    <div class="hero-art" aria-label="Editorial view of a contemporary fashion boutique">
+    <div class="hero-art" aria-label="Interactive 3D view of a fashion garment moving towards its store rack"><span class="v28-scene-hint" aria-hidden="true">DRAG TO EXPLORE <b>↗</b></span>
       <img class="hero-art-main" src="/assets/vendora-editorial-boutique.webp" alt="A contemporary fashion boutique, presented as an editorial retail scene">
       <canvas class="hero-spatial-canvas" data-vendora-scene aria-hidden="true"></canvas>
       <div class="hero-art-index"><span>V / 01</span><span>THE IN-STORE EDIT</span></div>
@@ -176,6 +177,15 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
   </div>
   <div class="wrap hero-foot"><span>BUILT FOR THE WAY PEOPLE ACTUALLY SHOP</span><span>FASHION DISCOVERY, CONNECTED TO THE STORE FLOOR</span></div>
 </section>
+<div class="v28-marquee" data-v28-marquee role="region" aria-label="VENDORA connects inspiration, product identity, stock and verified store location">
+  <div class="v28-marquee-viewport">
+    <div class="v28-marquee-track" aria-hidden="true">
+      <span>INSPIRED BY YOU</span><i>✳</i><span>IDENTIFIED TO THE VARIANT</span><i>◇</i><span>CONNECTED TO STOCK</span><i>↗</i><span>VERIFIED ON THE FLOOR</span><i>✳</i><span>INSPIRED BY YOU</span><i>✳</i><span>IDENTIFIED TO THE VARIANT</span><i>◇</i><span>CONNECTED TO STOCK</span><i>↗</i><span>VERIFIED ON THE FLOOR</span><i>✳</i>
+    </div>
+  </div>
+  <div class="v28-marquee-meta"><span>ONE CONTINUOUS THREAD / VENDORA</span><span>SCROLL TO FOLLOW THE SIGNAL</span></div>
+</div>
+<div class="v28-arch-divider" aria-hidden="true"><span></span><i></i></div>
 
 <section class="journey" id="journey">
 <div class="wrap">
@@ -241,7 +251,7 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
             <span>THE VENDORA STORE GRAPH</span>
             <span class="signal-demo-tag">SPATIAL CONCEPT / SAMPLE</span>
           </div>
-          <canvas class="signal-scene-canvas" data-vendora-scene aria-hidden="true"></canvas>
+          <canvas class="signal-scene-canvas" data-vendora-scene aria-hidden="true"></canvas><span class="v28-scene-hint v28-scene-hint-story" aria-hidden="true">DRAG THE OBJECT / SCROLL THE STORY</span>
           <div class="signal-hud signal-hud-product">
             <small>PRODUCT / VARIANT IDENTITY</small>
             <b>Pastel embroidered kurta</b>
@@ -499,7 +509,9 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
 <script src="/assets/dark-mobile-motion.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js" defer></script>
-<script src="/assets/immersion-2026.js?v=20261230" defer></script>
+<script src="/assets/immersion-2026.js?v=20261230-b" defer></script>
 <script src="/assets/experience-interactions.js?v=20261230" defer></script>
-<script type="module" src="/assets/vendora-world.js?v=20261230-prism2"></script>
+<script type="module" src="/assets/vendora-world.js?v=20261230-prism3"></script>
+<button class="v28-motion-toggle" type="button" data-v28-motion-toggle aria-pressed="false" aria-label="Pause decorative motion"><span class="v28-toggle-glyph" aria-hidden="true">Ⅱ</span><span data-v28-motion-label>PAUSE MOTION</span></button>
+<script src="/assets/prism-interactions.js?v=20261230-b" defer></script>
 </body></html>

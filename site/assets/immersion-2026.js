@@ -92,7 +92,26 @@
       const art = hero.querySelector('.hero-art,.hero-image');
       const intro = gsap.timeline({defaults:{duration:1.05,ease:'power4.out'}});
       if (eyebrow) intro.fromTo(eyebrow,{autoAlpha:0,y:22},{autoAlpha:1,y:0},0);
-      if (title) intro.fromTo(title,{autoAlpha:0,y:74,rotateX:-8,transformOrigin:'50% 100%'},{autoAlpha:1,y:0,rotateX:0},.08);
+      if (title?.classList.contains('v28-kinetic-title')) {
+        const chars = [];
+        title.querySelectorAll('.v28-title-line').forEach((line) => {
+          const value = line.textContent || '';
+          line.replaceChildren();
+          Array.from(value).forEach((character) => {
+            const span = document.createElement('span');
+            span.className = 'v28-char';
+            span.textContent = character === ' ' ? '\\u00a0' : character;
+            line.append(span);
+            chars.push(span);
+          });
+        });
+        intro.fromTo(chars,
+          {autoAlpha:0,yPercent:118,rotateX:-68,transformOrigin:'50% 100%'},
+          {autoAlpha:1,yPercent:0,rotateX:0,stagger:{each:.026,from:'start'},duration:.92,ease:'power4.out'},.06
+        );
+      } else if (title) {
+        intro.fromTo(title,{autoAlpha:0,y:74,rotateX:-8,transformOrigin:'50% 100%'},{autoAlpha:1,y:0,rotateX:0},.08);
+      }
       if (lead) intro.fromTo(lead,{autoAlpha:0,y:24},{autoAlpha:1,y:0},.32);
       if (actions) intro.fromTo(actions,{autoAlpha:0,y:20},{autoAlpha:1,y:0},.46);
       if (art) intro.fromTo(art,{autoAlpha:0,y:40,scale:.96},{autoAlpha:1,y:0,scale:1},.12);
@@ -102,7 +121,7 @@
 
     // One shared reveal vocabulary across marketing pages and product workspaces.
     const selectors = [
-      '.journey-heading > *','.journey-step','.signal-story-head > *',
+      '.journey-heading > *','.journey-step','.signal-story-head > *','.v28-marquee','.v28-arch-divider',
       '.full-experience-head > *','.value-card','.trust-card','.connected-item',
       '.retailer-point','.pilot-step','.faq-list details',
       '.subpage-hero .section-kicker','.subpage-hero h1','.subpage-hero> .wrap>p',
