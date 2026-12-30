@@ -73,7 +73,7 @@ body.brand-home .retailer-photo.is-portal-open{
 body.brand-home .retailer-photo::before{
   content:"";position:absolute;z-index:1;inset:12px;pointer-events:none;
   border:1px solid rgba(20,200,235,.38);
-  border-radius:inherit;
+  border-radius:50% 50% 3px 3px / 22% 22% 3px 3px;
   background:radial-gradient(260px circle at var(--v28-photo-x,50%) var(--v28-photo-y,34%),rgba(20,200,235,.16),transparent 72%);
   box-shadow:inset 0 0 45px rgba(0,97,254,.12);
   opacity:.34;transition:opacity .45s ease,border-color .45s ease;
