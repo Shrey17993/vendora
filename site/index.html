@@ -138,12 +138,13 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
 <link rel="stylesheet" href="/assets/motion-choreography.css">
 <link rel="stylesheet" href="/assets/atelier-experience.css">
 <link rel="stylesheet" href="/assets/brand-system.css">
+<link rel="stylesheet" href="/assets/immersive-story.css">
 </head>
 <body class="brand-page brand-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="header"><div class="wrap nav">
   <a class="brand" href="#top" aria-label="VENDORA home"><span class="brand-mark"><span>V</span></span><span class="brand-name">VENDORA</span></a>
-  <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#experience">Shopper experience</a><a href="#difference">How it works</a><a href="#retailers">For retailers</a><a href="/showcase/">Platform tour</a></nav>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#experience">Shopper experience</a><a href="#platform">The system</a><a href="#retailers">For retailers</a><a href="/investors/">Company</a></nav>
   <div class="nav-actions"><a class="nav-cta" href="/early-access/">Request a pilot <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span></button></div>
 </div></header>
 <main id="main">
@@ -162,6 +163,7 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
     </div>
     <div class="hero-art" aria-label="Editorial view of a contemporary fashion boutique">
       <img class="hero-art-main" src="/assets/vendora-editorial-boutique.webp" alt="A contemporary fashion boutique, presented as an editorial retail scene">
+      <canvas class="hero-spatial-canvas" data-vendora-scene aria-hidden="true"></canvas>
       <div class="hero-art-index"><span>V / 01</span><span>THE IN-STORE EDIT</span></div>
       <div class="hero-art-detail">
         <img src="/assets/vendora-hero.webp" alt="A fashion retail environment">
@@ -187,6 +189,82 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
   <div class="problem-grid reveal"><div><div class="kicker">The gap in physical retail</div><h2 class="section-title">The store knows what it has.<br><em>Can the shopper find it?</em></h2></div><div class="problem-copy"><p>Fashion stores hold thousands of products, sizes and colours across rails, shelves and back rooms. Yet the path from “I want something like this” to “it is right over there” can still depend on browsing time or a staff member knowing every corner.</p><p>VENDORA is designed to connect intent, product information and physical location — so discovery can finish on the shop floor, not at the screen.</p></div></div>
   <div class="problem-foot reveal"><div class="problem-metric"><b>Intent</b><small>Understand what the shopper means</small></div><div class="problem-metric"><b>Product</b><small>Match the relevant item and variant</small></div><div class="problem-metric"><b>Availability</b><small>Show the confidence and freshness of data</small></div><div class="problem-metric"><b>Location</b><small>Connect the selection to its store destination</small></div></div>
 </div></section>
+
+<section class="signal-story" id="platform" aria-labelledby="signal-story-title">
+  <div class="wrap">
+    <div class="signal-story-head reveal">
+      <div>
+        <div class="kicker">VENDORA / THE CONNECTIVE LAYER</div>
+        <h2 id="signal-story-title">One request.<br><em>Five connected truths.</em></h2>
+      </div>
+      <p>Physical retail does not need another disconnected search box. It needs one dependable thread from the shopper’s intent to the exact variant, the branch signal, the verified rack and the person who finds it.</p>
+    </div>
+    <div class="signal-story-grid">
+      <div class="signal-story-steps" aria-label="How VENDORA connects discovery to retrieval">
+        <article class="signal-step is-active" data-signal-step="0">
+          <div class="signal-step-index">01 / INTENT <span>·</span> BEGIN ANYWHERE</div>
+          <h3>A shopper starts with a feeling.</h3>
+          <p>A photo reference, supported browser voice capture or a few natural words become a structured brief: occasion, budget, colour, size, fit and style. The shopper does not need to know a SKU to begin.</p>
+          <small>TEXT · VOICE · LOCAL PHOTO-PALETTE EXTRACTION</small>
+        </article>
+        <article class="signal-step" data-signal-step="1">
+          <div class="signal-step-index">02 / PRODUCT <span>·</span> KEEP IDENTITY INTACT</div>
+          <h3>Keep the exact item attached.</h3>
+          <p>Product identity stays connected to its sellable variant: parent product, SKU or barcode, size, colour, price and approved image reference. “Something like this” becomes a specific item a store can retrieve.</p>
+          <small>PRODUCT ID → VARIANT SKU → SIZE + COLOUR</small>
+        </article>
+        <article class="signal-step" data-signal-step="2">
+          <div class="signal-step-index">03 / AVAILABILITY <span>·</span> SHOW ITS SOURCE</div>
+          <h3>Make the stock signal legible.</h3>
+          <p>Branch-level availability carries its source and observation time. Unknown is not available; stale is not fresh. A reported quantity is a retailer-system signal, not proof that an item is on a particular rack.</p>
+          <small>BRANCH · STATUS / QUANTITY · SOURCE · FRESHNESS</small>
+        </article>
+        <article class="signal-step" data-signal-step="3">
+          <div class="signal-step-index">04 / DESTINATION <span>·</span> MAP THE STORE</div>
+          <h3>Turn a map into a verified destination.</h3>
+          <p>Connect the variant to the physical hierarchy: floor, department, zone, aisle, bay and rack. A location becomes shopper-visible only after the store team has checked it on the floor.</p>
+          <small>FLOOR → ZONE → AISLE → BAY → RACK</small>
+        </article>
+        <article class="signal-step" data-signal-step="4">
+          <div class="signal-step-index">05 / RETRIEVAL <span>·</span> CLOSE THE LOOP</div>
+          <h3>The associate makes the answer real.</h3>
+          <p>The person retrieving the product records found, not found, moved, unavailable or mismatch. The result informs store operations; it does not silently rewrite inventory or certify a rack forever.</p>
+          <small>DISCOVER → LOCATE → RETRIEVE → VERIFY → LEARN</small>
+        </article>
+      </div>
+      <div class="signal-visual-pin">
+        <div class="signal-visual-shell" data-stage-step="0">
+          <div class="signal-visual-topline">
+            <span>THE VENDORA STORE GRAPH</span>
+            <span class="signal-demo-tag">SPATIAL CONCEPT / SAMPLE</span>
+          </div>
+          <canvas class="signal-scene-canvas" data-vendora-scene aria-hidden="true"></canvas>
+          <div class="signal-hud signal-hud-product">
+            <small>PRODUCT / VARIANT IDENTITY</small>
+            <b>Pastel embroidered kurta</b>
+            <span>SKU context · Blush · Size M</span>
+          </div>
+          <div class="signal-hud signal-hud-stock">
+            <small>BRANCH INVENTORY SIGNAL</small>
+            <b>Reported status</b>
+            <span>Source + last-updated time travel with the signal.</span>
+          </div>
+          <div class="signal-hud signal-hud-rack">
+            <small>PHYSICAL DESTINATION</small>
+            <b>Level 01 · Zone B03</b>
+            <span>Aisle 04 · Bay B · Rack 03</span>
+          </div>
+          <div class="signal-confidence">
+            <div><b>INVENTORY CONFIDENCE</b><span>Retailer source, quantity / status and freshness.</span></div>
+            <div><b>LOCATION CONFIDENCE</b><span>Physical verification, owner and last-checked time.</span></div>
+          </div>
+        </div>
+        <div class="signal-progress" aria-hidden="true"><span data-signal-progress></span></div>
+        <p class="signal-visual-caption">Concept visual, not a live store map. The sample product and rack are illustrative; no retailer feed or physical installation is connected in this scene.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="section full-experience" id="experience">
 <div class="wrap">
@@ -414,4 +492,5 @@ footer{background:#08110f;border-top:1px solid rgba(255,255,255,.1);padding:36px
 <script src="/assets/signature-motion.js" defer></script>
 
 <script src="/assets/motion-choreography.js" defer></script>
+<script src="/assets/immersive-story.js" defer></script>
 </body></html>
