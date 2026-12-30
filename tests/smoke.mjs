@@ -170,12 +170,15 @@ for(const p of premiumPages){
   assert.match(html,/immersion-2026\.css/, `Motion compatibility stylesheet missing from ${p}`);
 }
 const premiumCss=read("site/assets/prism-palette.css");
+const world=read("site/assets/vendora-world.js");
 assert.match(premiumCss,/--premium-paper:#f3f0e9/);
 assert.match(premiumCss,/--premium-accent:#604840/);
 assert.ok(premiumCss.includes("body.brand-associate{--as-lime:var(--premium-accent)}"));
 assert.ok(premiumCss.includes("body.brand-kiosk,body.kiosk-mode"));
 assert.ok(premiumCss.includes("body.brand-page .site-header"));
 assert.doesNotMatch(premiumCss,/#d9ee8d|#d8f36a/);
+assert.doesNotMatch(world,/#ffafa5|#14c8eb|#c8aff0|0x683b37/);
+assert.match(world,/makeTag\(\x27ENTRY\x27,\x27START \/ FLOOR 01\x27,\x27#c5b6a3\x27\)/);
 assert.match(premiumCss,/prefers-reduced-motion/);
 assert.match(premiumCss,/\.value-grid\.system-grid/);
 assert.match(premiumCss,/\.transform-map-grid/);

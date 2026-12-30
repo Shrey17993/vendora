@@ -150,7 +150,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       return {node,ring,beacon};
     };
     const entrance=marker(-2.82,1.16,0x9b8264);
-    const destination=marker(2.63,-1.05,0x683b37);
+    const destination=marker(2.63,-1.05,0x604840);
     const makeTag=(title,subtitle,color)=>{
       const canvas=document.createElement('canvas');
       canvas.width=512;canvas.height=128;
@@ -175,9 +175,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       return {sprite,material,texture};
     };
     const tags=[
-      makeTag('ENTRY','START / FLOOR 01','#ffafa5'),
-      makeTag('AISLE 04','ZONE B03 / MAIN PATH','#14c8eb'),
-      makeTag('RACK 03','DESTINATION / VERIFIED MAP','#c8aff0')
+      makeTag('ENTRY','START / FLOOR 01','#c5b6a3'),
+      makeTag('AISLE 04','ZONE B03 / MAIN PATH','#c5b6a3'),
+      makeTag('RACK 03','DESTINATION / VERIFIED MAP','#c5b6a3')
     ].filter(Boolean);
     tags[0]?.sprite.position.set(-2.18,-.79,1.14);
     tags[1]?.sprite.position.set(-.18,-.79,.68);
@@ -280,7 +280,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
 
     const orbitField=new THREE.Group();
     [1.04,1.38,1.72].forEach((radius,index)=>{
-      const color=[0x8a745b,0x9b8264,0x683b37][index];
+      const color=[0x8a745b,0x9b8264,0x604840][index];
       const orbit=new THREE.Mesh(
         new THREE.TorusGeometry(radius,.006,6,100),
         new THREE.MeshBasicMaterial({color,transparent:true,opacity:.12-index*.025})
@@ -310,7 +310,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     const scan=new THREE.Mesh(new THREE.TorusGeometry(1.56,.008,8,100),new THREE.MeshBasicMaterial({color:0x9b8264,transparent:true,opacity:.36}));
     scan.scale.set(1,.62,1);scan.position.set(kind==='hero'?-.05:-1.3,.12,-.08);scene.add(scan);
 
-    const nodePalette=[0x8a745b,0x9b8264,0x8a745b,0x683b37,0x9b8264];
+    const nodePalette=[0x8a745b,0x9b8264,0x8a745b,0x604840,0x9b8264];
     const nodes=[];
     [[-2.65,.4,.1],[-1.3,.95,.0],[.12,1.32,-.18],[1.9,.7,-.35],[2.8,-.4,-.25]].forEach((p,i)=>{
       const color=nodePalette[i];
@@ -336,8 +336,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     const particleData=makeParticles(scene,mobile?120:250);
 
     const locator=new THREE.Group();
-    const locatorCore=new THREE.Mesh(new THREE.SphereGeometry(.13,20,16),new THREE.MeshStandardMaterial({color:0x683b37,emissive:0x3c2723,emissiveIntensity:1.5,metalness:.2,roughness:.3}));
-    const locatorRing=new THREE.Mesh(new THREE.TorusGeometry(.25,.012,8,44),new THREE.MeshBasicMaterial({color:0x683b37,transparent:true,opacity:.9}));
+    const locatorCore=new THREE.Mesh(new THREE.SphereGeometry(.13,20,16),new THREE.MeshStandardMaterial({color:0x604840,emissive:0x302823,emissiveIntensity:1.5,metalness:.2,roughness:.3}));
+    const locatorRing=new THREE.Mesh(new THREE.TorusGeometry(.25,.012,8,44),new THREE.MeshBasicMaterial({color:0x604840,transparent:true,opacity:.9}));
     locatorRing.rotation.x=Math.PI/2;
     locator.add(locatorCore,locatorRing);locator.position.set(2.4,.5,.1);scene.add(locator);
 
