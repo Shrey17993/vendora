@@ -46,9 +46,9 @@
   }
   const cursor=document.querySelector('.v26-cursor');
   if(cursor&&fine&&!reduced){
-    document.querySelectorAll('a,button,[role="button"],summary,.catalog-card,.hero-art,.signal-visual-shell').forEach(node=>{
+    document.querySelectorAll('a,button,[role="button"],summary,.catalog-card,.hero-art,.signal-visual-shell,.retailer-photo').forEach(node=>{
       const label=node.dataset.cursorLabel||
-        (node.matches('.hero-art,.signal-visual-shell')?'DRAG':node.matches('.catalog-card')?'SELECT':node.matches('button')?'OPEN':'VIEW');
+        (node.matches('.hero-art,.signal-visual-shell')?'DRAG':node.matches('.retailer-photo')?'EXPLORE':node.matches('.catalog-card')?'SELECT':node.matches('button')?'OPEN':'VIEW');
       node.addEventListener('pointerenter',()=>{cursor.dataset.label=label;});
       node.addEventListener('pointerleave',()=>{cursor.dataset.label='';});
     });
@@ -67,6 +67,33 @@
       gsap.killTweensOf(target);
       gsap.fromTo(target,{scale:.975},{scale:1,duration:.38,ease:'back.out(2.1)',clearProps:'scale'});
     },true);
+  }
+
+  const portal=document.querySelector('.retailer-photo');
+  if(portal){
+    if(!reduced&&'IntersectionObserver'in window){
+      const portalObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting)return;
+          portal.classList.add('is-portal-open');
+          portalObserver.disconnect();
+        });
+      },{threshold:.22,rootMargin:'0px 0px -5% 0px'});
+      portalObserver.observe(portal);
+    }else portal.classList.add('is-portal-open');
+    if(fine&&!reduced){
+      portal.addEventListener('pointermove',event=>{
+        const rect=portal.getBoundingClientRect();
+        const x=((event.clientX-rect.left)/Math.max(1,rect.width))*100;
+        const y=((event.clientY-rect.top)/Math.max(1,rect.height))*100;
+        portal.style.setProperty('--v28-photo-x',x.toFixed(1)+'%');
+        portal.style.setProperty('--v28-photo-y',y.toFixed(1)+'%');
+      },{passive:true});
+      portal.addEventListener('pointerleave',()=>{
+        portal.style.setProperty('--v28-photo-x','50%');
+        portal.style.setProperty('--v28-photo-y','34%');
+      },{passive:true});
+    }
   }
   if(reduced)body.classList.add('v28-reduced-motion');
 })();

@@ -170,15 +170,25 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
         uniform vec3 uBlue;uniform vec3 uCyan;uniform vec3 uLilac;
         void main(){
           vec2 p=(vUv-.5)*vec2(1.55,1.0);
-          p-=uPointer*.10;
+          vec2 cursor=uPointer*vec2(.68,.42);
+          vec2 delta=p-cursor;
+          float cursorDistance=length(delta);
+          float cursorInfluence=exp(-cursorDistance*5.4);
+          float cursorRipple=sin(cursorDistance*28.0-uTime*3.2);
+          p+=normalize(delta+vec2(.0001)) * cursorRipple * .018 * cursorInfluence;
           float r=length(p);
           float ring=exp(-abs(r-(.22+.018*sin(uTime*1.5+p.y*7.0)))*34.0);
           float glow=exp(-r*3.2);
           float sweep=.5+.5*sin((p.x*3.6+p.y*2.1-uTime*.22)*4.0);
+          float contourWave=(p.y*2.0+sin(p.x*2.6)*.18)*15.0;
+          float contour=.5+.5*sin(contourWave);
+          contour=smoothstep(.94,.995,contour);
           vec3 col=mix(uBlue,uCyan,smoothstep(-.35,.42,p.x+uPointer.x*.15));
           col=mix(col,uLilac,smoothstep(.12,.74,p.y)*.35);
           col+=uCyan*ring*.24+uLilac*glow*.09*sweep;
-          float alpha=clamp(glow*.20+ring*.14,0.0,.24);
+          col+=mix(uCyan,uLilac,.5+.5*sin(p.x*3.0))*contour*.055;
+          col+=mix(uCyan,uLilac,.5+.5*sin(cursorDistance*9.0))*cursorInfluence*.035;
+          float alpha=clamp(glow*.20+ring*.14+contour*.03,0.0,.27);
           gl_FragColor=vec4(col,alpha);
         }
       `
@@ -254,7 +264,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
 
     const progressState={value:kind==='hero'?0:.04};
     let width=1,height=1,visible=false,raf=0,disposed=false;
-    let pointerX=0,pointerY=0,dragging=false,dragYaw=0,dragPitch=0,lastPointerX=0,lastPointerY=0;
+    let pointerX=0,pointerY=0,dragging=false,dragYaw=0,dragPitch=0,dragPointerId=null;
     let motionPaused=false;
     const routeTotal=routeMesh.geometry.index?routeMesh.geometry.index.count:routeMesh.geometry.attributes.position.count;
     const resize=()=>{
@@ -308,17 +318,24 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       if(motionPaused||reduced)draw(performance.now(),true);
     };
     const pointerDown=(event)=>{
-      dragging=true;lastPointerX=event.clientX;lastPointerY=event.clientY;
-      if(host.setPointerCapture&&event.pointerId!==undefined)host.setPointerCapture(event.pointerId);
+      if(event.pointerType==='mouse'&&event.button!==0)return;
+      dragging=true;dragPointerId=event.pointerId??null;
+      if(host.setPointerCapture&&event.pointerId!==undefined){
+        try{host.setPointerCapture(event.pointerId);}catch(_error){}
+      }
     };
-    const pointerUp=()=>{
-      dragging=false;
+    const pointerUp=(event)=>{
+      if(event?.pointerId!==undefined&&dragPointerId!==null&&event.pointerId!==dragPointerId)return;
+      dragging=false;dragPointerId=null;
     };
+    const pointerLeave=()=>{if(!dragging){pointerX=0;pointerY=0;}};
     host.style.touchAction='pan-y';
     host.addEventListener('pointermove',pointer,{passive:true});
     host.addEventListener('pointerdown',pointerDown,{passive:true});
+    host.addEventListener('pointercancel',pointerUp,{passive:true});
+    host.addEventListener('lostpointercapture',pointerUp,{passive:true});
     window.addEventListener('pointerup',pointerUp,{passive:true});
-    host.addEventListener('pointerleave',()=>{if(!dragging){pointerX=0;pointerY=0;}},{passive:true});
+    host.addEventListener('pointerleave',pointerLeave,{passive:true});
     const draw=(now,staticFrame=false)=>{
       if(disposed || !width || !height) return;
       const t=now*.00035;
@@ -340,8 +357,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
         camera.position.y=.75-pointerY*.1;
       }else{
         apparel.position.y=.0+Math.sin(t*1.25)*.055*motion;
-        apparel.rotation.y+=Math.sin(t*.72)*.0009*motion;
-        apparel.rotation.y+=dragYaw*.0009;
+        apparel.rotation.y=.08+smooth(.12,.9,progressState.value)*5.35+dragYaw+Math.sin(t*.72)*.0009*motion;
         apparel.rotation.x=dragPitch;
         halo.rotation.z+=.0023*motion;
         scan.rotation.z-=.0018*motion;
@@ -388,7 +404,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     resize();
     setProgress(progressState.value);
     if(reduced) draw(performance.now(),true);
-    return {setProgress,resize,dispose:()=>{disposed=true;stop();observer.disconnect();if(resizeObserver)resizeObserver.disconnect();else window.removeEventListener('resize',resize);window.removeEventListener('pointerup',pointerUp);renderer.dispose();worldField.geometry.dispose();worldShader.dispose();canvas.remove();}};
+    return {setProgress,resize,dispose:()=>{disposed=true;stop();observer.disconnect();if(resizeObserver)resizeObserver.disconnect();else window.removeEventListener('resize',resize);window.removeEventListener('pointerup',pointerUp);host.removeEventListener('pointermove',pointer);host.removeEventListener('pointerdown',pointerDown);host.removeEventListener('pointercancel',pointerUp);host.removeEventListener('lostpointercapture',pointerUp);host.removeEventListener('pointerleave',pointerLeave);renderer.dispose();worldField.geometry.dispose();worldShader.dispose();canvas.remove();}};
   };
 
   const storyHost=document.querySelector('.signal-visual-shell');

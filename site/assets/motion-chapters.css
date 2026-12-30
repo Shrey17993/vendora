@@ -55,3 +55,42 @@ body.brand-home .signal-visual-topline{position:relative;z-index:7}
 @media(prefers-reduced-motion:reduce){.v28-marquee-track{animation:none!important;transform:none!important}.v28-arch-divider span{box-shadow:none!important}.v28-motion-toggle{display:none!important}.v28-char{transform:none!important;opacity:1!important}.v28-scene-hint{display:none!important}}
 .v28-motion-paused *, .v28-motion-paused *:before, .v28-motion-paused *:after{animation-play-state:paused!important}
 body.brand-home .site-header{z-index:125}body.brand-home.menu-open .site-header{background:rgba(4,7,15,.9)!important}body.brand-home.menu-open .nav-cta{opacity:0;pointer-events:none}
+
+
+/* Retailer image as a restrained portal: the arch reveals the real store, not a generic card. */
+body.brand-home .retailer-photo{
+  isolation:isolate!important;
+  clip-path:inset(13% 10% 0 round 50% 50% 3px 3px / 24% 24% 3px 3px);
+  transform:translate3d(0,22px,0) scale(.985);
+  transition:clip-path .95s cubic-bezier(.2,.85,.2,1),transform .95s cubic-bezier(.2,.85,.2,1),filter .6s ease;
+  filter:saturate(.78) contrast(1.04);
+}
+body.brand-home .retailer-photo.is-portal-open{
+  clip-path:inset(0 0 0 round 50% 50% 3px 3px / 24% 24% 3px 3px);
+  transform:translate3d(0,0,0) scale(1);
+  filter:saturate(.96) contrast(1.06);
+}
+body.brand-home .retailer-photo::before{
+  content:"";position:absolute;z-index:1;inset:12px;pointer-events:none;
+  border:1px solid rgba(20,200,235,.38);
+  border-radius:inherit;
+  background:radial-gradient(260px circle at var(--v28-photo-x,50%) var(--v28-photo-y,34%),rgba(20,200,235,.16),transparent 72%);
+  box-shadow:inset 0 0 45px rgba(0,97,254,.12);
+  opacity:.34;transition:opacity .45s ease,border-color .45s ease;
+}
+body.brand-home .retailer-photo.is-portal-open::before{opacity:.88;animation:v28-portal-breathe 8s ease-in-out infinite}
+body.brand-home .retailer-photo::after{z-index:0}
+body.brand-home .retailer-photo .photo-tag{z-index:2}
+@keyframes v28-portal-breathe{
+  0%,100%{box-shadow:inset 0 0 28px rgba(0,97,254,.12);border-color:rgba(20,200,235,.3)}
+  50%{box-shadow:inset 0 0 68px rgba(20,200,235,.2);border-color:rgba(200,175,240,.58)}
+}
+body.v28-motion-paused .retailer-photo::before{animation-play-state:paused!important}
+@media(max-width:900px){
+  body.brand-home .retailer-photo{clip-path:inset(8% 5% 0 round 50% 50% 3px 3px / 20% 20% 3px 3px)}
+  body.brand-home .retailer-photo.is-portal-open{clip-path:inset(0 0 0 round 50% 50% 3px 3px / 20% 20% 3px 3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.brand-home .retailer-photo,body.brand-home .retailer-photo.is-portal-open{clip-path:none!important;transform:none!important;transition:none!important;filter:none!important}
+  body.brand-home .retailer-photo::before{animation:none!important;opacity:.3}
+}

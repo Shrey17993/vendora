@@ -2,9 +2,32 @@
 "use strict";
 const byId=id=>document.getElementById(id);
 const menu=byId("menuToggle"),nav=byId("navLinks"),header=byId("header");
-function closeMenu(open){if(nav)nav.classList.toggle("open",open);document.body.classList.toggle("menu-open",open);if(menu){menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");}}
-if(menu)menu.addEventListener("click",()=>closeMenu(menu.getAttribute("aria-expanded")!=="true"));
-if(nav)nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>closeMenu(false)));
+const menuFocusables=()=>nav?[...nav.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=="hidden"):[];
+function closeMenu(open,restoreFocus=false){
+ if(nav)nav.classList.toggle("open",open);
+ document.body.classList.toggle("menu-open",open);
+ if(menu){menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");}
+ if(!open&&restoreFocus&&menu)menu.focus({preventScroll:true});
+}
+if(menu)menu.addEventListener("click",()=>{
+ const opening=menu.getAttribute("aria-expanded")!=="true";
+ closeMenu(opening);
+ if(opening)requestAnimationFrame(()=>menuFocusables()[0]?.focus({preventScroll:true}));
+ else menu.focus({preventScroll:true});
+});
+if(nav){
+ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>closeMenu(false)));
+ document.addEventListener("keydown",event=>{
+  if(menu?.getAttribute("aria-expanded")!=="true")return;
+  if(event.key==="Escape"){event.preventDefault();closeMenu(false,true);return;}
+  if(event.key!=="Tab")return;
+  const items=menuFocusables();if(!items.length)return;
+  const first=items[0],last=items[items.length-1];
+  if(!nav.contains(document.activeElement)){event.preventDefault();first.focus();return;}
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ });
+}
 window.addEventListener("scroll",()=>{if(header)header.classList.toggle("scrolled",window.scrollY>24);},{passive:true});
 
 const panes=[byId("studio-brief"),byId("studio-matches"),byId("studio-trial"),byId("studio-locate")];
