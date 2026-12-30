@@ -55,7 +55,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     ].map(p=>new THREE.Vector3(...p));
     const seam = new THREE.Line(new THREE.BufferGeometry().setFromPoints(seamPoints),seamMat);
     group.add(seam);
-    const buttonMat = mat(0x6f8062,.25,.3,0x273b22,.18);
+    const buttonMat = mat(0x6687c7,.25,.3,0x203c91,.24);
     for(let i=0;i<4;i++){
       const button = new THREE.Mesh(new THREE.SphereGeometry(.025,12,10),buttonMat);
       button.position.set(0,.52-i*.23,.092);group.add(button);
@@ -90,7 +90,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     for(let i=0;i<3;i++){
       const shelf=cylinder(.018,1.95,steel,16);shelf.rotation.z=Math.PI/2;shelf.position.set(0,-.35+i*.44,-.12);group.add(shelf);
     }
-    const rackGlow = new THREE.Mesh(new THREE.BoxGeometry(1.7,.035,.12),new THREE.MeshBasicMaterial({color:0xd9ee8d,transparent:true,opacity:.05}));
+    const rackGlow = new THREE.Mesh(new THREE.BoxGeometry(1.7,.035,.12),new THREE.MeshBasicMaterial({color:0x14c8eb,transparent:true,opacity:.05}));
     rackGlow.position.set(0,top-.13,-.08);group.add(rackGlow);
     const back = new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.8),new THREE.MeshBasicMaterial({color:0x172746,transparent:true,opacity:.24,side:THREE.DoubleSide}));
     back.position.set(0,.15,-.36);group.add(back);
