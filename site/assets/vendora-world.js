@@ -151,6 +151,37 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     };
     const entrance=marker(-2.82,1.16,0xffafa5);
     const destination=marker(2.63,-1.05,0x14c8eb);
+    const makeTag=(title,subtitle,color)=>{
+      const canvas=document.createElement('canvas');
+      canvas.width=512;canvas.height=128;
+      const ctx=canvas.getContext('2d');
+      if(!ctx)return null;
+      const radius=18;
+      ctx.beginPath();ctx.moveTo(radius,0);ctx.lineTo(512-radius,0);ctx.quadraticCurveTo(512,0,512,radius);
+      ctx.lineTo(512,128-radius);ctx.quadraticCurveTo(512,128,512-radius,128);ctx.lineTo(radius,128);
+      ctx.quadraticCurveTo(0,128,0,128-radius);ctx.lineTo(0,radius);ctx.quadraticCurveTo(0,0,radius,0);ctx.closePath();
+      ctx.fillStyle='rgba(4,9,20,.9)';ctx.fill();
+      ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
+      ctx.fillStyle=color;ctx.font='700 31px Arial,sans-serif';ctx.textBaseline='middle';
+      ctx.fillText(title,26,43);
+      ctx.fillStyle='#e7efff';ctx.font='500 19px Arial,sans-serif';
+      ctx.fillText(subtitle,26,88);
+      const texture=new THREE.CanvasTexture(canvas);
+      texture.colorSpace=THREE.SRGBColorSpace;
+      const material=new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false,opacity:.88});
+      const sprite=new THREE.Sprite(material);
+      sprite.scale.set(1.05,.265,1);sprite.renderOrder=6;
+      group.add(sprite);
+      return {sprite,material,texture};
+    };
+    const tags=[
+      makeTag('ENTRY','START / FLOOR 01','#ffafa5'),
+      makeTag('AISLE 04','ZONE B03 / MAIN PATH','#14c8eb'),
+      makeTag('RACK 03','DESTINATION / VERIFIED MAP','#c8aff0')
+    ].filter(Boolean);
+    tags[0]?.sprite.position.set(-2.18,-.79,1.14);
+    tags[1]?.sprite.position.set(-.18,-.79,.68);
+    tags[2]?.sprite.position.set(2.1,-.76,-1.37);
     const points=[[-2.82,-1.245,1.16],[-2.15,-1.242,1.16],[-1.62,-1.242,.72],[-.72,-1.242,.72],[.22,-1.242,.72],[1.08,-1.242,.15],[1.82,-1.242,-.5],[2.63,-1.242,-1.05]].map(p=>new THREE.Vector3(...p));
     const curve=new THREE.CatmullRomCurve3(points);
     const routeMaterial=new THREE.MeshBasicMaterial({color:0x14c8eb,transparent:true,opacity:.88,depthWrite:false});
@@ -159,7 +190,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     pulse.position.copy(curve.getPointAt(.001));group.add(pulse);
     scene.add(group);
     const routeTotal=route.geometry.index?route.geometry.index.count:route.geometry.attributes.position.count;
-    return {group,route,curve,routeTotal,entrance,destination,pulse};
+    return {group,route,curve,routeTotal,entrance,destination,pulse,tags};
   };
 
   const createWorld = (host,kind) => {
@@ -357,6 +388,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
         storeFloor.destination.node.scale.setScalar(.62+smooth(.66,.98,q)*.38);
         storeFloor.destination.beacon.material.opacity=.12+smooth(.58,.95,q)*.34;
         storeFloor.destination.ring.material.opacity=.35+smooth(.62,.96,q)*.6;
+        if(storeFloor.tags[0])storeFloor.tags[0].material.opacity=.48+smooth(.04,.28,q)*.42;
+        if(storeFloor.tags[1])storeFloor.tags[1].material.opacity=.12+smooth(.16,.55,q)*.8;
+        if(storeFloor.tags[2])storeFloor.tags[2].material.opacity=.08+smooth(.58,.9,q)*.86;
       }
       rackData.rackGlow.material.opacity=.04+smooth(.48,.86,q)*.42;
       worldShader.uniforms.uPointer.value.set(pointerX,pointerY);
@@ -463,7 +497,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     resize();
     setProgress(progressState.value);
     if(reduced) draw(performance.now(),true);
-    return {setProgress,resize,dispose:()=>{disposed=true;stop();observer.disconnect();if(resizeObserver)resizeObserver.disconnect();else window.removeEventListener('resize',resize);window.removeEventListener('pointerup',pointerUp);host.removeEventListener('pointermove',pointer);host.removeEventListener('pointerdown',pointerDown);host.removeEventListener('pointercancel',pointerUp);host.removeEventListener('lostpointercapture',pointerUp);host.removeEventListener('pointerleave',pointerLeave);renderer.dispose();worldField.geometry.dispose();worldShader.dispose();if(storeFloor){storeFloor.group.traverse(object=>{if(object.geometry)object.geometry.dispose();if(object.material){if(Array.isArray(object.material))object.material.forEach(material=>material.dispose());else object.material.dispose();}});}canvas.remove();}};
+    return {setProgress,resize,dispose:()=>{disposed=true;stop();observer.disconnect();if(resizeObserver)resizeObserver.disconnect();else window.removeEventListener('resize',resize);window.removeEventListener('pointerup',pointerUp);host.removeEventListener('pointermove',pointer);host.removeEventListener('pointerdown',pointerDown);host.removeEventListener('pointercancel',pointerUp);host.removeEventListener('lostpointercapture',pointerUp);host.removeEventListener('pointerleave',pointerLeave);renderer.dispose();worldField.geometry.dispose();worldShader.dispose();if(storeFloor){storeFloor.group.traverse(object=>{if(object.geometry)object.geometry.dispose();if(object.material){if(Array.isArray(object.material))object.material.forEach(material=>{if(material.map)material.map.dispose();material.dispose();});else{if(object.material.map)object.material.map.dispose();object.material.dispose();}}});}canvas.remove();}};
   };
 
   const storyHost=document.querySelector('.signal-visual-shell');
