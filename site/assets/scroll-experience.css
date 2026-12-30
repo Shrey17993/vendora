@@ -27,7 +27,7 @@ body.se-motion-ready .se-image-reveal.se-visible{clip-path:inset(0)}
 .se-chapter{scroll-margin-top:100px;--se-chapter-progress:0}
 .se-draw-track{position:relative}
 .se-draw-track:before{
-  content:"";position:absolute;left:0;right:auto;top:-1px;width:calc(var(--se-line-progress,0)*100%);
+  content:"";position:absolute;left:0;right:auto;top:-1px;width:var(--se-line-progress,0%);
   height:2px;background:var(--premium-accent,#604840);pointer-events:none;z-index:2
 }
 .se-chapter-rail{
@@ -76,7 +76,7 @@ body.brand-home .value-grid.se-draw-track{background-image:none}
 body.brand-home .journey-five.se-draw-track:before,
 body.brand-showcase .steps.se-draw-track:before,
 body.brand-home .value-grid.se-draw-track:before{top:-1px}
-body.se-motion-paused .se-reveal{transition:none!important}
+body.se-motion-paused .se-reveal{opacity:1!important;clip-path:none!important;transform:none!important;transition:none!important;will-change:auto}
 body.se-motion-paused .se-chapter-rail button,
 body.se-motion-paused .se-draw-track:before{transition:none!important}
 @media(max-width:1100px){

@@ -27,7 +27,40 @@
   let fill=progress.querySelector('span');
   if(!fill){fill=document.createElement('span');progress.append(fill);}
 
+  const curatedChapterSelectors={
+    home:[
+      ['#top','THE PROMISE'],
+      ['#platform','THE STORE GRAPH'],
+      ['#experience','LIVE WALKTHROUGH'],
+      ['#difference','THE HANDOFF'],
+      ['#capabilities','OPERATING LAYER'],
+      ['#pilot','FIRST-STORE PILOT']
+    ],
+    investors:[
+      ['.subpage-hero','THE THESIS'],
+      ['.subpage-content','THE WEDGE'],
+      ['.subpage-content > .investor-expansion[aria-labelledby="expansion-title"]','NETWORK PATH'],
+      ['.investor-market','INDIA MARKET'],
+      ['.model-section','COMMERCIAL MODEL'],
+      ['.investor-risk-grid','EXECUTION RISKS']
+    ],
+    showcase:[
+      ['main > .hero','THE PRODUCT'],
+      ['.routes','CHOOSE THE JOURNEY','section'],
+      ['#journey','THE FIVE-MINUTE TOUR'],
+      ['.evidence','WHAT IS REAL TODAY','section']
+    ]
+  };
   const getDirectChapters=()=>{
+    const curated=(curatedChapterSelectors[page]||[]).map(([selector,label,container])=>{
+      const match=main.querySelector(selector);
+      const node=container?match?.closest(container):match;
+      if(!node||node.hidden||node.closest('[hidden]'))return null;
+      node.dataset.scrollLabel=label;
+      return node;
+    }).filter((node,index,nodes)=>node&&nodes.indexOf(node)===index);
+    if(curated.length>=2)return curated;
+    if(body.classList.contains('brand-kiosk'))return [];
     const found=Array.from(main.children).filter(node=>{
       if(node.hidden||node.hasAttribute('hidden')||node.getAttribute('aria-hidden')==='true')return false;
       if(node.tagName==='SECTION')return true;
@@ -53,11 +86,11 @@
 
   const chapterTitle=(node,index)=>{
     const heading=node.querySelector('h1,h2,h3,.section-title,.section-kicker,.kicker,.eyebrow');
-    return clean(heading?.textContent)||('Chapter '+String(index+1).padStart(2,'0'));
+    return clean(node.dataset.scrollLabel)||clean(heading?.textContent)||('Chapter '+String(index+1).padStart(2,'0'));
   };
 
   let rail=null,railButtons=[],count=null;
-  const railEligible=chapters.length>=4&&['home','showcase','investors','kiosk'].includes(page);
+  const railEligible=chapters.length>=4&&['home','showcase','investors'].includes(page);
   if(railEligible){
     rail=document.createElement('nav');
     rail.className='se-chapter-rail';
@@ -74,6 +107,17 @@
       button.append(text);
       button.addEventListener('click',()=>{
         chapter.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+      });
+      button.addEventListener('keydown',event=>{
+        const current=railButtons.indexOf(button);
+        let next=current;
+        if(event.key==='ArrowDown'||event.key==='ArrowRight')next=Math.min(railButtons.length-1,current+1);
+        else if(event.key==='ArrowUp'||event.key==='ArrowLeft')next=Math.max(0,current-1);
+        else if(event.key==='Home')next=0;
+        else if(event.key==='End')next=railButtons.length-1;
+        else return;
+        event.preventDefault();
+        railButtons[next]?.focus();
       });
       rail.append(button);
       return button;
@@ -191,7 +235,7 @@
     drawTracks.forEach(node=>{
       const rect=node.getBoundingClientRect();
       const p=clamp((vh*.86-rect.top)/Math.max(1,vh*.86+rect.height*.12),0,1);
-      node.style.setProperty('--se-line-progress',p.toFixed(4));
+      node.style.setProperty('--se-line-progress',(p*100).toFixed(2)+'%');
     });
   };
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};

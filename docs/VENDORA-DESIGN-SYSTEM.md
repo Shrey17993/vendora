@@ -63,3 +63,8 @@ The 48 design references are treated as disciplines, not templates to copy:
 - Ghost, Raycast, Gumroad, Simply Chocolate, Species in Pieces, Scout Motors and Diageo inform distinctive brand storytelling without sacrificing clarity.
 
 Do not copy another studio's source, artwork, logo or exact composition. VENDORA's product journey and brand identity remain original.
+
+
+## Individual reference review
+
+The complete one-by-one translation of all 48 supplied entries is in [VENDORA-REFERENCE-REVIEW.md](./VENDORA-REFERENCE-REVIEW.md), including the VENDORA adaptation and guardrail for each reference, plus the motion budget and intended homepage, showcase and investor narratives.

@@ -193,5 +193,15 @@ assert.match(scrollCss,/prefers-reduced-motion/);
 assert.match(scrollJs,/IntersectionObserver/);
 assert.match(scrollJs,/vendora:motion-toggle/);
 assert.match(scrollJs,/scrollIntoView/);
+
+assert.match(scrollJs,/curatedChapterSelectors/);
+assert.match(scrollJs,/THE STORE GRAPH/);
+assert.match(scrollJs,/INDIA MARKET/);
+assert.match(scrollJs,/THE FIVE-MINUTE TOUR/);
+assert.match(scrollJs,/ArrowDown/);
+assert.match(scrollJs,/ArrowUp/);
+assert.match(scrollJs,/p\*100/);
+assert.match(scrollCss,/width:var\(--se-line-progress,0%\)/);
+assert.match(scrollCss,/body\.se-motion-paused \.se-reveal\{opacity:1!important/);
 for(const p of premiumPages){assert.ok(read(p).includes("/assets/scroll-experience.css?v=20261230-scroll1"),`Scroll experience stylesheet missing from ${p}`);assert.ok(read(p).includes("/assets/scroll-experience.js?v=20261230-scroll1"),`Scroll experience script missing from ${p}`);}
 console.log("VENDORA smoke checks passed.");
