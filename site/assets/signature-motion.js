@@ -110,37 +110,7 @@
     }));
   }
 
-  const groups = [
-    '.route', '.step', '.evidence article', '.journey-step', '.value-card',
-    '.trust-card', '.spectrum-card', '.capability-card', '.retailer-point',
-    '.pilot-step', '.pilot-metrics > div', '.faq-list details', '.connected-item', '.metric', '.panel', '.auth-card',
-    '.investor-card', '.tam-market-card', '.investor-expansion-grid article', '.tam-problem-grid article', '.investor-risk-grid article', '.privacy-block'
-  ];
-  const animated = new Set(document.querySelectorAll('.reveal'));
-  groups.forEach((selector) => document.querySelectorAll(selector).forEach((node) => {
-    node.classList.add('motion-reveal');
-    animated.add(node);
-  }));
-
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduced && 'IntersectionObserver' in window) {
-    document.body.classList.add('motion-ready');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
-    animated.forEach((node) => {
-      const siblings = node.parentElement ? Array.from(node.parentElement.children) : [];
-      const index = siblings.indexOf(node);
-      if (index >= 0 && index < 5) node.style.transitionDelay = (index * 70) + 'ms';
-      observer.observe(node);
-    });
-  } else {
-    animated.forEach((node) => node.classList.add('is-visible'));
-  }
+  // Scroll reveals are owned by scroll-experience.js so sections animate once.
 
   const sections = Array.from(document.querySelectorAll('main section[id]'));
   const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));

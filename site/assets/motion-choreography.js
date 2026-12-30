@@ -29,18 +29,7 @@
     }
   }
 
-  if (!reduced && 'IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in-view');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: .25, rootMargin: '0px 0px -24px 0px' });
-    document.querySelectorAll('.journey-five .journey-step, .store-graph').forEach((node) => revealObserver.observe(node));
-  } else {
-    document.querySelectorAll('.journey-five .journey-step, .store-graph').forEach((node) => node.classList.add('is-in-view'));
-  }
+  // Reveal choreography is centralised in scroll-experience.js.
 
   const after = document.querySelector('.transform-after');
   const product = after?.querySelector('.transform-product-card');

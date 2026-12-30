@@ -25,6 +25,8 @@ for(const p of [
   "site/assets/workspace-switcher.js",
   "site/assets/brand-system.css",
   "site/assets/prism-palette.css",
+  "site/assets/scroll-experience.css",
+  "site/assets/scroll-experience.js",
   "site/assets/shopper-studio.js",
   "site/assets/vendora-data.js",
   "supabase/functions/vendora-api/index.ts",
@@ -184,4 +186,12 @@ assert.match(premiumCss,/\.value-grid\.system-grid/);
 assert.match(premiumCss,/\.transform-map-grid/);
 assert.match(premiumCss,/@media\(max-width:430px\)/);
 
+const scrollCss=read("site/assets/scroll-experience.css");
+const scrollJs=read("site/assets/scroll-experience.js");
+assert.match(scrollCss,/se-chapter-rail/);
+assert.match(scrollCss,/prefers-reduced-motion/);
+assert.match(scrollJs,/IntersectionObserver/);
+assert.match(scrollJs,/vendora:motion-toggle/);
+assert.match(scrollJs,/scrollIntoView/);
+for(const p of premiumPages){assert.ok(read(p).includes("/assets/scroll-experience.css?v=20261230-scroll1"),`Scroll experience stylesheet missing from ${p}`);assert.ok(read(p).includes("/assets/scroll-experience.js?v=20261230-scroll1"),`Scroll experience script missing from ${p}`);}
 console.log("VENDORA smoke checks passed.");

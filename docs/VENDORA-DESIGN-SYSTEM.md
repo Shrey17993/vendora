@@ -40,7 +40,7 @@ Motion is the supporting layer, never the identity:
 - Kinetic typography is limited to the primary hero statement.
 - Scroll choreography explains the shopper-to-rack journey.
 - The 3D garment, store route and rack scene use neutral fabric, warm metal and one muted accent.
-- Hover states are short, weighted and meaningful; do not apply tilt to every content card.
+- Hover states are short, weighted and meaningful; do not apply tilt to every content card.\n- Never hijack scroll, force scroll snapping or make important controls wait for an animation.\n- All chapter reveals fall back to visible content when JavaScript or motion support is unavailable.
 - Respect `prefers-reduced-motion`; motion must never delay product actions, form submission or workspace operations.
 
 ## Product truth and visual disclosure

@@ -53,17 +53,4 @@
     steps.forEach(step=>step.classList.add('is-past'));
     return;
   }
-  // Touch devices get the same scroll-led depth without pointer-only effects.
-  const revealTargets=document.querySelectorAll('.journey-step,.value-card,.trust-card,.connected-item');
-  if('IntersectionObserver'in window){
-    const io=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-    revealTargets.forEach(el=>io.observe(el));
-  }
 })();

@@ -119,30 +119,7 @@
       if (image) gsap.to(image,{yPercent:9,scale:1.12,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.7}});
     }
 
-    // One shared reveal vocabulary across marketing pages and product workspaces.
-    const selectors = [
-      '.journey-heading > *','.journey-step','.signal-story-head > *','.v28-marquee','.v28-arch-divider',
-      '.full-experience-head > *','.value-card','.trust-card','.connected-item',
-      '.retailer-point','.pilot-step','.faq-list details',
-      '.subpage-hero .section-kicker','.subpage-hero h1','.subpage-hero> .wrap>p',
-      '.route','.step','.evidence article','.investor-card','.tam-market-card',
-      '.tam-model','.privacy-block','.brand-cloud .intro > *',
-      '.brand-cloud .auth-card','.brand-associate .associate-panel',
-      '.brand-console .view.active > .panel','.brand-showcase .route'
-    ];
-    const nodes = new Set();
-    selectors.forEach(sel=>document.querySelectorAll(sel).forEach(n=>{
-      if(n.closest('[hidden]') || n.matches('.reveal')) return;
-      nodes.add(n);
-    }));
-    nodes.forEach((node,index)=>{
-      node.classList.add('v26-revealed');
-      const delay = Math.min(index%5,4)*.055;
-      gsap.fromTo(node,{autoAlpha:0,y:34,rotateX:2,transformPerspective:900},{
-        autoAlpha:1,y:0,rotateX:0,duration:.95,delay,ease:'power4.out',
-        scrollTrigger:{trigger:node,start:'top 88%',once:true}
-      });
-    });
+    // Page-wide chapter reveals are handled by scroll-experience.js.
 
     // The visual stays anchored while the five chapters scroll past it.
     if (story && steps.length) {
@@ -172,23 +149,11 @@
         scrollTrigger:{trigger:image.parentElement||image,start:'top bottom',end:'bottom top',scrub:.8}});
     });
 
-    // Fine-pointer tilt, limited to interactive surfaces.
-    if (fine) {
-      document.querySelectorAll('.route,.investor-card,.value-card,.trust-card,.catalog-card').forEach(card=>{
-        card.addEventListener('pointermove',event=>{
-          const r=card.getBoundingClientRect();
-          const nx=(event.clientX-r.left)/Math.max(1,r.width)-.5;
-          const ny=(event.clientY-r.top)/Math.max(1,r.height)-.5;
-          gsap.to(card,{rotateY:nx*4,rotateX:-ny*4,transformPerspective:900,duration:.35,overwrite:true});
-        });
-        card.addEventListener('pointerleave',()=>gsap.to(card,{rotateX:0,rotateY:0,duration:.55,ease:'power3.out',overwrite:true}));
-      });
-    }
+    // Keep cards stable; scroll and story movement carry the visual pacing.
     requestAnimationFrame(()=>ScrollTrigger.refresh());
     window.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
   } else {
     // A stable, fully visible experience when motion is reduced or GSAP cannot load.
-    document.querySelectorAll('.reveal,.motion-reveal').forEach(n=>n.classList.add('is-visible'));
     if (story) {
       const update = () => {
         const rect=story.getBoundingClientRect();
