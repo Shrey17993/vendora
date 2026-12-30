@@ -44,11 +44,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     const geo = new THREE.ExtrudeGeometry(shape,{depth:.12,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.035,bevelThickness:.025,curveSegments:14});
     geo.translate(0,0,-.06);
     const cloth = new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({
-      color:0xdacbb1,metalness:.06,roughness:.48,clearcoat:.28,clearcoatRoughness:.6
+      color:0xbecbff,metalness:.08,roughness:.38,clearcoat:.28,clearcoatRoughness:.6
     }));
     cloth.castShadow=true;cloth.receiveShadow=true;group.add(cloth);
 
-    const seamMat = new THREE.LineBasicMaterial({color:0x8d9b79,transparent:true,opacity:.82});
+    const seamMat = new THREE.LineBasicMaterial({color:0x7597ff,transparent:true,opacity:.82});
     const seamPoints = [
       [-.34,1.02,.075],[-.52,.57,.075],[-.39,.46,.075],[-.39,-.82,.075],
       [0,-.82,.075],[.39,-.82,.075],[.39,.46,.075],[.52,.57,.075],[.34,1.02,.075]
@@ -60,7 +60,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       const button = new THREE.Mesh(new THREE.SphereGeometry(.025,12,10),buttonMat);
       button.position.set(0,.52-i*.23,.092);group.add(button);
     }
-    const collar = new THREE.Mesh(new THREE.TorusGeometry(.145,.012,8,44),mat(0xf0e1c4,.12,.5));
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(.145,.012,8,44),mat(0xe8edff,.12,.5));
     collar.position.set(0,1.055,.086);group.add(collar);
     group.scale.setScalar(scale);
     return group;
@@ -68,7 +68,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
 
   const makeHanger = () => {
     const group = new THREE.Group();
-    const hangerMat = mat(0xb1a17f,.72,.29);
+    const hangerMat = mat(0xc5d2f3,.78,.24);
     addTube(group,[[-.55,1.14,0],[-.31,1.29,0],[0,1.42,0],[.31,1.29,0],[.55,1.14,0]],.018,hangerMat,56);
     addTube(group,[[0,1.42,0],[0,1.58,0],[.06,1.68,0],[.16,1.63,0]],.014,hangerMat,26);
     return group;
@@ -76,8 +76,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
 
   const makeRack = () => {
     const group = new THREE.Group();
-    const steel = mat(0x5e7160,.78,.28,0x111f14,.25);
-    const glow = new THREE.MeshStandardMaterial({color:0x9bb66b,metalness:.42,roughness:.28,emissive:0x526e37,emissiveIntensity:.8});
+    const steel = mat(0x687895,.82,.25,0x101a36,.28);
+    const glow = new THREE.MeshStandardMaterial({color:0x14c8eb,metalness:.48,roughness:.24,emissive:0x087bba,emissiveIntensity:.8});
     const left=-.98,right=.98,bottom=-1.2,top=1.56;
     [-.98,.98].forEach(x=>{
       const post=cylinder(.027,2.92,steel,24);post.position.set(x,.18,-.1);group.add(post);
@@ -92,7 +92,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     }
     const rackGlow = new THREE.Mesh(new THREE.BoxGeometry(1.7,.035,.12),new THREE.MeshBasicMaterial({color:0xd9ee8d,transparent:true,opacity:.05}));
     rackGlow.position.set(0,top-.13,-.08);group.add(rackGlow);
-    const back = new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.8),new THREE.MeshBasicMaterial({color:0x183020,transparent:true,opacity:.2,side:THREE.DoubleSide}));
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.8),new THREE.MeshBasicMaterial({color:0x172746,transparent:true,opacity:.24,side:THREE.DoubleSide}));
     back.position.set(0,.15,-.36);group.add(back);
     return {group,rackGlow,glow};
   };
@@ -108,7 +108,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     }
     const geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-    const points=new THREE.Points(geo,new THREE.PointsMaterial({color:0xd9ee8d,size:.018,transparent:true,opacity:.48,depthWrite:false,sizeAttenuation:true}));
+    const points=new THREE.Points(geo,new THREE.PointsMaterial({color:0xaabaff,size:.018,transparent:true,opacity:.48,depthWrite:false,sizeAttenuation:true}));
     scene.add(points);
     return {points,speeds};
   };
@@ -135,19 +135,19 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.15:1.55));
 
     const scene=new THREE.Scene();
-    scene.fog=new THREE.FogExp2(0x07100a,.042);
+    scene.fog=new THREE.FogExp2(0x080d1b,.038);
     const camera=new THREE.PerspectiveCamera(kind==='hero'?34:37,1,.1,70);
     camera.position.set(kind==='hero'?.12:.12,kind==='hero'?.75:.65,kind==='hero'?7.0:8.4);
     camera.lookAt(0,.12,0);
 
-    scene.add(new THREE.HemisphereLight(0xdde9c9,0x17241a,1.45));
+    scene.add(new THREE.HemisphereLight(0xe2eaff,0x172342,1.5));
     scene.add(new THREE.AmbientLight(0xffffff,.52));
-    const key=new THREE.SpotLight(0xf0d9ad,kind==='hero'?90:110,24,Math.PI/5,.52,1.2);
+    const key=new THREE.SpotLight(0xdce7ff,kind==='hero'?96:116,24,Math.PI/5,.52,1.2);
     key.position.set(-3.7,5.4,5.2);key.target.position.set(-.25,.3,0);scene.add(key,key.target);
-    const rim=new THREE.PointLight(0xb7d87a,35,15,2);rim.position.set(2.7,1.7,2.8);scene.add(rim);
-    const fill=new THREE.PointLight(0xd8b57c,20,12,2);fill.position.set(-3,-.4,2);scene.add(fill);
+    const rim=new THREE.PointLight(0x14c8eb,38,15,2);rim.position.set(2.7,1.7,2.8);scene.add(rim);
+    const fill=new THREE.PointLight(0xc8aff0,23,12,2);fill.position.set(-3,-.4,2);scene.add(fill);
 
-    const floorGrid=new THREE.GridHelper(16,40,0x8ca56d,0x334b35);
+    const floorGrid=new THREE.GridHelper(16,40,0x537cff,0x243353);
     floorGrid.position.y=-1.33;
     floorGrid.material.transparent=true;floorGrid.material.opacity=.17;
     scene.add(floorGrid);
@@ -164,16 +164,20 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     rack.position.set(kind==='hero'?1.45:1.45,0,-.28);
     scene.add(rack);
 
-    const halo=new THREE.Mesh(new THREE.TorusGeometry(1.38,.012,10,100),new THREE.MeshBasicMaterial({color:0xd9ee8d,transparent:true,opacity:.5}));
+    const halo=new THREE.Mesh(new THREE.TorusGeometry(1.38,.012,10,100),new THREE.MeshBasicMaterial({color:0x0061fe,transparent:true,opacity:.62}));
     halo.position.set(kind==='hero'?-.05:-1.3,.12,.0);
     scene.add(halo);
-    const scan=new THREE.Mesh(new THREE.TorusGeometry(1.56,.008,8,100),new THREE.MeshBasicMaterial({color:0xd8b57c,transparent:true,opacity:.28}));
+    const scan=new THREE.Mesh(new THREE.TorusGeometry(1.56,.008,8,100),new THREE.MeshBasicMaterial({color:0xc8aff0,transparent:true,opacity:.36}));
     scan.scale.set(1,.62,1);scan.position.set(kind==='hero'?-.05:-1.3,.12,-.08);scene.add(scan);
 
-    const nodeMat=new THREE.MeshStandardMaterial({color:0xd9ee8d,emissive:0x526b2d,emissiveIntensity:1.15,metalness:.35,roughness:.25});
+    const nodePalette=[0xffafa5,0xc8aff0,0x0061fe,0x14c8eb,0xb4dc19];
     const nodes=[];
     [[-2.65,.4,.1],[-1.3,.95,.0],[.12,1.32,-.18],[1.9,.7,-.35],[2.8,-.4,-.25]].forEach((p,i)=>{
-      const node=new THREE.Mesh(new THREE.SphereGeometry(i===4?.085:.055,18,14),nodeMat.clone());
+      const color=nodePalette[i];
+      const nodeMaterial=new THREE.MeshStandardMaterial({
+        color,emissive:color,emissiveIntensity:.72,metalness:.35,roughness:.24
+      });
+      const node=new THREE.Mesh(new THREE.SphereGeometry(i===4?.085:.055,18,14),nodeMaterial);
       node.position.set(...p);scene.add(node);nodes.push(node);
     });
     const pathPoints=[
@@ -185,19 +189,19 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
       new THREE.Vector3(2.7,-.35,-.2)
     ];
     const route=new THREE.CatmullRomCurve3(pathPoints);
-    const routeMesh=new THREE.Mesh(new THREE.TubeGeometry(route,120,.009,8,false),new THREE.MeshBasicMaterial({color:0xb4ce76,transparent:true,opacity:.42}));
+    const routeMesh=new THREE.Mesh(new THREE.TubeGeometry(route,120,.009,8,false),new THREE.MeshBasicMaterial({color:0x14c8eb,transparent:true,opacity:.58}));
     scene.add(routeMesh);
-    const runner=new THREE.Mesh(new THREE.SphereGeometry(.042,16,12),new THREE.MeshBasicMaterial({color:0xf5dfaa}));
+    const runner=new THREE.Mesh(new THREE.SphereGeometry(.042,16,12),new THREE.MeshBasicMaterial({color:0xf4f7ff}));
     scene.add(runner);
     const particleData=makeParticles(scene,mobile?120:250);
 
     const locator=new THREE.Group();
-    const locatorCore=new THREE.Mesh(new THREE.SphereGeometry(.13,20,16),new THREE.MeshStandardMaterial({color:0xd9ee8d,emissive:0x8ba94b,emissiveIntensity:1.5,metalness:.2,roughness:.3}));
-    const locatorRing=new THREE.Mesh(new THREE.TorusGeometry(.25,.012,8,44),new THREE.MeshBasicMaterial({color:0xd9ee8d,transparent:true,opacity:.8}));
+    const locatorCore=new THREE.Mesh(new THREE.SphereGeometry(.13,20,16),new THREE.MeshStandardMaterial({color:0xb4dc19,emissive:0x6c8916,emissiveIntensity:1.5,metalness:.2,roughness:.3}));
+    const locatorRing=new THREE.Mesh(new THREE.TorusGeometry(.25,.012,8,44),new THREE.MeshBasicMaterial({color:0xb4dc19,transparent:true,opacity:.9}));
     locatorRing.rotation.x=Math.PI/2;
     locator.add(locatorCore,locatorRing);locator.position.set(2.4,.5,.1);scene.add(locator);
 
-    const softDisc=new THREE.Mesh(new THREE.CircleGeometry(1.25,64),new THREE.MeshBasicMaterial({color:0x99b46c,transparent:true,opacity:.065,side:THREE.DoubleSide}));
+    const softDisc=new THREE.Mesh(new THREE.CircleGeometry(1.25,64),new THREE.MeshBasicMaterial({color:0x4169ff,transparent:true,opacity:.085,side:THREE.DoubleSide}));
     softDisc.position.set(-1.25,-1.31,-.15);softDisc.rotation.x=-Math.PI/2;scene.add(softDisc);
 
     const progressState={value:kind==='hero'?0:.04};
