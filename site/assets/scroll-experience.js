@@ -149,8 +149,7 @@
     const mutations=new MutationObserver(items=>{
       if(items.some(item=>item.type==='childList'||item.attributeName==='hidden'))enhance();
     });
-    mutations.observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
-    window.setTimeout(()=>mutations.disconnect(),12000);
+    mutations.observe(main,{subtree:true,attributes:true,attributeFilter:['hidden']});
   }
 
   const drawTracks=[
