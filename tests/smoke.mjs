@@ -129,7 +129,7 @@ const choreographyCss=read("site/assets/motion-choreography.css");
 const choreographyJs=read("site/assets/motion-choreography.js");
 assert.match(choreographyCss,/transform-journey-svg/);
 assert.match(choreographyCss,/prefers-reduced-motion/);
-assert.match(choreographyJs,/IntersectionObserver/);
+assert.match(read("site/assets/scroll-experience.js"),/IntersectionObserver/);
 assert.match(choreographyJs,/getTotalLength/);
 assert.match(choreographyJs,/pointermove/);
 assert.match(motion,/hero-signal-card/);
