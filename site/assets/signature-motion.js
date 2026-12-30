@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const path = location.pathname;
-  const page = path.startsWith('/showcase/') ? 'showcase' : (path.startsWith('/kiosk/') ? 'kiosk' : (path.startsWith('/retailer-console/') ? 'console' : (path.startsWith('/retailer-cloud/') ? 'cloud' : 'home')));
+  const page = path.startsWith('/showcase/') ? 'showcase' : (path.startsWith('/kiosk/') ? 'kiosk' : (path.startsWith('/retailer-console/') ? 'console' : (path.startsWith('/retailer-cloud/') ? 'cloud' : (path.startsWith('/investors/') ? 'investors' : (path.startsWith('/early-access/') ? 'early-access' : (path.startsWith('/privacy/') ? 'privacy' : 'home'))))));
   document.body.dataset.vendoraPage = page;
 
   const progress = document.createElement('div');
