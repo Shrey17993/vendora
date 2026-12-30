@@ -33,16 +33,22 @@ var list=rows.filter(function(r){return !selector.value||r.branch===selector.val
 $('inventory-body').innerHTML=list.map(function(r,i){return '<tr><td><b>'+esc(r.sku)+'</b></td><td>'+esc(r.product_name)+'</td><td>'+esc(r.branch)+'</td><td>'+esc(r.stock_qty===''?'—':r.stock_qty)+'</td><td>'+badge(stock(r))+'</td><td>'+esc(r.updated_at?new Date(r.updated_at).toLocaleString():'Not supplied')+'</td><td>'+badge(age(r))+'</td><td><button class="rowbtn" data-edit="'+rows.indexOf(r)+'">Edit</button></td></tr>'}).join('');bindEdit();
 }
 
-function renderSpatialMap(floorValue){
-var floorRows=rows.filter(function(r){return !floorValue||(floorValue==='__unassigned__'?!r.floor:r.floor===floorValue)});
+
+function renderSpatialMap(branchValue,floorValue){
+var branchRows=rows.filter(function(r){return !branchValue||(branchValue==='__unassigned__'?!r.branch:r.branch===branchValue)});
+var floorRows=branchRows.filter(function(r){return !floorValue||(floorValue==='__unassigned__'?!r.floor:r.floor===floorValue)});
 var groups={};
-floorRows.forEach(function(r){var key=JSON.stringify([r.floor||'',r.zone||'']);if(!groups[key])groups[key]={key:key,floor:r.floor||'Floor not assigned',zone:r.zone||'Zone not assigned',records:[]};groups[key].records.push(r)});
-var keys=Object.keys(groups).sort(function(a,b){var x=groups[a],y=groups[b];return (x.floor+' '+x.zone).localeCompare(y.floor+' '+y.zone)});
+floorRows.forEach(function(r){
+ var key=JSON.stringify([r.branch||'',r.floor||'',r.zone||'']);
+ if(!groups[key])groups[key]={key:key,branch:r.branch||'Branch not assigned',floor:r.floor||'Floor not assigned',zone:r.zone||'Zone not assigned',records:[]};
+ groups[key].records.push(r);
+});
+var keys=Object.keys(groups).sort(function(a,b){var x=groups[a],y=groups[b];return (x.branch+' '+x.floor+' '+x.zone).localeCompare(y.branch+' '+y.floor+' '+y.zone)});
 var html=keys.map(function(key){
  var group=groups[key],rackGroups={},incomplete=[];
  group.records.forEach(function(r){
   if(!mapped(r)){incomplete.push(r);return}
-  var rackKey=JSON.stringify([r.floor||'',r.zone||'',r.aisle||'',r.bay||'',r.rack||'']);
+  var rackKey=JSON.stringify([r.branch||'',r.floor||'',r.zone||'',r.aisle||'',r.bay||'',r.rack||'']);
   if(!rackGroups[rackKey])rackGroups[rackKey]={key:rackKey,rack:r.rack,bay:r.bay,aisle:r.aisle,records:[]};
   rackGroups[rackKey].records.push(r);
  });
@@ -53,34 +59,40 @@ var html=keys.map(function(key){
   var hasLow=rack.records.some(function(r){return stock(r)==='low'});
   var state=hasAttention?'location-attention':hasLow?'location-low':'location-ready';
   var label=hasAttention?'REVIEW FEED':hasLow?'LOW STOCK':'FRESH FEED';
-  return '<button type="button" class="rack-node '+state+'" data-rack-key="'+encodeURIComponent(rack.key)+'" aria-pressed="'+String(activeRackKey===rack.key)+'" aria-label="Filter '+esc(rack.rack)+', '+esc(rack.bay)+', '+esc(rack.aisle)+', '+rack.records.length+' variants"><strong>'+esc(rack.rack)+' <span>· '+esc(rack.bay)+'</span></strong><small>'+esc(rack.aisle)+' / '+rack.records.length+' variants</small><span class="rack-state">'+label+'</span><small>'+fresh+'/'+rack.records.length+' fresh feed records</small></button>';
+  return '<button type="button" class="rack-node '+state+'" data-rack-key="'+encodeURIComponent(rack.key)+'" aria-pressed="'+String(activeRackKey===rack.key)+'" aria-label="Filter '+esc(rack.rack)+', '+esc(rack.bay)+', '+esc(rack.aisle)+', '+rack.records.length+' variants at '+esc(group.branch)+'"><strong>'+esc(rack.rack)+' <span>· '+esc(rack.bay)+'</span></strong><small>'+esc(rack.aisle)+' / '+rack.records.length+' variants</small><span class="rack-state">'+label+'</span><small>'+fresh+'/'+rack.records.length+' fresh feed records</small></button>';
  }).join('');
  if(incomplete.length){
-  var incompleteKey=JSON.stringify(['__incomplete__',group.records[0].floor||'',group.records[0].zone||'']);
-  rackHtml+='<button type="button" class="rack-node location-incomplete" data-rack-key="'+encodeURIComponent(incompleteKey)+'" aria-pressed="'+String(activeRackKey===incompleteKey)+'" aria-label="Filter '+incomplete.length+' records with incomplete destinations"><strong>Needs mapping</strong><small>'+incomplete.length+' incomplete destinations</small><span class="rack-state">LOCATION REVIEW</span><small>Floor / zone / aisle / bay / rack</small></button>';
+  var incompleteKey=JSON.stringify(['__incomplete__',group.records[0].branch||'',group.records[0].floor||'',group.records[0].zone||'']);
+  rackHtml+='<button type="button" class="rack-node location-incomplete" data-rack-key="'+encodeURIComponent(incompleteKey)+'" aria-pressed="'+String(activeRackKey===incompleteKey)+'" aria-label="Filter '+incomplete.length+' records with incomplete destinations at '+esc(group.branch)+'"><strong>Needs mapping</strong><small>'+incomplete.length+' incomplete destinations</small><span class="rack-state">LOCATION REVIEW</span><small>Floor / zone / aisle / bay / rack</small></button>';
  }
- return '<article class="spatial-zone-card '+(activeZoneKey===group.key?'is-active':'')+'"><div class="spatial-zone-top"><div><strong>'+esc(group.zone)+'</strong><small>'+esc(group.floor)+' · '+group.records.length+' variants · '+rackKeys.length+' rack IDs</small></div><button type="button" class="spatial-zone-filter" data-zone-key="'+encodeURIComponent(group.key)+'" aria-pressed="'+String(activeZoneKey===group.key)+'">'+(activeZoneKey===group.key?'Selected':'View zone')+'</button></div><div class="spatial-rack-grid">'+(rackHtml||'<div class="spatial-zone-empty">No rack records are assigned to this zone yet.</div>')+'</div></article>';
+ return '<article class="spatial-zone-card '+(activeZoneKey===group.key?'is-active':'')+'"><div class="spatial-zone-top"><div><strong>'+esc(group.zone)+'</strong><small>'+esc(group.branch)+' · '+esc(group.floor)+' · '+group.records.length+' variants · '+rackKeys.length+' rack IDs</small></div><button type="button" class="spatial-zone-filter" data-zone-key="'+encodeURIComponent(group.key)+'" aria-pressed="'+String(activeZoneKey===group.key)+'">'+(activeZoneKey===group.key?'Selected':'View zone')+'</button></div><div class="spatial-rack-grid">'+(rackHtml||'<div class="spatial-zone-empty">No rack records are assigned to this zone yet.</div>')+'</div></article>';
 }).join('');
-$('spatial-map').innerHTML=html||'<div class="spatial-zone-empty">No location records are available for this floor.</div>';
-$('spatial-map-summary').textContent=floorRows.length+' sample variants across '+keys.length+' logical location groups'+(floorValue?' on '+(floorValue==='__unassigned__'?'unassigned floor':floorValue):'')+'. Rack labels and stock freshness come from the current records; physical placement still requires an in-store check.';
+$('spatial-map').innerHTML=html||'<div class="spatial-zone-empty">No location records are available for this selection.</div>';
+$('spatial-map-summary').textContent=floorRows.length+' sample variants across '+keys.length+' branch-specific location groups'+(branchValue?' in '+(branchValue==='__unassigned__'?'unassigned branch':branchValue):'')+(floorValue?' on '+(floorValue==='__unassigned__'?'unassigned floor':floorValue):'')+'. Rack labels and stock freshness come from the current records; physical placement still requires an in-store check.';
 }
 function renderMapping(){
 $('mapping-summary').innerHTML=[['Fully mapped',rows.filter(mapped).length],['Needs mapping',rows.filter(function(r){return !mapped(r)}).length],['Distinct branches',new Set(rows.map(function(r){return r.branch}).filter(Boolean)).size],['Distinct rack IDs',new Set(rows.map(function(r){return r.rack}).filter(Boolean)).size]].map(function(x){return '<div class="freshrow"><span>'+esc(x[0])+'</span><b>'+x[1]+'</b></div>'}).join('');
-var selector=$('map-floor-filter'),oldFloor=selector.value;
-var floors=Array.from(new Set(rows.map(function(r){return r.floor||'__unassigned__'}))).sort();
-selector.innerHTML='<option value="">All floors</option>'+floors.map(function(f){return '<option value="'+esc(f)+'">'+esc(f==='__unassigned__'?'Floor not assigned':f)+'</option>'}).join('');
-selector.value=floors.indexOf(oldFloor)>=0?oldFloor:'';
-var floorValue=selector.value;renderSpatialMap(floorValue);
+var branchSelector=$('map-branch-filter'),oldBranch=branchSelector.value;
+var branches=Array.from(new Set(rows.map(function(r){return r.branch||'__unassigned__'}))).sort();
+branchSelector.innerHTML='<option value="">All branches</option>'+branches.map(function(b){return '<option value="'+esc(b)+'">'+esc(b==='__unassigned__'?'Branch not assigned':b)+'</option>'}).join('');
+branchSelector.value=branches.indexOf(oldBranch)>=0?oldBranch:'';
+var branchValue=branchSelector.value,branchRows=rows.filter(function(r){return !branchValue||(branchValue==='__unassigned__'?!r.branch:r.branch===branchValue)});
+var floorSelector=$('map-floor-filter'),oldFloor=floorSelector.value;
+var floors=Array.from(new Set(branchRows.map(function(r){return r.floor||'__unassigned__'}))).sort();
+floorSelector.innerHTML='<option value="">All floors</option>'+floors.map(function(f){return '<option value="'+esc(f)+'">'+esc(f==='__unassigned__'?'Floor not assigned':f)+'</option>'}).join('');
+floorSelector.value=floors.indexOf(oldFloor)>=0?oldFloor:'';
+var floorValue=floorSelector.value;renderSpatialMap(branchValue,floorValue);
 var q=($('mapping-search').value||'').toLowerCase(),rackFilter=null;
 if(activeRackKey){try{rackFilter=JSON.parse(activeRackKey)}catch(e){rackFilter=null}}
 var list=rows.filter(function(r){
+ if(branchValue&&(branchValue==='__unassigned__'?!!r.branch:r.branch!==branchValue))return false;
  if(floorValue&&(floorValue==='__unassigned__'?!!r.floor:r.floor!==floorValue))return false;
- if(activeZoneKey&&JSON.stringify([r.floor||'',r.zone||''])!==activeZoneKey)return false;
+ if(activeZoneKey&&JSON.stringify([r.branch||'',r.floor||'',r.zone||''])!==activeZoneKey)return false;
  if(rackFilter){
-  if(rackFilter[0]==='__incomplete__'){if(mapped(r)||(r.floor||'')!==rackFilter[1]||(r.zone||'')!==rackFilter[2])return false}
-  else if(JSON.stringify([r.floor||'',r.zone||'',r.aisle||'',r.bay||'',r.rack||''])!==activeRackKey)return false;
+  if(rackFilter[0]==='__incomplete__'){if(mapped(r)||(r.branch||'')!==rackFilter[1]||(r.floor||'')!==rackFilter[2]||(r.zone||'')!==rackFilter[3])return false}
+  else if(JSON.stringify([r.branch||'',r.floor||'',r.zone||'',r.aisle||'',r.bay||'',r.rack||''])!==activeRackKey)return false;
  }
- var hay=[r.sku,r.product_name,r.floor,r.zone,r.aisle,r.bay,r.rack].join(' ').toLowerCase();
+ var hay=[r.sku,r.product_name,r.branch,r.floor,r.zone,r.aisle,r.bay,r.rack].join(' ').toLowerCase();
  return !q||hay.indexOf(q)>=0;
 });
 $('mapping-body').innerHTML=list.length?list.map(function(r){var i=rows.indexOf(r);return '<tr><td>'+esc(r.sku)+'</td><td><b>'+esc(r.product_name)+'</b></td><td>'+esc(r.branch)+'</td><td>'+esc(r.floor)+'</td><td>'+esc(r.zone)+'</td><td>'+esc(r.aisle)+'</td><td>'+esc(r.bay)+'</td><td>'+esc(r.rack)+'</td><td><button class="rowbtn" data-edit="'+i+'">Edit</button></td></tr>'}).join(''):'<tr><td colspan="9" class="empty">No location records match this selection.</td></tr>';
@@ -166,6 +178,7 @@ $('backup-workspace').onclick=function(){var blob=new Blob([JSON.stringify(windo
 $('restore-workspace-file').addEventListener('change',function(e){var file=e.target.files&&e.target.files[0];if(!file)return;if(file.size>5*1024*1024){toast('Backup must be 5 MB or smaller.');e.target.value='';return}var reader=new FileReader();reader.onload=function(){try{var count=window.VendoraData.restoreSnapshot(JSON.parse(String(reader.result||'')));rows=window.VendoraData.getRecords();render();toast(count+' records restored.')}catch(err){toast('Backup restore failed: '+err.message)}e.target.value=''};reader.onerror=function(){toast('Backup file could not be read.');e.target.value=''};reader.readAsText(file)});
 $('reset').onclick=function(){rows=window.VendoraData.reset();render();toast('Shared sample workspace reset.')};
 $('catalogue-search').addEventListener('input',renderCatalogue);$('category-filter').addEventListener('change',renderCatalogue);$('stock-filter').addEventListener('change',renderCatalogue);$('inventory-branch-filter').addEventListener('change',renderInventory);$('mapping-search').addEventListener('input',renderMapping);
+$('map-branch-filter').addEventListener('change',function(){activeZoneKey='';activeRackKey='';renderMapping()});
 $('map-floor-filter').addEventListener('change',function(){activeZoneKey='';activeRackKey='';renderMapping()});
 $('clear-map-selection').onclick=function(){activeZoneKey='';activeRackKey='';renderMapping()};
 $('spatial-map').addEventListener('click',function(event){
@@ -173,7 +186,7 @@ $('spatial-map').addEventListener('click',function(event){
  if(rack){
   var decoded;try{decoded=JSON.parse(decodeURIComponent(rack.dataset.rackKey))}catch(e){return}
   var nextKey=JSON.stringify(decoded);
-  activeZoneKey=decoded[0]==='__incomplete__'?JSON.stringify([decoded[1],decoded[2]]):JSON.stringify([decoded[0],decoded[1]]);
+  activeZoneKey=decoded[0]==='__incomplete__'?JSON.stringify([decoded[1],decoded[2],decoded[3]]):JSON.stringify([decoded[0],decoded[1],decoded[2]]);
   activeRackKey=activeRackKey===nextKey?'':nextKey;renderMapping();return;
  }
  var zone=event.target.closest('[data-zone-key]');

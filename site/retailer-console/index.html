@@ -56,6 +56,11 @@ body.brand-console #mapping-search{min-height:46px;font-size:14px}
 @media(max-width:680px){body.brand-console .spatial-map-head{display:grid;align-items:start}body.brand-console .spatial-floor-control{width:100%;min-width:0}body.brand-console .spatial-map-grid{grid-template-columns:1fr}body.brand-console .spatial-zone-card{padding:13px}body.brand-console .spatial-rack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.brand-console .spatial-map-legend{gap:10px;font-size:10px}body.brand-console .spatial-map-footer{align-items:stretch}body.brand-console #clear-map-selection{width:100%}}
 @media(prefers-reduced-motion:reduce){body.brand-console .spatial-zone-card,body.brand-console .rack-node{transition:none!important}body.brand-console .rack-node:hover{transform:none}}
 
+
+body.brand-console .spatial-filter-controls{display:flex;align-items:flex-end;gap:9px}
+body.brand-console .spatial-filter-controls .spatial-floor-control{min-width:165px}
+@media(max-width:680px){body.brand-console .spatial-filter-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}body.brand-console .spatial-filter-controls .spatial-floor-control{min-width:0;width:100%}}
+@media(max-width:420px){body.brand-console .spatial-filter-controls{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="/assets/signature-motion.css">
 <link rel="stylesheet" href="/assets/workspace-switcher.css">
 <link rel="stylesheet" href="/assets/brand-system.css">
@@ -78,7 +83,7 @@ body.brand-console #mapping-search{min-height:46px;font-size:14px}
   <div class="spatial-map-head">
     <div><div class="eyebrow">LOCATION GRAPH / EXPLORABLE INDEX</div><h2 id="spatial-map-title">Explore the store locations.</h2>
     <p class="sub">Choose a zone or rack to filter the records below. Grouped from the location fields in this sample workspace; this is a logical index, not a measured floor plan.</p></div>
-    <label class="spatial-floor-control" for="map-floor-filter"><span>FLOOR</span><select id="map-floor-filter" aria-label="Filter location graph by floor"><option value="">All floors</option></select></label>
+    <div class="spatial-filter-controls"><label class="spatial-floor-control" for="map-branch-filter"><span>BRANCH</span><select id="map-branch-filter" aria-label="Filter location graph by branch"><option value="">All branches</option></select></label><label class="spatial-floor-control" for="map-floor-filter"><span>FLOOR</span><select id="map-floor-filter" aria-label="Filter location graph by floor"><option value="">All floors</option></select></label></div>
   </div>
   <div class="spatial-map-legend" aria-label="Location data states"><span><i class="legend-dot ready"></i>Complete location</span><span><i class="legend-dot review"></i>Needs review</span><span><i class="legend-dot partial"></i>Incomplete destination</span></div>
   <div class="spatial-map-grid" id="spatial-map" aria-label="Logical store locations grouped by zone"></div>
