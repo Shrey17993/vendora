@@ -213,7 +213,7 @@ assert.match(homepage,/href="\\/store-world\\/">Walk through the Store World/);
 assert.match(showcase,/Enter the Store World/);
 assert.match(storeWorldPage,/canonical" href="https:\\/\\/vendora-retailer-site\\.onrender\\.com\\/store-world\\//);
 assert.match(storeWorldPage,/data-scene-host/);
-assert.match(storeWorldPage,/data-floor-map/);
+assert.match(storeWorldPage,/data-floor-map/);\nassert.match(storeWorldPage,/data-product-search/);\nassert.match(storeWorldPage,/data-branch-select/);
 assert.match(storeWorldPage,/SYNTHETIC DATA/);
 assert.match(storeWorldPage,/NOT PHYSICALLY VERIFIED HERE/);
 assert.match(storeWorldPage,/SIMULATED/);
@@ -227,5 +227,5 @@ assert.match(storeWorldJs,/https:\\/\\/cdn\\.jsdelivr\\.net\\/npm\\/three@0\\.18
 assert.match(storeWorldCss,/sw-scene-host/);
 assert.match(storeWorldCss,/sw-map-zone:focus/);
 assert.match(storeWorldCss,/prefers-reduced-motion/);
-assert.match(storeWorldJs,/The interactive floor map and product journey remain available/);
+assert.match(storeWorldJs,/The interactive floor map and product journey remain available/);\nassert.match(storeWorldJs,/\\$\\(\"\\[data-product-search\\]\\"\\)/);\nassert.match(storeWorldJs,/\\$\\(\"\\[data-branch-select\\]\\"\\)/);\nassert.match(storeWorldJs,/\\$\\(\"\\[data-floor-map\\]\\"\\)/);
 \nconsole.log("VENDORA smoke checks passed.");

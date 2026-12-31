@@ -110,7 +110,7 @@
             <div class="sw-map-card">
               <div class="sw-map-heading"><div><span>02 / FLOOR PLAN</span><strong data-map-heading>Route to the selected rack</strong></div><small>ILLUSTRATIVE · NOT TO SCALE</small></div>
               <div class="sw-map-canvas">
-                <svg id="sw-floor-map" viewBox="0 0 620 380" role="img" aria-label="Illustrative sample store floor plan with clickable rack zones and a route from the entrance">
+                <svg id="sw-floor-map" data-floor-map viewBox="0 0 620 380" role="img" aria-label="Illustrative sample store floor plan with clickable rack zones and a route from the entrance">
                   <defs><pattern id="sw-map-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e1dbd1" stroke-width="1"/></pattern></defs>
                   <rect x="12" y="12" width="596" height="356" rx="5" fill="url(#sw-map-grid)" stroke="#d5cec3"/>
                   <path class="sw-map-route" data-map-route d=""/>
@@ -148,14 +148,14 @@
             <div class="sw-selector-panel">
               <div class="sw-panel-title"><div><span>01 / CATALOGUE</span><h3>Choose a product</h3></div><small>DEMO ONLY</small></div>
               <label class="sw-search-label" for="sw-product-search">Search product, SKU or category</label>
-              <input id="sw-product-search" class="sw-product-search" type="search" placeholder="Try “kurta” or “VD-1001”" autocomplete="off">
+              <input id="sw-product-search" data-product-search class="sw-product-search" type="search" placeholder="Try “kurta” or “VD-1001”" autocomplete="off">
               <div class="sw-product-list" data-product-list aria-label="Sample products"></div>
 
               <div class="sw-selected-product">
                 <div class="sw-selected-heading"><div><span>SELECTED PRODUCT</span><h4 data-selected-name>Pastel embroidered kurta</h4></div><strong data-selected-price>₹2,999</strong></div>
                 <div class="sw-selected-meta"><span data-selected-sku>VD-1001</span><span data-selected-category>ETHNIC WEAR</span><span data-selected-colour>BLUSH</span></div>
                 <div class="sw-option-group"><div class="sw-option-heading"><span>Exact size</span><small>Variant is part of product identity</small></div><div class="sw-size-options" data-size-options></div></div>
-                <div class="sw-option-group sw-branch-group"><label for="sw-branch-select">Branch observation</label><select id="sw-branch-select"><option value="flagship">Sample flagship</option><option value="city">Sample city store</option></select></div>
+                <div class="sw-option-group sw-branch-group"><label for="sw-branch-select">Branch observation</label><select id="sw-branch-select" data-branch-select><option value="flagship">Sample flagship</option><option value="city">Sample city store</option></select></div>
               </div>
             </div>
 
