@@ -55,7 +55,7 @@
     C01:{label:"Dresses",x:132,y:299,world:[1.6,1.3]},
     E01:{label:"Outerwear",x:298,y:299,world:[4.8,1.3]}
   };
-  const state = {productId:"VD-1001",size:"M",branch:"flagship",step:0,mode:"journey",exploreZone:"B03",outcome:null,outcomeAt:""};
+  const state = {productId:"VD-1001",size:"M",branch:"flagship",step:0,mode:"journey",exploreZone:"B03",category:"All",cameraView:"wide",outcome:null,outcomeAt:""};
   const $ = (selector,root=document)=>root.querySelector(selector);
   const $$ = (selector,root=document)=>Array.from(root.querySelectorAll(selector));
   const product = ()=>products.find(item=>item.id===state.productId)||products[0];
@@ -98,7 +98,14 @@
     const query=($("[data-product-search]")?.value||"").trim().toLowerCase();
     const list=$("[data-product-list]");
     list.replaceChildren();
-    const filtered=products.filter(item=>(item.name+" "+item.id+" "+item.category).toLowerCase().includes(query));
+    const filtered=products.filter(item=>(state.category==="All"||item.category===state.category)&&(item.name+" "+item.id+" "+item.category).toLowerCase().includes(query));
+    const count=$("[data-product-count]");
+    if(count)count.textContent=filtered.length+" of "+products.length+" sample products";
+    $("[data-category-filter]").forEach(button=>{
+      const active=button.dataset.categoryFilter===state.category;
+      button.classList.toggle("is-active",active);
+      button.setAttribute("aria-pressed",String(active));
+    });
     if(!filtered.length){
       const empty=document.createElement("div");empty.className="sw-no-results";empty.textContent="No sample products match that search. Try a product name, category or SKU.";
       list.append(empty);return;
@@ -113,6 +120,63 @@
       copy.append(name,meta);
       const price=document.createElement("em");price.textContent=rupees(item.price);
       button.append(art,copy,price);list.append(button);
+    });
+  }
+
+  function renderBranchComparison(item){
+    const wrap=$("[data-branch-comparison]");
+    if(!wrap)return;
+    wrap.replaceChildren();
+    [["flagship","Sample flagship"],["city","Sample city store"]].forEach(([key,label])=>{
+      const record=item.variants[state.size]?.[key]||{qty:null,ageHours:null,location:null};
+      const stock=stockSummary(record);
+      const article=document.createElement("article");
+      article.className="sw-branch-card";
+      article.dataset.active=String(state.branch===key);
+      const head=document.createElement("div");head.className="sw-branch-card-head";
+      const name=document.createElement("strong");name.textContent=label;
+      const active=document.createElement("small");active.textContent=state.branch===key?"CURRENT BRANCH":"COMPARE";
+      head.append(name,active);
+      const quantity=document.createElement("b");quantity.className="sw-branch-quantity";quantity.textContent=stock.title;
+      const freshness=document.createElement("p");freshness.className="sw-branch-freshness";freshness.textContent=stock.detail+" · "+stock.freshness;
+      const location=document.createElement("p");location.className="sw-branch-location";
+      location.textContent=record.location?record.location.zone+" · "+record.location.aisle+" · "+record.location.rack:"No mapped rack record";
+      const use=document.createElement("button");use.type="button";use.className="sw-branch-use";
+      use.textContent=state.branch===key?"Selected":"Use this branch";use.disabled=state.branch===key;
+      use.addEventListener("click",()=>{
+        state.branch=key;
+        state.mode="journey";
+        state.exploreZone=record.location?.zone||state.exploreZone;
+        state.outcome=null;
+        state.step=Math.max(state.step,3);
+        const select=$("[data-branch-select]");if(select)select.value=key;
+        render();
+      });
+      article.append(head,quantity,freshness,location,use);
+      wrap.append(article);
+    });
+  }
+
+  function renderLineage(item,record,location){
+    const values={
+      product:item.id,
+      variant:item.id+"-"+state.size,
+      branch:state.branch==="flagship"?"SAMPLE FLAGSHIP":"SAMPLE CITY",
+      location:location?location.zone+" / "+location.rack:"No map record",
+      retrieval:state.outcome?(state.outcome.includes("Found at")?"Found":"Exception"):"Not recorded"
+    };
+    const status={
+      product:"ready",
+      variant:"ready",
+      branch:record.qty===null||record.qty===undefined?"unknown":"observed",
+      location:location?"mapped":"missing",
+      retrieval:state.outcome?"complete":"waiting"
+    };
+    $("[data-lineage-node]").forEach(node=>{
+      const key=node.dataset.lineageNode;
+      const value=$("[data-lineage-value='"+key+"']");
+      if(value)value.textContent=values[key];
+      node.dataset.state=status[key];
     });
   }
 
@@ -144,11 +208,14 @@
     $("[data-map-heading]").textContent=state.mode==="journey"?(location?"Route to the selected rack":"No rack route for this variant"):"Explore a sample rack zone";
     $("[data-map-mode-label]").textContent=state.mode==="journey"?"SKU destination":"Zone exploration";
     $$("[data-mode]").forEach(button=>{const active=button.dataset.mode===state.mode;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active));});
-    $$("[data-size]").forEach(button=>{});
     renderProducts();
     renderSizes();
+    renderBranchComparison(item);
+    renderLineage(item,record,location);
     renderMap(selectedDestination,location?.zone||null);
     sceneController?.setTarget(selectedDestination);
+    sceneController?.setProductTone(item.tone);
+    $("[data-camera-view]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.cameraView===state.cameraView)));
     const canRecord=Boolean(location);
     $$("[data-associate-outcome]").forEach(button=>button.disabled=!canRecord);
     if(state.outcome){
@@ -208,11 +275,34 @@
     $$("[data-step]").forEach(button=>button.addEventListener("click",()=>setStep(Number(button.dataset.step))));
     $("[data-step-prev]")?.addEventListener("click",()=>setStep(state.step-1));
     $("[data-step-next]")?.addEventListener("click",()=>setStep(state.step===5?0:state.step+1));
-    $$("[data-mode]").forEach(button=>button.addEventListener("click",()=>{
+    $("[data-mode]").forEach(button=>button.addEventListener("click",()=>{
       state.mode=button.dataset.mode;
       if(state.mode==="explore")state.exploreZone=observation().location?.zone||state.exploreZone;
       render();
     }));
+    $("[data-category-filter]").forEach(button=>button.addEventListener("click",()=>{
+      state.category=button.dataset.categoryFilter||"All";
+      renderProducts();
+    }));
+    $("[data-camera-view]").forEach(button=>button.addEventListener("click",()=>{
+      state.cameraView=button.dataset.cameraView;
+      sceneController?.setCameraView(state.cameraView);
+      $("[data-camera-view]").forEach(control=>control.setAttribute("aria-pressed",String(control===button)));
+    }));
+    document.addEventListener("keydown",event=>{
+      if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.altKey)return;
+      const target=event.target;
+      const typing=target instanceof HTMLElement&&target.matches("input,textarea,select,[contenteditable='true']");
+      if(typing)return;
+      if(event.key==="/"){
+        event.preventDefault();
+        const search=$("[data-product-search]");
+        search?.focus();
+        search?.scrollIntoView({block:"nearest",behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+      }else if(/^[1-6]$/.test(event.key)){
+        setStep(Number(event.key)-1);
+      }
+    });
     $("[data-floor-map]")?.addEventListener("click",event=>{
       const group=event.target.closest("[data-map-zone]");if(group)chooseExploreZone(group.dataset.mapZone);
     });
@@ -308,6 +398,9 @@
     const zonePositions=Object.entries(zones);
     zonePositions.forEach(([id,zone],index)=>{
       const group=new THREE.Group();group.position.set(zone.world[0],0,zone.world[1]);scene.add(group);
+      const highlight=new THREE.Mesh(new THREE.RingGeometry(.92,1.08,52),new THREE.MeshBasicMaterial({color:0x604840,transparent:true,opacity:.78,side:THREE.DoubleSide}));
+      highlight.rotation.x=-Math.PI/2;highlight.position.y=.085;highlight.visible=false;group.add(highlight);
+      highlightRings.set(id,highlight);
       const wood=makeMaterial(0x766858,.65,.12);
       const rail=makeMaterial(0xb6a58f,.3,.68);
       const base=box(2.05,.12,1.2,wood,0,.1,0,group);
@@ -352,6 +445,7 @@
     const pulse=new THREE.Mesh(new THREE.SphereGeometry(.075,16,12),new THREE.MeshBasicMaterial({color:0xe6d6c1}));
     pulse.visible=false;scene.add(pulse);
     const routeMaterial=new THREE.MeshBasicMaterial({color:0x80614d,transparent:true,opacity:.86});
+    const highlightRings=new Map();
     let routeMesh=null;
     const render=()=>renderer.render(scene,camera);
     const updateCamera=()=>{
@@ -359,16 +453,33 @@
       camera.position.set(target.x+horizontal*Math.sin(yaw),target.y+radius*Math.sin(pitch),target.z+horizontal*Math.cos(yaw));
       camera.lookAt(target);render();
     };
+    const setCameraView=view=>{
+      state.cameraView=["wide","overhead","rack"].includes(view)?view:"wide";
+      if(state.cameraView==="wide"){
+        radius=18;yaw=.74;pitch=.53;target.set(0,.45,0);
+      }else if(state.cameraView==="overhead"){
+        radius=21;yaw=0;pitch=1.08;target.set(0,.2,0);
+      }else{
+        const id=state.mode==="journey"?observation().location?.zone:state.exploreZone;
+        const zone=id?zones[id]:null;
+        radius=13;yaw=.68;pitch=.43;target.set(zone?.world[0]||0,.62,zone?.world[1]||0);
+      }
+      updateCamera();
+      $("[data-camera-view]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.cameraView===state.cameraView)));
+    };
     const setTarget=id=>{
       const zone=id?zones[id]:null;
       if(routeMesh){scene.remove(routeMesh);routeMesh.geometry.dispose();routeMesh=null;}
-      if(!zone){targetMarker.visible=false;pulse.visible=false;routeCurve=null;render();return;}
+      if(!zone){targetMarker.visible=false;pulse.visible=false;routeCurve=null;highlightRings.forEach(ring=>ring.visible=false);render();return;}
       targetMarker.visible=true;targetMarker.position.set(zone.world[0],.09,zone.world[1]);
+      highlightRings.forEach((ring,zoneId)=>{ring.visible=zoneId===id;});
       const start=new THREE.Vector3(-6.45,.14,4.65);
       const points=[start,new THREE.Vector3(-6.1,.14,2.5),new THREE.Vector3(-.1,.14,2.5),new THREE.Vector3(zone.world[0],.14,zone.world[1]+1.35),new THREE.Vector3(zone.world[0],.14,zone.world[1])];
       routeCurve=new THREE.CatmullRomCurve3(points);
       routeMesh=new THREE.Mesh(new THREE.TubeGeometry(routeCurve,100,.025,7,false),routeMaterial);scene.add(routeMesh);
-      pulse.visible=true;pulse.position.copy(routeCurve.getPointAt(.03));render();
+      pulse.visible=true;pulse.position.copy(routeCurve.getPointAt(.03));
+      if(state.cameraView==="rack")setCameraView("rack");
+      render();
     };
     const resize=()=>{
       const rect=host.getBoundingClientRect();width=Math.max(1,rect.width);height=Math.max(1,rect.height);
@@ -423,15 +534,19 @@
     host.addEventListener("pointerup",finishPointer,{passive:true});
     host.addEventListener("pointercancel",finishPointer,{passive:true});
     host.addEventListener("lostpointercapture",finishPointer,{passive:true});
-    const reset=()=>{radius=18;yaw=.74;pitch=.53;updateCamera();};
+    const reset=()=>setCameraView("wide");
     sceneController={
       setTarget,
+      setCameraView,
+      setProductTone:tone=>{if(displayGarment?.material?.color)displayGarment.material.color.set(tone);render();},
       zoom:delta=>{radius=Math.max(12,Math.min(24,radius+delta));updateCamera();},
       reset,
       pause:setPaused
     };
     if(!reduced)updateAnimation();
     setTarget(state.mode==="journey"?observation().location?.zone:state.exploreZone);
+    setCameraView(state.cameraView||"wide");
+    if(displayGarment?.material?.color)displayGarment.material.color.set(product().tone);
     const fallback=$("[data-scene-fallback]");if(fallback)fallback.hidden=true;
     host.dataset.webgl="ready";
     host.addEventListener("webglcontextlost",event=>{event.preventDefault();setPaused(true);fallbackScene("The 3D graphics context was interrupted. Use the interactive floor map below to continue.");});
