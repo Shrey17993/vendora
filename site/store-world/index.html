@@ -93,6 +93,11 @@
           <div class="sw-visual-column">
             <div class="sw-scene-card">
               <div class="sw-scene-topline"><span>01 / SPATIAL VIEW</span><span>DRAG TO ORBIT · USE CONTROLS TO ZOOM</span></div>
+              <div class="sw-camera-presets" role="group" aria-label="Choose a 3D store camera view">
+                <button type="button" data-camera-view="wide" aria-pressed="true">Store view</button>
+                <button type="button" data-camera-view="overhead" aria-pressed="false">Overhead</button>
+                <button type="button" data-camera-view="rack" aria-pressed="false">Rack detail</button>
+              </div>
               <div class="sw-scene-host" data-scene-host>
                 <p class="sw-scene-fallback" data-scene-fallback role="status">Preparing the 3D store. The interactive floor map below remains available without WebGL.</p>
               </div>
@@ -149,6 +154,15 @@
               <div class="sw-panel-title"><div><span>01 / CATALOGUE</span><h3>Choose a product</h3></div><small>DEMO ONLY</small></div>
               <label class="sw-search-label" for="sw-product-search">Search product, SKU or category</label>
               <input id="sw-product-search" data-product-search class="sw-product-search" type="search" placeholder="Try “kurta” or “VD-1001”" autocomplete="off">
+              <div class="sw-category-filters" data-category-filters role="group" aria-label="Filter sample products by category">
+                <button type="button" data-category-filter="All" class="is-active" aria-pressed="true">All</button>
+                <button type="button" data-category-filter="Ethnic wear" aria-pressed="false">Ethnic</button>
+                <button type="button" data-category-filter="Co-ord sets" aria-pressed="false">Co-ords</button>
+                <button type="button" data-category-filter="Dresses" aria-pressed="false">Dresses</button>
+                <button type="button" data-category-filter="Shirts & tops" aria-pressed="false">Shirts</button>
+                <button type="button" data-category-filter="Outerwear" aria-pressed="false">Outerwear</button>
+              </div>
+              <div class="sw-product-count" data-product-count aria-live="polite">5 sample products</div>
               <div class="sw-product-list" data-product-list aria-label="Sample products"></div>
 
               <div class="sw-selected-product">
@@ -156,6 +170,10 @@
                 <div class="sw-selected-meta"><span data-selected-sku>VD-1001</span><span data-selected-category>ETHNIC WEAR</span><span data-selected-colour>BLUSH</span></div>
                 <div class="sw-option-group"><div class="sw-option-heading"><span>Exact size</span><small>Variant is part of product identity</small></div><div class="sw-size-options" data-size-options></div></div>
                 <div class="sw-option-group sw-branch-group"><label for="sw-branch-select">Branch observation</label><select id="sw-branch-select" data-branch-select><option value="flagship">Sample flagship</option><option value="city">Sample city store</option></select></div>
+                <div class="sw-branch-compare">
+                  <div class="sw-option-heading"><span>Compare this exact variant</span><small>Same size · two branches</small></div>
+                  <div class="sw-branch-comparison" data-branch-comparison aria-live="polite"><p class="sw-compare-loading">Comparing sample branch records…</p></div>
+                </div>
               </div>
             </div>
 
@@ -166,6 +184,16 @@
                 <article class="sw-proof-cell"><span>LOCATION RECORD</span><strong data-location-status>Map record present</strong><p data-location-detail>Floor 01 · Aisle 04 · Bay B · Rack 03</p><small data-location-age>NOT PHYSICALLY VERIFIED HERE</small></article>
               </div>
               <p class="sw-proof-note">A stock observation does not prove a rack location. A rack map does not prove that the item is still there.</p>
+              <div class="sw-lineage-panel">
+                <div class="sw-lineage-heading"><span>PRODUCT LINEAGE</span><small>SELECTION TRACE / SAMPLE DATA</small></div>
+                <div class="sw-lineage-track" data-lineage-track>
+                  <article data-lineage-node="product" data-state="ready"><small>01 / PRODUCT</small><strong data-lineage-value="product">VD-1001</strong><em>IDENTITY</em></article>
+                  <article data-lineage-node="variant" data-state="ready"><small>02 / VARIANT</small><strong data-lineage-value="variant">VD-1001-M</strong><em>EXACT SIZE</em></article>
+                  <article data-lineage-node="branch" data-state="ready"><small>03 / BRANCH</small><strong data-lineage-value="branch">FLAGSHIP</strong><em>OBSERVATION</em></article>
+                  <article data-lineage-node="location" data-state="ready"><small>04 / LOCATION</small><strong data-lineage-value="location">B03 / RACK 03</strong><em>MAP RECORD</em></article>
+                  <article data-lineage-node="retrieval" data-state="waiting"><small>05 / RETRIEVAL</small><strong data-lineage-value="retrieval">Not recorded</strong><em>ASSOCIATE OUTCOME</em></article>
+                </div>
+              </div>
             </div>
 
             <div class="sw-destination-panel">
@@ -183,6 +211,7 @@
           </aside>
         </div>
         <div class="sw-workbench-foot"><span>VENDORA / PRODUCT → VARIANT → BRANCH → LOCATION → RETRIEVAL</span><span>ALL RECORDS IN THIS EXPERIENCE ARE SYNTHETIC</span></div>
+        <p class="sw-shortcut-hint"><kbd>/</kbd> focus product search <span>·</span> <kbd>1</kbd>–<kbd>6</kbd> jump to a journey stage</p>
       </div>
     </div>
   </section>
