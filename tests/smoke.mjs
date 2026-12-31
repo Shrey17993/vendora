@@ -8,6 +8,9 @@ const read=(p)=>fs.readFileSync(path.join(root,p),"utf8");
 
 for(const p of [
   "site/index.html",
+  "site/pilot-planner/index.html",
+  "site/assets/pilot-planner.css",
+  "site/assets/pilot-planner.js",
   "site/showcase/index.html",
   "site/kiosk/index.html",
   "site/assets/kiosk-mode.js",
@@ -51,6 +54,9 @@ const kioskCss=read("site/assets/kiosk-redesign.css");
 const demoData=read("site/assets/vendora-data.js");
 const homepage=read("site/index.html");
 const showcase=read("site/showcase/index.html");
+const pilotPlanner=read("site/pilot-planner/index.html");
+const pilotPlannerJs=read("site/assets/pilot-planner.js");
+const pilotPlannerCss=read("site/assets/pilot-planner.css");
 const motion=read("site/assets/signature-motion.js");
 const motionCss=read("site/assets/signature-motion.css");
 const multiBranchMigration=read("supabase/migrations/20261228131500_allow_branch_scoped_variant_rows_in_atomic_catalog_import.sql");
@@ -89,6 +95,16 @@ assert.match(homepage,/signature-motion\.js/);
 assert.match(homepage,/landing-editorial\.css/);
 assert.doesNotMatch(homepage,/landing-editorial\.js/);
 assert.match(homepage,/Find the piece/);
+assert.ok(homepage.includes("/pilot-planner/"),"Homepage should link to the first-store pilot planner.");
+assert.ok(showcase.includes("/pilot-planner/"),"Showcase should link to the first-store pilot planner.");
+assert.ok(pilotPlanner.includes("data-pp-workstreams"));
+assert.ok(pilotPlanner.includes("data-pp-measures"));
+assert.ok(pilotPlanner.includes("Your selections stay in this page"));
+assert.ok(pilotPlannerJs.includes("function render"));
+assert.ok(pilotPlannerJs.includes("navigator.clipboard"));
+assert.ok(pilotPlannerJs.includes("not saved or sent to VENDORA"));
+assert.ok(pilotPlannerCss.includes("prefers-reduced-motion"));
+assert.ok(read("site/sitemap.xml").includes("/pilot-planner/"));
 assert.ok(homepage.includes("/assets/atelier-experience.css"));
 assert.ok(homepage.includes("Platform tour"));
 const publicNavStart=homepage.indexOf('<nav class="nav-links"');

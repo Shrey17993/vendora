@@ -92,3 +92,21 @@ The website should explain one actual workflow: **shopper intent → product ide
 ## Decision
 
 The best VENDORA interpretation of these 50 references is **an editorial retail narrative wrapped around an inspectable spatial product journey**. The experience must end in a clear retrieval record, not in an effect.
+
+
+## Second-pass URL recheck and next implementation (31 December 2026)
+
+All 50 unique URLs were opened again in this pass. Several destinations no longer serve the experience described in the supplied list or expose only a limited page shell. Examples: Coastal World redirects to Coastal Community Bank; the Opal Tadpole path redirects to Opal's current company story; Butter is listed for sale; Umami Land redirects to Google. Porsche Motorsport, Route 66, Mammut Baikal and Chungi Yoo did not open through the available page reader. Igloo and Messenger returned no readable page body; Active Theory exposed a JavaScript shell; Resn exposed only a minimal image shell. The existing 50-row review table remains the reference-by-reference record; unavailable references are not treated as fully inspected interaction designs.
+
+The most transferable current patterns were:
+- **Progressive product storytelling:** Lusion, Apple and Prometheus present a clear subject and reveal its parts in an ordered sequence. VENDORA should use this to explain product identity, variant, branch signal and physical destination—not imitate their effects.
+- **Useful spatial exploration:** Bruno Simon and Star Atlas make controls, camera modes and reset paths explicit. The Store World already has camera presets, a floor-map fallback and direct zone exploration.
+- **Clear operating steps:** Don't Board Me's process structure, Prometheus' process explanation and Linear's workflow UI support a practical first-store sequence.
+- **Taxonomy and browse discipline:** Mana, Simply Chocolate, Holographik, Merci Michel and Monks use categories and navigable product/service groupings. VENDORA already uses searchable apparel categories and branch/variant filters.
+- **Editorial restraint:** Immersive Garden, Rejouice, A24, Frans Hals and Unseen support calm hierarchy, large imagery and purposeful interaction. VENDORA keeps its fashion-editorial palette and avoids noise, mandatory audio and ornamental motion.
+
+### New adaptation: first-store pilot planner
+
+Added `/pilot-planner/` as a local planning tool. A retailer can select store scope, apparel category, catalogue state, stock-source status, physical-map coverage, associate workflow and the primary pilot question. The page generates a practical workstream sequence, measurement plan and copyable outline.
+
+The planner does not collect personal information, upload files, write to a backend, estimate ROI or manufacture a readiness score. Its output is a planning aid only. Physical verification and retailer-approved data access remain human and operational prerequisites.
