@@ -101,7 +101,6 @@ assert.doesNotMatch(homepage,/landing-editorial\.js/);
 assert.match(homepage,/Find the piece/);
 assert.ok(homepage.includes("data-experience-mode-toggle"));
 assert.ok(showcase.includes("data-experience-mode-toggle"));
-assert.ok(storeWorldPage.includes("data-experience-mode-toggle"));
 assert.ok(experienceMode.includes("navigator.hardwareConcurrency"));
 assert.ok(experienceMode.includes("navigator.deviceMemory"));
 assert.ok(experienceMode.includes("connection?.saveData"));
@@ -240,6 +239,7 @@ assert.match(scrollCss,/body\.se-motion-paused \.se-reveal\{opacity:1!important/
 for(const p of premiumPages){assert.ok(read(p).includes("/assets/scroll-experience.css?v=20261230-scroll1"),`Scroll experience stylesheet missing from ${p}`);assert.ok(read(p).includes("/assets/scroll-experience.js?v=20261230-scroll1"),`Scroll experience script missing from ${p}`);}
 
 const storeWorldPage=read("site/store-world/index.html");
+assert.ok(storeWorldPage.includes("data-experience-mode-toggle"));
 const storeWorldCss=read("site/assets/store-world.css");
 const storeWorldJs=read("site/assets/store-world.js");
 assert.ok(homepage.includes('href="/store-world/">Store World'));
