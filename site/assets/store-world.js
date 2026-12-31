@@ -78,7 +78,7 @@
     ["STEP 06 / ASSOCIATE RETRIEVAL","Close the loop with an outcome.","Record found or not found as a simulated associate event. In a real pilot this would require an authenticated operational workflow."]
   ];
 
-  let sceneController=null;
+  let sceneController=null,threeModulePromise=null,spatialObserver=null,spatialLoading=false;
   function setStep(next){
     state.step=Math.max(0,Math.min(5,next));
     const copy=stageCopy[state.step];
@@ -658,8 +658,42 @@
     return sceneController;
   }
 
-  initUI();
-  import("https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js")
-    .then(THREE=>{sceneController=initThree(THREE)||null;sceneController?.setTarget(state.mode==="journey"?observation().location?.zone:state.exploreZone);})
-    .catch(error=>{console.warn("VENDORA Store World WebGL module unavailable:",error);fallbackScene("The 3D module could not load in this browser. The interactive floor map and product journey remain available.");});
+  function setSpatialControlsEnabled(enabled){
+    $$("[data-camera-view],[data-zoom],[data-reset-view],[data-motion-toggle]").forEach(button=>{button.disabled=!enabled;});
+  }
+  async function loadThreeScene(){
+    if(sceneController||spatialLoading||window.VENDORAExperience?.getEffectiveMode?.()==="lightweight")return;
+    spatialLoading=true;
+    try{
+      if(!threeModulePromise)threeModulePromise=import("https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js");
+      const THREE=await threeModulePromise;
+      if(window.VENDORAExperience?.getEffectiveMode?.()==="lightweight")return;
+      sceneController=initThree(THREE)||null;setSpatialControlsEnabled(Boolean(sceneController));
+      sceneController?.setTarget(state.mode==="journey"?observation().location?.zone:state.exploreZone);
+    }catch(error){
+      threeModulePromise=null;console.warn("VENDORA Store World WebGL module unavailable:",error);
+      fallbackScene("The 3D module could not load in this browser. The interactive floor map and product journey remain available.");setSpatialControlsEnabled(false);
+    }finally{spatialLoading=false;}
+  }
+  function watchSceneUntilVisible(){
+    const host=$("[data-scene-host]");
+    if(!host||window.VENDORAExperience?.getEffectiveMode?.()==="lightweight")return;
+    spatialObserver?.disconnect();
+    if("IntersectionObserver"in window){
+      spatialObserver=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting)){spatialObserver?.disconnect();loadThreeScene();}
+      },{rootMargin:"280px 0px"});
+      spatialObserver.observe(host);
+    }else loadThreeScene();
+  }
+  function syncSpatialMode(effective){
+    if(effective==="lightweight"){
+      spatialObserver?.disconnect();sceneController?.pause(true);setSpatialControlsEnabled(false);
+      fallbackScene("Lightweight mode is active. The 3D scene is off; the interactive floor map and product journey remain fully usable.");
+    }else if(sceneController){sceneController.pause(false);setSpatialControlsEnabled(true);}
+    else{setSpatialControlsEnabled(false);fallbackScene("Preparing the 3D store. The interactive floor map below remains available without WebGL.");watchSceneUntilVisible();}
+  }
+  initUI();setSpatialControlsEnabled(false);
+  syncSpatialMode(window.VENDORAExperience?.getEffectiveMode?.()||"immersive");
+  window.addEventListener("vendora:experience-mode-change",event=>syncSpatialMode(event.detail?.effective||window.VENDORAExperience?.getEffectiveMode?.()||"immersive"));
 })();

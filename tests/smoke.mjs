@@ -8,6 +8,8 @@ const read=(p)=>fs.readFileSync(path.join(root,p),"utf8");
 
 for(const p of [
   "site/index.html",
+  "site/assets/experience-mode.js",
+  "site/assets/experience-mode.css",
   "site/pilot-planner/index.html",
   "site/assets/pilot-planner.css",
   "site/assets/pilot-planner.js",
@@ -58,6 +60,8 @@ const pilotPlanner=read("site/pilot-planner/index.html");
 const pilotPlannerJs=read("site/assets/pilot-planner.js");
 const pilotPlannerCss=read("site/assets/pilot-planner.css");
 const motion=read("site/assets/signature-motion.js");
+const experienceMode=read("site/assets/experience-mode.js");
+const experienceModeCss=read("site/assets/experience-mode.css");
 const motionCss=read("site/assets/signature-motion.css");
 const multiBranchMigration=read("supabase/migrations/20261228131500_allow_branch_scoped_variant_rows_in_atomic_catalog_import.sql");
 
@@ -95,8 +99,22 @@ assert.match(homepage,/signature-motion\.js/);
 assert.match(homepage,/landing-editorial\.css/);
 assert.doesNotMatch(homepage,/landing-editorial\.js/);
 assert.match(homepage,/Find the piece/);
+assert.ok(homepage.includes("data-experience-mode-toggle"));
+assert.ok(showcase.includes("data-experience-mode-toggle"));
+assert.ok(storeWorldPage.includes("data-experience-mode-toggle"));
+assert.ok(experienceMode.includes("navigator.hardwareConcurrency"));
+assert.ok(experienceMode.includes("navigator.deviceMemory"));
+assert.ok(experienceMode.includes("connection?.saveData"));
+assert.ok(experienceMode.includes("vendora:experience-mode-change"));
+assert.ok(experienceModeCss.includes("vendora-lightweight"));
+assert.ok(!read("site/assets/vendora-world.js").startsWith("import * as THREE"));
+assert.ok(read("site/assets/vendora-world.js").includes("import(threeUrl)"));
+assert.ok(read("site/assets/vendora-world.js").includes("IntersectionObserver"));
+assert.ok(storeWorldJs.includes("function watchSceneUntilVisible"));
+assert.ok(storeWorldJs.includes("Lightweight mode is active"));
 assert.ok(homepage.includes("/pilot-planner/"),"Homepage should link to the first-store pilot planner.");
 assert.ok(showcase.includes("/pilot-planner/"),"Showcase should link to the first-store pilot planner.");
+assert.ok(showcase.includes("Choose Auto, Lightweight or Immersive rendering"));
 assert.ok(pilotPlanner.includes("data-pp-workstreams"));
 assert.ok(pilotPlanner.includes("data-pp-measures"));
 assert.ok(pilotPlanner.includes("Your selections stay in this page"));

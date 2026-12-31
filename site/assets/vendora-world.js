@@ -1,6 +1,16 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js';
-
 (() => {
+"use strict";
+const threeUrl="https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js";
+const hosts=Array.from(document.querySelectorAll(".signal-visual-shell,.hero-art"));
+let started=false,loading=false,observer=null;
+const mode=()=>window.VENDORAExperience?.getEffectiveMode?.()||"immersive";
+const startWorld=()=>{
+ if(started||loading||mode()==="lightweight"||!hosts.length)return;
+ loading=true;observer?.disconnect();
+ import(threeUrl).then(THREE=>{
+  loading=false;if(mode()==="lightweight")return;started=true;
+  const buildWorld=()=>{
+
   'use strict';
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const mobile = window.matchMedia?.('(max-width: 680px)').matches ?? false;
@@ -511,4 +521,24 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     if(storyRig)storyRig.setProgress(clamp((event.detail?.step||0)/4,0,1));
   });
   if(storyRig)storyRig.setProgress(0);
+  window.VENDORAWorldRuntime={pause:value=>window.dispatchEvent(new CustomEvent("vendora:motion-toggle",{detail:{paused:Boolean(value)}}))};
+
+  };
+  buildWorld();
+ }).catch(error=>{loading=false;console.warn("VENDORA spatial scene could not load:",error);});
+};
+const armWorld=()=>{
+ if(started||loading||mode()==="lightweight"||!hosts.length)return;
+ observer?.disconnect();
+ if("IntersectionObserver"in window){
+  observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))startWorld();},{rootMargin:"320px 0px"});
+  hosts.forEach(host=>observer.observe(host));
+ }else startWorld();
+};
+window.addEventListener("vendora:experience-mode-change",event=>{
+ if(event.detail?.effective==="lightweight"){observer?.disconnect();window.VENDORAWorldRuntime?.pause?.(true);}
+ else if(started)window.VENDORAWorldRuntime?.pause?.(false);
+ else armWorld();
+});
+armWorld();
 })();

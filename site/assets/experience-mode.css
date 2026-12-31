@@ -1,0 +1,14 @@
+.experience-mode-button,.sw-mode-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 10px;border:1px solid rgba(215,193,160,.48);border-radius:2px;background:transparent;color:inherit;font:700 7px/1 "DM Sans",Arial,sans-serif;letter-spacing:.1em;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.experience-mode-button:before,.sw-mode-toggle:before{content:"";width:5px;height:5px;border-radius:50%;background:#b89a72;flex:0 0 5px}
+.experience-mode-button[data-effective="lightweight"]:before,.sw-mode-toggle[data-effective="lightweight"]:before{background:#9b8d7c}
+.experience-mode-button:hover,.sw-mode-toggle:hover{border-color:#c7aa83;background:rgba(255,255,255,.06)}
+.experience-mode-button:focus-visible,.sw-mode-toggle:focus-visible{outline:2px solid #c7aa83;outline-offset:3px}
+body.brand-home .experience-mode-button{color:#e4d5bd}
+body.brand-store-world .sw-mode-toggle{color:#f3f0e9}
+body.brand-showcase .experience-mode-button{color:#756a5c;border-color:#cfc6b8}
+body.vendora-lightweight .v26-noise,body.vendora-lightweight .v26-cursor{display:none!important}
+body.vendora-lightweight canvas[data-vendora-scene],body.vendora-lightweight .vendora-webgl-canvas,body.vendora-lightweight .sw-scene-host canvas{display:none!important}
+body.vendora-lightweight .hero-art,body.vendora-lightweight .hero-art-main,body.vendora-lightweight .hero-signal-card,body.vendora-lightweight .signal-visual-shell{animation:none!important;transition:none!important;translate:none!important;transform:none!important;filter:none!important;backdrop-filter:none!important;will-change:auto!important}
+body.vendora-lightweight .v28-scene-hint,body.vendora-lightweight .v28-scene-hint-story{display:none!important}
+body.vendora-lightweight .se-reveal,body.vendora-lightweight .se-image-reveal{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+@media(max-width:760px){.experience-mode-button,.sw-mode-toggle{min-height:32px;padding-inline:7px;font-size:6px}}
