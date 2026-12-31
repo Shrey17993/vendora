@@ -12,3 +12,9 @@ body.vendora-lightweight .hero-art,body.vendora-lightweight .hero-art-main,body.
 body.vendora-lightweight .v28-scene-hint,body.vendora-lightweight .v28-scene-hint-story{display:none!important}
 body.vendora-lightweight .se-reveal,body.vendora-lightweight .se-image-reveal{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
 @media(max-width:760px){.experience-mode-button,.sw-mode-toggle{min-height:32px;padding-inline:7px;font-size:6px}}
+
+html[data-vendora-effective-mode="lightweight"]{scroll-behavior:auto}
+body.vendora-lightweight *,body.vendora-lightweight *::before,body.vendora-lightweight *::after{animation-delay:0ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+body.vendora-lightweight .hero-art,body.vendora-lightweight .hero-art-index,body.vendora-lightweight .hero-art-detail,body.vendora-lightweight .hero-signal-card{opacity:1!important;transform:none!important;translate:none!important;filter:none!important;backdrop-filter:none!important;will-change:auto!important}
+body.vendora-lightweight .journey-five .journey-step,body.vendora-lightweight .value-grid .value-card,body.vendora-lightweight .trust-grid .trust-card,body.vendora-lightweight .store-graph-flow span,body.vendora-lightweight .store-graph-flow i{opacity:1!important;transform:none!important}
+body.vendora-lightweight .v28-motion-toggle{display:none!important}

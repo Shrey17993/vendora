@@ -13,6 +13,26 @@
   };
   const read=()=>{try{const saved=localStorage.getItem(storageKey);return modes.includes(saved)?saved:"auto";}catch(_error){return "auto";}};
   let preference=read(),effective="immersive",reasons=[];
+  const enhancedScriptDescriptors=Array.from(document.querySelectorAll("script[data-vendora-enhanced-script][data-src]"));
+  const loadedEnhancedSources=new Set();
+  let enhancedScriptsLoading=false;
+  const loadEnhancedScripts=()=>{
+    if(enhancedScriptsLoading||effective!=="immersive"||!enhancedScriptDescriptors.length)return;
+    enhancedScriptsLoading=true;
+    const loadNext=()=>{
+      if(effective!=="immersive"){enhancedScriptsLoading=false;return;}
+      const descriptor=enhancedScriptDescriptors.find(node=>node.dataset.src&&!loadedEnhancedSources.has(node.dataset.src));
+      if(!descriptor){enhancedScriptsLoading=false;return;}
+      const src=descriptor.dataset.src,script=document.createElement("script");
+      if(descriptor.hasAttribute("data-module"))script.type="module";
+      script.src=src;script.async=false;
+      const complete=()=>{loadedEnhancedSources.add(src);loadNext();};
+      script.addEventListener("load",complete,{once:true});
+      script.addEventListener("error",complete,{once:true});
+      document.head.append(script);
+    };
+    loadNext();
+  };
   const buttons=()=>Array.from(document.querySelectorAll("[data-experience-mode-toggle]"));
   const paint=()=>buttons().forEach(button=>{
     button.textContent="MODE · "+labels[preference];button.dataset.mode=preference;button.dataset.effective=effective;
@@ -24,6 +44,7 @@
     document.documentElement.dataset.vendoraExperienceMode=preference;document.documentElement.dataset.vendoraEffectiveMode=effective;
     document.body?.classList.toggle("vendora-lightweight",effective==="lightweight");paint();
     if(announce)window.dispatchEvent(new CustomEvent("vendora:experience-mode-change",{detail:{mode:preference,effective,reasons:reasons.slice()}}));
+    if(effective==="immersive")loadEnhancedScripts();
   };
   const setMode=next=>{
     if(!modes.includes(next))return;preference=next;

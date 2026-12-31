@@ -66,3 +66,6 @@ The most transferable lessons: Oryzo/Casa di Solare for one-object storytelling;
 ## Implementation outcome
 
 Added site-wide **Auto / Lightweight / Immersive** profiles. Auto uses browser hints for reduced-motion, Save-Data, connection type, CPU core count and device-memory hint. Lightweight skips Three.js downloads and decorative motion while preserving HTML and the SVG map. Immersive loads Three.js only when a scene approaches the viewport. Explicit overrides are saved locally; Auto is default and sends no telemetry. Browser hints are approximate and can be overridden.
+
+
+**Performance follow-up:** The homepage now keeps its nine optional choreography, canvas-story, GSAP/ScrollTrigger, WebGL and cursor/transition scripts inert until the effective mode is **Immersive**. Auto/Lightweight therefore avoids those script requests; the shopper flow, content, SVG floor map and chapter navigation remain available. The module loader preserves dependency order and continues if an optional asset fails. See [Adaptive experience architecture](VENDORA-ADAPTIVE-EXPERIENCE.md).
