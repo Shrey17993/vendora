@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/brand-system.css">
 <link rel="stylesheet" href="/assets/prism-palette.css?v=20261230-quiet-03">
-<link rel="stylesheet" href="/assets/store-world.css?v=20261231-world1">
+<link rel="stylesheet" href="/assets/store-world.css?v=20261231-ledger1">
 <title>VENDORA Store World — Walk the store. Find the piece.</title>
 </head>
 <body class="brand-page brand-store-world">
@@ -216,6 +216,55 @@
     </div>
   </section>
 
+  <section class="sw-ledger-section" id="sw-readiness" aria-labelledby="sw-ledger-title">
+    <div class="sw-wrap">
+      <div class="sw-ledger-intro">
+        <div class="sw-ledger-copy">
+          <p class="sw-eyebrow"><span></span> OPERATIONS / SAMPLE READINESS LEDGER</p>
+          <h2 id="sw-ledger-title">Separate the signal.<br><em>Choose the next action.</em></h2>
+          <p>Inspect every sample product-size-branch observation in one place. Inventory freshness and rack mapping stay separate, and a strong record still requires an associate to confirm physical presence.</p>
+        </div>
+        <div class="sw-ledger-stats" aria-label="Sample observation summary">
+          <article><small>OBSERVATIONS</small><strong data-ledger-total>—</strong><span>PRODUCT × SIZE × BRANCH</span></article>
+          <article><small>ASSOCIATE-CHECK CANDIDATES</small><strong data-ledger-candidates>—</strong><span>RECENT POSITIVE + MAPPED</span></article>
+          <article><small>NEEDS REVIEW</small><strong data-ledger-review>—</strong><span>NOT READY FOR A RACK CHECK</span></article>
+          <article><small>UNKNOWN STOCK SIGNALS</small><strong data-ledger-unknown>—</strong><span>NO QUANTITY SUPPLIED</span></article>
+        </div>
+      </div>
+
+      <div class="sw-ledger-toolbar">
+        <label>Find product, SKU or size
+          <input type="search" data-ledger-search placeholder="Search name, VD-1001 or size M" autocomplete="off">
+        </label>
+        <label>Decision state
+          <select data-ledger-state-filter>
+            <option value="all">All observations</option>
+            <option value="candidate">Associate-check candidates</option>
+            <option value="review">Needs review</option>
+            <option value="zero">Zero quantity observed</option>
+            <option value="unknown">Unknown stock signal</option>
+          </select>
+        </label>
+        <label>Branch
+          <select data-ledger-branch-filter>
+            <option value="all">All sample branches</option>
+            <option value="flagship">Sample flagship</option>
+            <option value="city">Sample city store</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="sw-ledger-table-wrap">
+        <table class="sw-ledger-table">
+          <thead><tr><th scope="col">PRODUCT / VARIANT</th><th scope="col">BRANCH</th><th scope="col">INVENTORY OBSERVATION</th><th scope="col">LOCATION RECORD</th><th scope="col">NEXT OPERATIONAL STEP</th><th scope="col"><span class="sw-visually-hidden">Inspect</span></th></tr></thead>
+          <tbody data-ledger-rows><tr><td colspan="6">Preparing synthetic sample observations…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="sw-ledger-footer"><span data-ledger-visible aria-live="polite">Showing sample observations…</span><span>32 SAMPLE RECORDS · FICTIONAL DATA · NO LIVE RETAILER FEED</span></div>
+      <p class="sw-ledger-boundary">A candidate is not a stock guarantee. It means only that the sample quantity is positive, the sample observation is at most four hours old, and a location record exists. The rack still needs an associate check.</p>
+    </div>
+  </section>
+
   <section class="sw-method-section" id="sw-method">
     <div class="sw-wrap">
       <div class="sw-section-heading sw-method-heading">
@@ -238,6 +287,6 @@
   </section>
 </main>
 <footer class="sw-footer"><div class="sw-wrap"><a class="sw-brand sw-footer-brand" href="/"><span class="sw-brand-mark">V</span><span>VENDORA</span></a><div class="sw-footer-links"><a href="/">Home</a><a href="/showcase/">Platform tour</a><a href="/investors/">Company thesis</a><a href="/privacy/">Privacy</a></div><p>© 2026 VENDORA · SAMPLE EXPERIENCE · SYNTHETIC DATA</p></div></footer>
-<script type="module" src="/assets/store-world.js?v=20261231-world1"></script>
+<script type="module" src="/assets/store-world.js?v=20261231-ledger1"></script>
 </body>
 </html>

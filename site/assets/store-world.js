@@ -180,6 +180,106 @@
     });
   }
 
+  function classifyReadiness(record){
+    const hasQuantity=record.qty!==null&&record.qty!==undefined;
+    const hasTimestamp=record.ageHours!==null&&record.ageHours!==undefined;
+    const hasLocation=Boolean(record.location);
+    const positive=hasQuantity&&record.qty>0;
+    const inventoryText=hasQuantity?record.qty+" unit"+(record.qty===1?"":"s")+" · "+ageLabel(record.ageHours):"No quantity supplied";
+    const locationText=hasLocation?[record.location.floor,record.location.zone,record.location.aisle,record.location.bay,record.location.rack].filter(Boolean).join(" · "):"No rack map record";
+
+    if(!hasQuantity){
+      return {group:"unknown",label:"Unknown stock signal",inventoryText,locationText,action:hasLocation?"Resolve stock source":"Resolve stock + rack",reason:hasLocation?"A location record exists, but no branch quantity was supplied.":"Neither a usable quantity nor a rack destination is recorded."};
+    }
+    if(record.qty===0){
+      return {group:"zero",label:"Zero quantity observed",inventoryText,locationText,action:"Check another branch",reason:"This branch has no positive quantity in the sample observation."};
+    }
+    if(!hasLocation){
+      const stale=hasTimestamp&&record.ageHours>4;
+      return {group:"attention",label:"Positive · no rack map",inventoryText,locationText,action:stale?"Refresh signal + map rack":hasTimestamp?"Add rack mapping":"Add timestamp + rack map",reason:stale?"The positive quantity is older than four hours and has no mapped destination.":"A positive quantity does not provide a physical rack address."};
+    }
+    if(!hasTimestamp){
+      return {group:"attention",label:"Positive · age unknown",inventoryText,locationText,action:"Add observation timestamp",reason:"The quantity and map record exist, but freshness cannot be assessed."};
+    }
+    if(record.ageHours>4){
+      return {group:"attention",label:record.ageHours>24?"Positive · stale":"Positive · aging",inventoryText,locationText,action:"Refresh stock signal",reason:"The sample observation is older than the four-hour candidate window."};
+    }
+    return {group:"candidate",label:"Associate-check candidate",inventoryText,locationText,action:"Associate check",reason:"Recent positive sample quantity + mapped rack. Physical presence still needs confirmation."};
+  }
+
+  function renderReadinessLedger(){
+    const host=$("[data-ledger-rows]");
+    if(!host)return;
+    const search=($("[data-ledger-search]")?.value||"").trim().toLowerCase();
+    const decisionFilter=$("[data-ledger-state-filter]")?.value||"all";
+    const branchFilter=$("[data-ledger-branch-filter]")?.value||"all";
+    const entries=[];
+    products.forEach(item=>{
+      Object.keys(item.variants).forEach(size=>{
+        ["flagship","city"].forEach(branch=>{
+          const record=item.variants[size]?.[branch]||{qty:null,ageHours:null,location:null};
+          entries.push({item,size,branch,record,decision:classifyReadiness(record)});
+        });
+      });
+    });
+    const counts={candidate:0,attention:0,zero:0,unknown:0};
+    entries.forEach(entry=>counts[entry.decision.group]++);
+    $("[data-ledger-total]").textContent=String(entries.length);
+    $("[data-ledger-candidates]").textContent=String(counts.candidate);
+    $("[data-ledger-review]").textContent=String(entries.length-counts.candidate);
+    $("[data-ledger-unknown]").textContent=String(counts.unknown);
+
+    const filtered=entries.filter(entry=>{
+      const branchName=entry.branch==="flagship"?"Sample flagship":"Sample city store";
+      const searchable=[entry.item.name,entry.item.id,entry.size,branchName,entry.decision.inventoryText,entry.decision.locationText].join(" ").toLowerCase();
+      const matchesSearch=!search||searchable.includes(search);
+      const matchesBranch=branchFilter==="all"||entry.branch===branchFilter;
+      const group=entry.decision.group;
+      const matchesDecision=decisionFilter==="all"||
+        (decisionFilter==="review"&&group!=="candidate")||
+        group===decisionFilter;
+      return matchesSearch&&matchesBranch&&matchesDecision;
+    });
+    host.replaceChildren();
+    if(!filtered.length){
+      const row=document.createElement("tr"),cell=document.createElement("td");
+      cell.colSpan=6;cell.className="sw-ledger-empty";cell.textContent="No sample observations match these filters. Clear the search or choose another decision state.";
+      row.append(cell);host.append(row);
+    }
+    filtered.forEach(entry=>{
+      const {item,size,branch,record,decision}=entry;
+      const row=document.createElement("tr");
+      row.dataset.readiness=decision.group;
+      row.dataset.selected=String(item.id===state.productId&&size===state.size&&branch===state.branch);
+      const productCell=document.createElement("td"),productName=document.createElement("strong"),productMeta=document.createElement("small");
+      productName.textContent=item.name;productMeta.textContent=item.id+" · SIZE "+size;productCell.className="sw-ledger-product";productCell.append(productName,productMeta);
+      const branchCell=document.createElement("td");branchCell.textContent=branch==="flagship"?"Sample flagship":"Sample city store";
+      const inventoryCell=document.createElement("td"),signal=document.createElement("span"),inventoryMeta=document.createElement("small");
+      signal.className="sw-ledger-signal";signal.dataset.state=decision.group;signal.textContent=decision.label;
+      inventoryMeta.textContent=decision.inventoryText;inventoryCell.append(signal,inventoryMeta);
+      const locationCell=document.createElement("td"),locationText=document.createElement("span"),locationMeta=document.createElement("small");
+      locationText.className="sw-ledger-location";locationText.textContent=record.location?record.location.zone+" · "+record.location.rack:"No map record";
+      locationMeta.textContent=record.location?record.location.floor+" · "+record.location.aisle+" · "+record.location.bay:"LOCATION NOT MAPPED";
+      locationCell.append(locationText,locationMeta);
+      const actionCell=document.createElement("td"),action=document.createElement("strong"),reason=document.createElement("small");
+      action.className="sw-ledger-action";action.textContent=decision.action;reason.textContent=decision.reason;actionCell.append(action,reason);
+      const inspectCell=document.createElement("td"),inspect=document.createElement("button");
+      inspect.type="button";inspect.className="sw-ledger-inspect";inspect.textContent="Inspect";
+      inspect.setAttribute("aria-label","Inspect "+item.name+", size "+size+", "+(branch==="flagship"?"sample flagship":"sample city store"));
+      inspect.addEventListener("click",()=>{
+        state.productId=item.id;state.size=size;state.branch=branch;state.mode="journey";
+        state.exploreZone=record.location?.zone||state.exploreZone;state.outcome=null;state.step=3;
+        const branchSelect=$("[data-branch-select]");if(branchSelect)branchSelect.value=branch;
+        render();
+        const motionReduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
+        $(".sw-workbench")?.scrollIntoView({block:"start",behavior:motionReduced?"auto":"smooth"});
+      });
+      inspectCell.append(inspect);row.append(productCell,branchCell,inventoryCell,locationCell,actionCell,inspectCell);host.append(row);
+    });
+    const visible=$("[data-ledger-visible]");
+    if(visible)visible.textContent="Showing "+filtered.length+" of "+entries.length+" sample observations";
+  }
+
   function render(){
     const item=product(),record=observation(),stock=stockSummary(record),location=record.location;
     $("[data-selected-name]").textContent=item.name;
@@ -212,6 +312,7 @@
     renderSizes();
     renderBranchComparison(item);
     renderLineage(item,record,location);
+    renderReadinessLedger();
     renderMap(selectedDestination,location?.zone||null);
     sceneController?.setTarget(selectedDestination);
     sceneController?.setProductTone(item.tone);
@@ -266,6 +367,9 @@
 
   function initUI(){
     $("[data-product-search]")?.addEventListener("input",renderProducts);
+    $("[data-ledger-search]")?.addEventListener("input",renderReadinessLedger);
+    $("[data-ledger-state-filter]")?.addEventListener("change",renderReadinessLedger);
+    $("[data-ledger-branch-filter]")?.addEventListener("change",renderReadinessLedger);
     $("[data-product-list]")?.addEventListener("click",event=>{
       const button=event.target.closest("[data-product-id]");if(button)chooseProduct(button.dataset.productId);
     });
