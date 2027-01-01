@@ -1,6 +1,6 @@
 # VENDORA adaptive experience architecture
 
-**Updated:** 31 December 2026
+**Updated:** 1 January 2027
 
 ## Design decision
 
@@ -24,7 +24,7 @@ The HTML workflow and SVG floor map are the functional baseline. 3D is explanato
 | Lightweight | Explicit visitor override or Auto fallback. | Does not request the optional homepage motion, GSAP/ScrollTrigger, Canvas story or WebGL scene scripts. Decorative animation is flattened, canvases are hidden, and the HTML journey plus SVG floor map remain available. |
 | Immersive | Explicit visitor override or Auto on a capable profile. | Loads optional enhancement scripts sequentially, preserving GSAP → ScrollTrigger → GSAP consumers. The Three.js scene still waits until its visual host approaches the viewport before importing Three.js. |
 
-Browser hints are approximate and not hardware benchmarks. Visitors can override Auto. Preferences are stored in localStorage only; no telemetry is sent.
+Browser hints are approximate and not hardware benchmarks. Visitors can override Auto. A system-level reduced-motion preference always forces Lightweight, even when Immersive was selected, and changing that system preference is applied immediately. Preferences are stored in localStorage only; no telemetry is sent.
 
 ## Loading architecture
 
@@ -43,7 +43,7 @@ Loaded only in Immersive mode:
 - the Three.js scene module
 - optional cursor and interaction polish
 
-The optional scripts are represented by inert `application/x-vendora-enhanced` script descriptors. `experience-mode.js` creates executable script elements only when the effective mode is Immersive. They are loaded in document order, and a failed optional request does not block the rest of the page.
+The optional scripts are represented by inert `application/x-vendora-enhanced` script descriptors. `experience-mode.js` creates executable script elements only when the effective mode is Immersive. They are loaded in document order, and a failed optional request does not block the rest of the page. This same policy now covers the homepage, Showcase, retailer enquiry page and company thesis; the lightweight HTML, form and core product interactions remain available without GSAP or ScrollTrigger downloads.
 
 The Three.js module independently waits for a visible scene host. Lightweight mode therefore avoids both the optional module request and the separate Three.js library request.
 
@@ -66,3 +66,8 @@ The Three.js module independently waits for a visible scene host. Lightweight mo
 ## Verification
 
 The repository smoke test checks that the optional scripts remain inert in the HTML, that the loader only runs in Immersive mode, and that the required core files remain present. GitHub Actions is the automated validation; real-device profiling and independent visual browser QA remain separate checks.
+
+
+## Accessibility and public conversion routes
+
+The experience-mode control is available on the homepage, Showcase, Store World, retailer enquiry page and company thesis. The selected preference is shared across these routes through the same local browser setting. System reduced motion is non-overridable by the site control: Immersive can be requested, but decorative script loading remains disabled until the operating-system setting permits motion. Lightweight CSS also forces reveal content into its visible resting state and removes decorative chapter rails so content never depends on an animation library to appear.

@@ -26,12 +26,14 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;background:#0811
 <link rel="stylesheet" href="/assets/immersion-2026.css?v=20261230-quiet-02">
 <link rel="stylesheet" href="/assets/prism-palette.css?v=20261230-quiet-03">
   <link rel="stylesheet" href="/assets/scroll-experience.css?v=20261230-scroll1">
+<link rel="stylesheet" href="/assets/experience-mode.css?v=20270101-mode3">
 </head>
 <body class="brand-page brand-early-access">
 <header><div class="wrap nav">
   <a class="brand" href="/" aria-label="VENDORA home"><span class="mark"><span>V</span></span><span class="brand-name">VENDORA</span></a>
   <nav class="navlinks" id="navLinks" aria-label="Page navigation"><a href="/#experience">Experience</a><a href="/showcase/">Platform tour</a><a href="/investors/">Company</a><a href="/pilot-planner/">Pilot planner</a></nav>
   <details class="brand-mobile-menu"><summary>Menu</summary><div class="brand-mobile-menu__panel"><a href="/">Main website</a><a href="/#experience">Shopper experience</a><a href="/showcase/">Platform tour</a><a href="/investors/">Company</a><a href="/pilot-planner/">Pilot planner</a></div></details>
+<button type="button" class="experience-mode-button" data-experience-mode-toggle>MODE · AUTO</button>
 </div></header>
 <main><div class="wrap content">
   <div class="intro"><div class="kicker">For fashion and apparel retailers / first-store pilot</div><h1>Make your store<br><em>searchable from within.</em></h1><p>Bring VENDORA into one store and one agreed category. Connect approved product data, validate the physical rack map, and test a continuous shopper journey — before deciding what should scale.</p></div>
@@ -63,11 +65,14 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;background:#0811
 </div></main>
 <footer><div class="wrap footer"><span>© 2026 VENDORA · START NARROW. THINK NETWORK-WIDE.</span><span><a href="/">Back to VENDORA</a> · <a href="/privacy/">Privacy</a></span></div></footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/experience-mode.js?v=20270101-mode3" defer></script>
 <script src="/assets/signature-motion.js?v=20261230-scroll1" defer></script>
-<script src="/assets/immersive-story.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js" defer></script>
-<script src="/assets/immersion-2026.js?v=20261230-scroll1" defer></script>
-<script src="/assets/experience-interactions.js?v=20261230" defer></script>
-  <script src="/assets/scroll-experience.js?v=20261230-scroll1" defer></script>
+<!-- Optional motion dependencies are not requested in Auto/Lightweight mode on constrained devices. -->
+
+<script type="application/x-vendora-enhanced" data-vendora-enhanced-script data-src="/assets/immersive-story.js"></script>
+<script type="application/x-vendora-enhanced" data-vendora-enhanced-script data-src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
+<script type="application/x-vendora-enhanced" data-vendora-enhanced-script data-src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
+<script type="application/x-vendora-enhanced" data-vendora-enhanced-script data-src="/assets/immersion-2026.js?v=20261230-scroll1"></script>
+<script type="application/x-vendora-enhanced" data-vendora-enhanced-script data-src="/assets/experience-interactions.js?v=20261230"></script>
+<script src="/assets/scroll-experience.js?v=20261230-scroll1" defer></script>
 </body></html>

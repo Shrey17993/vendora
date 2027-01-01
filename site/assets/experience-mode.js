@@ -36,11 +36,11 @@
   const buttons=()=>Array.from(document.querySelectorAll("[data-experience-mode-toggle]"));
   const paint=()=>buttons().forEach(button=>{
     button.textContent="MODE · "+labels[preference];button.dataset.mode=preference;button.dataset.effective=effective;
-    const status=preference==="auto"?"Auto currently uses "+(effective==="lightweight"?"Lightweight":"Immersive"):labels[preference]+" mode is active";
+    const status=preference==="auto"?"Auto currently uses "+(effective==="lightweight"?"Lightweight":"Immersive"):preference==="immersive"&&effective==="lightweight"?"Reduced-motion preference keeps visual enhancements off.":labels[effective]+" mode is active";
     button.setAttribute("aria-label","Experience mode "+labels[preference]+". "+status+". Activate to cycle modes.");button.title=status+". Activate to change mode.";
   });
   const apply=announce=>{
-    reasons=lowReasons();effective=preference==="auto"?(reasons.length?"lightweight":"immersive"):preference;
+    reasons=lowReasons();const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;effective=reducedMotion?"lightweight":preference==="auto"?(reasons.length?"lightweight":"immersive"):preference;
     document.documentElement.dataset.vendoraExperienceMode=preference;document.documentElement.dataset.vendoraEffectiveMode=effective;
     document.body?.classList.toggle("vendora-lightweight",effective==="lightweight");paint();
     if(announce)window.dispatchEvent(new CustomEvent("vendora:experience-mode-change",{detail:{mode:preference,effective,reasons:reasons.slice()}}));
@@ -54,6 +54,6 @@
   buttons().forEach(button=>button.addEventListener("click",()=>setMode(modes[(modes.indexOf(preference)+1)%modes.length])));
   window.VENDORAExperience={getMode:()=>preference,getEffectiveMode:()=>effective,getLowCapabilityReasons:()=>reasons.slice(),setMode};
   apply(false);
-  const refresh=()=>{if(preference==="auto")apply(true);};
+  const refresh=()=>apply(true);
   window.matchMedia?.("(prefers-reduced-motion: reduce)")?.addEventListener?.("change",refresh);connection?.addEventListener?.("change",refresh);
 })();

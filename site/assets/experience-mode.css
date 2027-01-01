@@ -18,3 +18,7 @@ body.vendora-lightweight *,body.vendora-lightweight *::before,body.vendora-light
 body.vendora-lightweight .hero-art,body.vendora-lightweight .hero-art-index,body.vendora-lightweight .hero-art-detail,body.vendora-lightweight .hero-signal-card{opacity:1!important;transform:none!important;translate:none!important;filter:none!important;backdrop-filter:none!important;will-change:auto!important}
 body.vendora-lightweight .journey-five .journey-step,body.vendora-lightweight .value-grid .value-card,body.vendora-lightweight .trust-grid .trust-card,body.vendora-lightweight .store-graph-flow span,body.vendora-lightweight .store-graph-flow i{opacity:1!important;transform:none!important}
 body.vendora-lightweight .v28-motion-toggle{display:none!important}
+
+/* Lightweight is a complete content mode: never leave scroll reveals hidden when motion bundles are skipped. */
+body.vendora-lightweight .reveal,body.vendora-lightweight .motion-reveal,body.vendora-lightweight .se-reveal,body.vendora-lightweight .se-image-reveal{opacity:1!important;transform:none!important;translate:none!important;clip-path:none!important;filter:none!important;transition:none!important;animation:none!important;will-change:auto!important}
+body.vendora-lightweight .se-chapter-rail,body.vendora-lightweight .se-scroll-count,body.vendora-lightweight #vendora-scroll-progress{display:none!important}

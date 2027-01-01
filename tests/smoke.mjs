@@ -299,4 +299,21 @@ assert.ok(storeWorldCss.includes("sw-map-zone:focus"));
 assert.ok(storeWorldCss.includes("prefers-reduced-motion"));
 assert.ok(storeWorldJs.includes("The interactive floor map and product journey remain available"));
 
+
+const earlyAccessPage=read("site/early-access/index.html");
+assert.ok(experienceMode.includes('const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;'));
+assert.ok(experienceMode.includes('effective=reducedMotion?"lightweight"'));
+assert.ok(experienceMode.includes("const refresh=()=>apply(true);"));
+assert.ok(experienceModeCss.includes("body.vendora-lightweight .reveal"));
+for(const [name,page] of [["Showcase",showcase],["Retailer enquiry",earlyAccessPage],["Company thesis",investorPage]]){
+  assert.ok(page.includes('data-experience-mode-toggle'),name+" should expose the shared experience-mode control.");
+  assert.ok(page.includes("experience-mode.css?v=20270101-mode3"),name+" should use the current mode stylesheet.");
+  const descriptors=page.match(/<script type="application[^"]*x-vendora-enhanced[^>]*>/g)||[];
+  assert.equal(descriptors.length,5,name+" should keep optional motion dependencies inert until Immersive mode.");
+  assert.ok(descriptors.every(tag=>tag.includes("data-src=")&&!tag.includes(" src=")),name+" must not eagerly request optional motion dependencies.");
+  assert.ok(!page.includes('src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"'),name+" must not eagerly download GSAP.");
+}
+assert.ok(earlyAccessPage.includes('href="/assets/experience-mode.css?v=20270101-mode3"'));
+assert.ok(investorPage.includes('href="/assets/experience-mode.css?v=20270101-mode3"'));
+
 console.log("VENDORA smoke checks passed.");
