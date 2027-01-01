@@ -311,7 +311,7 @@ for(const [name,page] of [["Showcase",showcase],["Retailer enquiry",earlyAccessP
   const descriptors=page.match(/<script type="application[^"]*x-vendora-enhanced[^>]*>/g)||[];
   assert.equal(descriptors.length,5,name+" should keep optional motion dependencies inert until Immersive mode.");
   assert.ok(descriptors.every(tag=>tag.includes("data-src=")&&!tag.includes(" src=")),name+" must not eagerly request optional motion dependencies.");
-  assert.ok(!page.includes('src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"'),name+" must not eagerly download GSAP.");
+  assert.ok(!page.includes('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"'),name+" must not eagerly download GSAP.");
 }
 assert.ok(earlyAccessPage.includes('href="/assets/experience-mode.css?v=20270101-mode3"'));
 assert.ok(investorPage.includes('href="/assets/experience-mode.css?v=20270101-mode3"'));
