@@ -316,4 +316,5 @@ for(const [name,page] of [["Showcase",showcase],["Retailer enquiry",earlyAccessP
 assert.ok(earlyAccessPage.includes('href="/assets/experience-mode.css?v=20270101-mode3"'));
 assert.ok(investorPage.includes('href="/assets/experience-mode.css?v=20270101-mode3"'));
 
+assert.ok(!showcase.includes("\\n<article class=\"route\""),"Showcase must not contain a visible escaped newline between route cards.");
 console.log("VENDORA smoke checks passed.");
